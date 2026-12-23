@@ -3,5 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/devops-deployment-explorer/",
+  // The custom domain serves the app from the domain root, not the repo subpath.
+  base: "/",
 });
