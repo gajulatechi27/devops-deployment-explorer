@@ -52,6 +52,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | null>(null);
 
   useEffect(() => {
     if (!supabase) { setReady(true); return; }
@@ -188,7 +189,34 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
         <small className="commerce-legal">Paid access is activated only after the server verifies your ₹499 payment. Your account retains its access when you sign in on another device.</small>
+        <footer className="commerce-footer" aria-label="Company information">
+          <button type="button" onClick={() => setLegalPage("about")}>About DeployLab</button>
+          <button type="button" onClick={() => setLegalPage("terms")}>Terms &amp; Conditions</button>
+          <button type="button" onClick={() => setLegalPage("privacy")}>Privacy Policy</button>
+        </footer>
       </section>
+      {legalPage && <div className="commerce-dialog-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLegalPage(null); }}>
+        <section className="commerce-dialog" role="dialog" aria-modal="true" aria-labelledby="commerce-dialog-title">
+          <button className="commerce-dialog-close" type="button" onClick={() => setLegalPage(null)} aria-label="Close">×</button>
+          <h2 id="commerce-dialog-title">{legalPage === "about" ? "About DeployLab" : legalPage === "terms" ? "Terms & Conditions" : "Privacy Policy"}</h2>
+          {legalPage === "about" ? <>
+            <p>DeployLab is an interactive learning environment for deployment engineering. Explore guided simulations covering cloud infrastructure, Kubernetes, CI/CD, Terraform, security and observability.</p>
+            <p>All workflows are educational simulations. DeployLab does not connect to or create resources in your cloud accounts.</p>
+          </> : legalPage === "terms" ? <>
+            <p><b>Use of the service.</b> DeployLab provides educational deployment simulations and learning materials. You are responsible for keeping your account credentials secure and for using the service lawfully.</p>
+            <p><b>Free and paid access.</b> A free account includes the demo experience described on the website. The one-time ₹499 purchase is intended to unlock lifetime access to the available deployment experiences for the purchasing account, subject to the service remaining available.</p>
+            <p><b>Payments.</b> Payments are processed by Razorpay. Access is activated only after server-side payment verification. Do not share payment credentials or passwords with anyone claiming to represent DeployLab.</p>
+            <p><b>Availability and changes.</b> We may improve, update or retire learning content and features. We do not guarantee uninterrupted availability or that simulated commands will behave exactly like a live cloud environment.</p>
+            <p><b>Contact.</b> For account or payment questions, use the support contact published on DeployLab.</p>
+            <p className="commerce-legal-draft">Starter terms draft: add the legal operator's name, support contact, governing law and a reviewed refund/cancellation policy before public paid launch.</p>
+          </> : <>
+            <p>DeployLab uses your email address and account details to create and secure your account, provide sign-in, remember your access entitlement and respond to support requests.</p>
+            <p>Payments are handled by Razorpay. DeployLab does not store your full card, UPI PIN or banking credentials. Payment status and transaction references are processed by our server to verify access.</p>
+            <p>We use Supabase for authentication and account data and may process technical information needed to operate and protect the service. We do not ask you to provide cloud-provider credentials for the educational simulations.</p>
+            <p>Contact DeployLab support for privacy requests or questions. A final policy should identify the legal operator, contact address, retention periods and applicable privacy rights before public paid launch.</p>
+          </>}
+        </section>
+      </div>}
     </main>;
   }
 
