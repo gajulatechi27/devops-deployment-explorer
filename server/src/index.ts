@@ -1,0 +1,148 @@
+import "dotenv/config";
+import crypto from "node:crypto";
+import cors from "cors";
+import express, { type Request, type Response, type NextFunction } from "express";
+import Razorpay from "razorpay";
+import { createClient, type User } from "@supabase/supabase-js";
+import { z } from "zod";
+
+const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"] as const;
+for (const key of required) if (!process.env[key]) throw new Error(`Missing required environment variable: ${key}`);
+
+const app = express();
+const port = Number(process.env.PORT || 4242);
+const amount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
+const currency = process.env.PRODUCT_CURRENCY || "INR";
+const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  auth: { autoRefreshToken: false, persistSession: false }
+});
+const razorpay = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID!, key_secret: process.env.RAZORPAY_KEY_SECRET! });
+
+type AuthenticatedRequest = Request & { user?: User };
+const asyncRoute = (fn: (req: AuthenticatedRequest, res: Response, next: NextFunction) => Promise<unknown>) =>
+  (req: Request, res: Response, next: NextFunction) => Promise.resolve(fn(req as AuthenticatedRequest, res, next)).catch(next);
+
+app.use(cors({ origin: frontendUrl.split(",").map(v => v.trim()), credentials: false }));
+app.use("/api/webhooks/razorpay", express.raw({ type: "application/json" }));
+app.use(express.json({ limit: "100kb" }));
+
+const requireUser = asyncRoute(async (req, res, next) => {
+  const token = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
+  if (!token) return res.status(401).json({ error: "Authentication required" });
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) return res.status(401).json({ error: "Invalid or expired session" });
+  req.user = data.user;
+  next();
+});
+
+app.get("/health", (_req, res) => res.json({ status: "ok", service: "deploylab-api" }));
+
+app.get("/api/me/access", requireUser, asyncRoute(async (req, res) => {
+  const { data, error } = await supabase.from("entitlements")
+    .select("status, access_type, granted_at")
+    .eq("user_id", req.user!.id)
+    .eq("product_key", "deploylab_all")
+    .eq("status", "active")
+    .maybeSingle();
+  if (error) throw error;
+  res.json({ hasAccess: Boolean(data), entitlement: data ?? null });
+}));
+
+app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) => {
+  const input = z.object({}).safeParse(req.body ?? {});
+  if (!input.success) return res.status(400).json({ error: "Invalid request" });
+
+  const { data: existing, error: entitlementError } = await supabase.from("entitlements")
+    .select("id").eq("user_id", req.user!.id).eq("product_key", "deploylab_all").eq("status", "active").maybeSingle();
+  if (entitlementError) throw entitlementError;
+  if (existing) return res.status(409).json({ error: "Lifetime access is already active" });
+
+  const receipt = `dl_${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;
+  const order = await razorpay.orders.create({ amount, currency, receipt, notes: { user_id: req.user!.id, product_key: "deploylab_all" } });
+  const { error } = await supabase.from("payment_orders").insert({
+    user_id: req.user!.id, razorpay_order_id: order.id, amount_paise: amount, currency,
+    status: "created", product_key: "deploylab_all"
+  });
+  if (error) throw error;
+  res.status(201).json({ orderId: order.id, amount: order.amount, currency: order.currency, keyId: process.env.RAZORPAY_KEY_ID });
+}));
+
+const verifySchema = z.object({
+  razorpay_order_id: z.string().min(1),
+  razorpay_payment_id: z.string().min(1),
+  razorpay_signature: z.string().min(1)
+});
+
+async function grantLifetimeAccess(paymentId: string, orderId: string, userId: string) {
+  const payment = await razorpay.payments.fetch(paymentId);
+  if (payment.order_id !== orderId || payment.status !== "captured" || Number(payment.amount) !== amount || payment.currency !== currency) {
+    throw new Error("Payment is not captured for the expected order and amount");
+  }
+  const { data: order, error: orderError } = await supabase.from("payment_orders")
+    .select("id,user_id,status,product_key,amount_paise,currency")
+    .eq("razorpay_order_id", orderId).maybeSingle();
+  if (orderError) throw orderError;
+  if (!order || order.user_id !== userId || order.product_key !== "deploylab_all" ||
+      order.amount_paise !== amount || order.currency !== currency) throw new Error("Order does not match this account or product");
+
+  const { error: paymentError } = await supabase.from("payment_records").upsert({
+    razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
+    amount_paise: amount, currency, status: "captured"
+  }, { onConflict: "razorpay_payment_id" });
+  if (paymentError) throw paymentError;
+
+  const { error: entitlementError } = await supabase.from("entitlements").upsert({
+    user_id: userId, product_key: "deploylab_all", access_type: "lifetime", status: "active",
+    source_payment_id: paymentId, granted_at: new Date().toISOString()
+  }, { onConflict: "user_id,product_key" });
+  if (entitlementError) throw entitlementError;
+
+  const { error: updateError } = await supabase.from("payment_orders")
+    .update({ status: "paid", razorpay_payment_id: paymentId }).eq("razorpay_order_id", orderId);
+  if (updateError) throw updateError;
+}
+
+app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
+  const parsed = verifySchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Missing payment verification fields" });
+  const { razorpay_order_id: orderId, razorpay_payment_id: paymentId, razorpay_signature: signature } = parsed.data;
+  const expected = crypto.createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
+    .update(`${orderId}|${paymentId}`).digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signature);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(400).json({ error: "Payment signature verification failed" });
+
+  await grantLifetimeAccess(paymentId, orderId, req.user!.id);
+  res.json({ verified: true, hasAccess: true, accessType: "lifetime" });
+}));
+
+app.post("/api/webhooks/razorpay", asyncRoute(async (req, res) => {
+  const signature = req.header("x-razorpay-signature") || "";
+  const body = req.body as Buffer;
+  const expected = crypto.createHmac("sha256", process.env.RAZORPAY_WEBHOOK_SECRET!).update(body).digest("hex");
+  const a = Buffer.from(expected); const b = Buffer.from(signature);
+  if (!signature || a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(400).send("Invalid webhook signature");
+
+  const event = JSON.parse(body.toString("utf8")) as { event?: string; payload?: { payment?: { entity?: { id?: string; order_id?: string; status?: string } } } };
+  const entity = event.payload?.payment?.entity;
+  const eventId = req.header("x-razorpay-event-id") || crypto.createHash("sha256").update(body).digest("hex");
+  const { error: eventError } = await supabase.from("webhook_events").insert({ event_id: eventId, event_type: event.event || "unknown" });
+  if (eventError?.code === "23505") return res.status(200).json({ received: true, duplicate: true });
+  if (eventError) throw eventError;
+
+  if (event.event === "payment.captured" && entity?.id && entity.order_id) {
+    const { data: order, error } = await supabase.from("payment_orders").select("user_id")
+      .eq("razorpay_order_id", entity.order_id).maybeSingle();
+    if (error) throw error;
+    if (order?.user_id) await grantLifetimeAccess(entity.id, entity.order_id, order.user_id);
+  }
+  res.status(200).json({ received: true });
+}));
+
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  console.error("[api-error]", err);
+  res.status(500).json({ error: "Something went wrong. Please try again." });
+});
+
+app.listen(port, () => console.log(`DeployLab API listening on :${port}`));
