@@ -18,7 +18,7 @@ These actions require credentials/account access and cannot be completed by comm
 1. Create a Supabase project; execute `supabase/schema.sql`.
 2. Copy the Supabase URL and service-role key into the API host's environment.
 3. Create Razorpay API keys in Test Mode; add them only to the API host's environment.
-4. Deploy `server/` to a Node-compatible host and set the environment variables.
+4. Deploy `server/` to Render using the repository `render.yaml` blueprint; set the environment variables there. Add the resulting API URL as the GitHub Actions secret `VITE_API_URL`.
 5. Add the deployed API webhook URL in Razorpay and subscribe to `payment.captured`.
 
 ## Remaining application integration
