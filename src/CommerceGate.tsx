@@ -97,7 +97,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   async function authenticate(event: FormEvent) {
     event.preventDefault();
-    if (!supabase) return;
+    if (!supabase) { setMessage("Login is not connected yet. The owner must configure Supabase for this deployment."); return; }
     setBusy(true);
     setMessage("");
     try {
@@ -177,15 +177,6 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
 
-  if (!supabase) {
-    return <main className="commerce-screen"><section className="commerce-panel">
-      <div className="commerce-brand">DEPLOY<span>LAB</span></div>
-      <h1>DeployLab account setup</h1>
-      <p>Email login is ready in the application, but the Supabase project URL and public anon key have not been configured for this deployment.</p>
-      <p>Set <code>VITE_SUPABASE_URL</code>, <code>VITE_SUPABASE_ANON_KEY</code> and <code>VITE_API_URL</code> in the GitHub Pages build environment after creating the Supabase project.</p>
-    </section></main>;
-  }
-
   if (!session) {
     return <main className="commerce-screen">
       <section className="commerce-hero">
@@ -207,12 +198,12 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <form onSubmit={authenticate}>
           <label>Email address<input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
           <label>Password<input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>
-          <button className="commerce-primary" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
+          <button className="commerce-primary" disabled={busy || !supabase}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
         </form>
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
-        {message && <p className="commerce-message" role="status">{message}</p>}
+        {!supabase && <p className="commerce-message" role="status">Account login is being configured. Supabase project settings are required before signup and login can work.</p>}{message && <p className="commerce-message" role="status">{message}</p>}
         <small className="commerce-legal">Paid access is activated only after the server verifies your ₹499 payment. Your account retains its access when you sign in on another device.</small>
       </section>
     </main>;
