@@ -16,24 +16,18 @@ declare global {
 type CommerceAccess = {
   hasFullAccess: boolean;
   userEmail: string;
+  displayName: string;
+  updateProfile: (name: string) => Promise<void>;
   upgrade: () => Promise<void>;
   signOut: () => Promise<void>;
   purchaseBusy: boolean;
   accountMessage: string;
 };
-
 const CommerceAccessContext = createContext<CommerceAccess>({
-  hasFullAccess: false,
-  userEmail: "",
-  upgrade: async () => {},
-  signOut: async () => {},
-  purchaseBusy: false,
-  accountMessage: "",
+  hasFullAccess: false, userEmail: "", displayName: "", updateProfile: async () => {},
+  upgrade: async () => {}, signOut: async () => {}, purchaseBusy: false, accountMessage: "",
 });
-
-export function useCommerceAccess() {
-  return useContext(CommerceAccessContext);
-}
+export function useCommerceAccess() { return useContext(CommerceAccessContext); }
 
 function loadCheckout(): Promise<boolean> {
   return new Promise(resolve => {
@@ -51,21 +45,17 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [hasFullAccess, setHasFullAccess] = useState(false);
   const [mode, setMode] = useState<"signup" | "login">("signup");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (!supabase) {
-      setReady(true);
-      return;
-    }
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setReady(true);
-    });
+    if (!supabase) { setReady(true); return; }
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       setHasFullAccess(false);
@@ -75,108 +65,96 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    if (!session || !api) {
-      setHasFullAccess(false);
-      return;
-    }
-    fetch(api + "/api/me/access", {
-      headers: { Authorization: "Bearer " + session.access_token },
-    })
+    if (!session || !api) { setHasFullAccess(false); return; }
+    fetch(api + "/api/me/access", { headers: { Authorization: "Bearer " + session.access_token } })
       .then(async response => {
-        if (!response.ok) throw new Error("Could not check your membership. You can still use the free demo.");
+        if (!response.ok) throw new Error("Membership status is temporarily unavailable. Your free demo remains available.");
         return response.json();
       })
-      .then(result => {
-        if (active) setHasFullAccess(Boolean(result.hasAccess));
-      })
-      .catch(error => {
-        if (active) setMessage(error instanceof Error ? error.message : "Membership check unavailable.");
-      });
+      .then(result => { if (active) setHasFullAccess(Boolean(result.hasAccess)); })
+      .catch(error => { if (active) setMessage(error instanceof Error ? error.message : "Membership check unavailable."); });
     return () => { active = false; };
   }, [session]);
 
   async function authenticate(event: FormEvent) {
     event.preventDefault();
-    if (!supabase) { setMessage("Login is not connected yet. The owner must configure Supabase for this deployment."); return; }
-    setBusy(true);
-    setMessage("");
+    if (!supabase) { setMessage("Authentication is not configured. Please try again later."); return; }
+    if (mode === "signup" && password !== confirmPassword) { setMessage("Passwords do not match."); return; }
+    setBusy(true); setMessage("");
     try {
       const result = mode === "signup"
-        ? await supabase.auth.signUp({ email, password })
-        : await supabase.auth.signInWithPassword({ email, password });
+        ? await supabase.auth.signUp({ email: email.trim(), password, options: { data: { full_name: name.trim(), name: name.trim() }, emailRedirectTo: window.location.origin } })
+        : await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (result.error) throw result.error;
       if (mode === "signup" && !result.data.session) {
         setMode("login");
-        setMessage("Account created. Check your email to confirm it, then sign in.");
-      } else {
-        setMessage("Signed in successfully.");
-      }
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Authentication failed.");
-    } finally {
-      setBusy(false);
-    }
+        setMessage("Account created. Verify your email using the confirmation link, then sign in.");
+      } else setMessage("Signed in successfully.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Authentication failed."); }
+    finally { setBusy(false); }
+  }
+
+  async function signInWithGoogle() {
+    if (!supabase) { setMessage("Authentication is not configured. Please try again later."); return; }
+    setBusy(true); setMessage("");
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin, queryParams: { access_type: "offline", prompt: "select_account" } },
+      });
+      if (error) throw error;
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Google sign-in failed."); setBusy(false); }
+  }
+
+  async function updateProfile(nextName: string) {
+    if (!supabase) throw new Error("Authentication is not configured.");
+    const cleanName = nextName.trim();
+    if (!cleanName) throw new Error("Name cannot be empty.");
+    const { error } = await supabase.auth.updateUser({ data: { full_name: cleanName, name: cleanName } });
+    if (error) throw error;
+    const { data } = await supabase.auth.getSession();
+    setSession(data.session);
   }
 
   async function upgrade() {
     if (!session) return;
-    if (!api) {
-      setMessage("Paid upgrades are not available until the DeployLab payment API is configured.");
-      return;
-    }
-    setPurchaseBusy(true);
-    setMessage("");
+    if (!api) { setMessage("Paid upgrades are not available until the DeployLab payment API is configured."); return; }
+    setPurchaseBusy(true); setMessage("");
     try {
       const orderResponse = await fetch(api + "/api/payments/create-order", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
-        body: "{}",
+        method: "POST", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: "{}",
       });
       const order = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(order.error || "Could not create payment order.");
       if (!(await loadCheckout()) || !window.Razorpay) throw new Error("Could not load Razorpay Checkout.");
       const checkout = new window.Razorpay({
-        key: order.keyId,
-        amount: order.amount,
-        currency: order.currency,
-        order_id: order.orderId,
-        name: "DeployLab",
-        description: "All deployment experiences — lifetime access",
+        key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
+        name: "DeployLab", description: "All deployment experiences — lifetime access",
         prefill: { email: session.user.email || "" },
         handler: async (payment: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           try {
             const verification = await fetch(api + "/api/payments/verify", {
-              method: "POST",
-              headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+              method: "POST", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
               body: JSON.stringify(payment),
             });
             const result = await verification.json();
             if (!verification.ok || !result.hasAccess) throw new Error(result.error || "Payment verification is pending.");
-            setHasFullAccess(true);
-            setMessage("Payment verified. Lifetime access is now active on your account.");
-          } catch (error) {
-            setMessage(error instanceof Error ? error.message : "Payment verification failed. Contact support if money was deducted.");
-          } finally {
-            setPurchaseBusy(false);
-          }
+            setHasFullAccess(true); setMessage("Payment verified. Lifetime access is now active on your account.");
+          } catch (error) { setMessage(error instanceof Error ? error.message : "Payment verification failed. Contact support if money was deducted."); }
+          finally { setPurchaseBusy(false); }
         },
         modal: { ondismiss: () => { setPurchaseBusy(false); setMessage("Checkout closed. No access was granted."); } },
       });
       checkout.open();
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to start checkout.");
-      setPurchaseBusy(false);
-    }
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to start checkout."); setPurchaseBusy(false); }
   }
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
-    setHasFullAccess(false);
-    setMessage("");
+    setHasFullAccess(false); setMessage("");
   }
 
   if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
-
   if (!session) {
     return <main className="commerce-screen">
       <section className="commerce-hero">
@@ -196,25 +174,26 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <h2>{mode === "signup" ? "Create your free account" : "Welcome back"}</h2>
         <p>{mode === "signup" ? "Start with one free demo deployment. No payment required." : "Sign in to continue to your DeployLab workspace."}</p>
         <form onSubmit={authenticate}>
+          {mode === "signup" && <label>Full name<input type="text" autoComplete="name" required maxLength={80} value={name} onChange={event => setName(event.target.value)} placeholder="Your full name" /></label>}
           <label>Email address<input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
           <label>Password<input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>
+          {mode === "signup" && <label>Confirm password<input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} placeholder="Re-enter your password" /></label>}
           <button className="commerce-primary" disabled={busy || !supabase}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
         </form>
-        <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); }}>
+        <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
+        <button type="button" className="commerce-google" onClick={signInWithGoogle} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
+        <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
-        {!supabase && <p className="commerce-message" role="status">Account login is being configured. Supabase project settings are required before signup and login can work.</p>}{message && <p className="commerce-message" role="status">{message}</p>}
+        {message && <p className="commerce-message" role="status">{message}</p>}
+        {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
         <small className="commerce-legal">Paid access is activated only after the server verifies your ₹499 payment. Your account retains its access when you sign in on another device.</small>
       </section>
     </main>;
   }
 
+  const displayName = String(session.user.user_metadata?.full_name || session.user.user_metadata?.name || "");
   return <CommerceAccessContext.Provider value={{
-    hasFullAccess,
-    userEmail: session.user.email || "",
-    upgrade,
-    signOut,
-    purchaseBusy,
-    accountMessage: message,
+    hasFullAccess, userEmail: session.user.email || "", displayName, updateProfile, upgrade, signOut, purchaseBusy, accountMessage: message,
   }}>{children}</CommerceAccessContext.Provider>;
 }

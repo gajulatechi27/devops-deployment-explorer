@@ -54,3 +54,19 @@ create policy "Users read own payments" on public.payment_records for select to 
 create policy "Users read own entitlement" on public.entitlements for select to authenticated using (auth.uid() = user_id);
 
 -- No client-side insert/update/delete policies: writes happen only through the trusted API service role.
+
+
+-- Explicit grants for the trusted API's service_role.
+-- RLS remains enabled; service_role bypasses RLS but still needs SQL privileges.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table
+  public.payment_orders,
+  public.payment_records,
+  public.entitlements,
+  public.webhook_events
+to service_role;
+grant select on table
+  public.payment_orders,
+  public.payment_records,
+  public.entitlements
+to authenticated;
