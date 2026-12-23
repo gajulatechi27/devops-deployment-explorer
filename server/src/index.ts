@@ -127,16 +127,18 @@ app.post("/api/webhooks/razorpay", asyncRoute(async (req, res) => {
   const event = JSON.parse(body.toString("utf8")) as { event?: string; payload?: { payment?: { entity?: { id?: string; order_id?: string; status?: string } } } };
   const entity = event.payload?.payment?.entity;
   const eventId = req.header("x-razorpay-event-id") || crypto.createHash("sha256").update(body).digest("hex");
-  const { error: eventError } = await supabase.from("webhook_events").insert({ event_id: eventId, event_type: event.event || "unknown" });
-  if (eventError?.code === "23505") return res.status(200).json({ received: true, duplicate: true });
-  if (eventError) throw eventError;
-
+  // Process the event before recording its ID. If processing fails, Razorpay can retry
+  // and the retry will not be incorrectly discarded as an already-completed event.
   if (event.event === "payment.captured" && entity?.id && entity.order_id) {
     const { data: order, error } = await supabase.from("payment_orders").select("user_id")
       .eq("razorpay_order_id", entity.order_id).maybeSingle();
     if (error) throw error;
     if (order?.user_id) await grantLifetimeAccess(entity.id, entity.order_id, order.user_id);
   }
+
+  const { error: eventError } = await supabase.from("webhook_events").insert({ event_id: eventId, event_type: event.event || "unknown" });
+  if (eventError?.code === "23505") return res.status(200).json({ received: true, duplicate: true });
+  if (eventError) throw eventError;
   res.status(200).json({ received: true });
 }));
 
