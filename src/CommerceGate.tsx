@@ -1,23 +1,229 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createClient, type Session } from "@supabase/supabase-js";
+
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-const api = ((import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:4242").replace(/\/$/, "");
+const api = ((import.meta.env.VITE_API_URL as string | undefined) || "").replace(/\/$/, "");
 const supabase = url && anon ? createClient(url, anon) : null;
-declare global { interface Window { Razorpay?: new (options: Record<string, unknown>) => { open: () => void } } }
-function loadCheckout(): Promise<boolean> { return new Promise(resolve => { if (window.Razorpay) return resolve(true); const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = () => resolve(true); s.onerror = () => resolve(false); document.body.appendChild(s); }); }
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+type CommerceAccess = {
+  hasFullAccess: boolean;
+  userEmail: string;
+  upgrade: () => Promise<void>;
+  signOut: () => Promise<void>;
+  purchaseBusy: boolean;
+  accountMessage: string;
+};
+
+const CommerceAccessContext = createContext<CommerceAccess>({
+  hasFullAccess: false,
+  userEmail: "",
+  upgrade: async () => {},
+  signOut: async () => {},
+  purchaseBusy: false,
+  accountMessage: "",
+});
+
+export function useCommerceAccess() {
+  return useContext(CommerceAccessContext);
+}
+
+function loadCheckout(): Promise<boolean> {
+  return new Promise(resolve => {
+    if (window.Razorpay) return resolve(true);
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 export default function CommerceGate({ children }: { children: ReactNode }) {
- const [session,setSession] = useState<Session|null>(null); const [ready,setReady]=useState(false); const [access,setAccess]=useState(false);
- const [mode,setMode]=useState<"signup"|"login">("signup"); const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [busy,setBusy]=useState(false); const [message,setMessage]=useState("");
- useEffect(()=>{ if(!supabase){setReady(true);return;} supabase.auth.getSession().then(({data})=>{setSession(data.session);setReady(true);}); const {data}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s)); return ()=>data.subscription.unsubscribe(); },[]);
- useEffect(()=>{let live=true; if(!session){setAccess(false);return;} fetch(api+"/api/me/access",{headers:{Authorization:"Bearer "+session.access_token}}).then(async r=>{if(!r.ok)throw new Error("Could not check access");return r.json();}).then(v=>{if(live)setAccess(Boolean(v.hasAccess));}).catch(e=>{if(live)setMessage(e.message);}); return ()=>{live=false;};},[session]);
- async function authenticate(e:FormEvent){e.preventDefault();if(!supabase)return;setBusy(true);setMessage("");try{const result=mode==="signup"?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(mode==="signup"&&!result.data.session)setMessage("Check your email to confirm your account, then sign in.");}catch(e){setMessage(e instanceof Error?e.message:"Authentication failed");}finally{setBusy(false);}}
- async function buy(){if(!session)return;setBusy(true);setMessage("");try{const r=await fetch(api+"/api/payments/create-order",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:"{}"});const order=await r.json();if(!r.ok)throw new Error(order.error||"Could not create order");if(!(await loadCheckout())||!window.Razorpay)throw new Error("Could not load Razorpay Checkout");const checkout=new window.Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,order_id:order.orderId,name:"DeployLab",description:"All deployment experiences — lifetime access",prefill:{email:session.user.email||""},handler:async (result:any)=>{try{const v=await fetch(api+"/api/payments/verify",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify(result)});const data=await v.json();if(!v.ok||!data.hasAccess)throw new Error(data.error||"Payment verification pending");setAccess(true);setMessage("Payment verified. Lifetime access activated.");}catch(e){setMessage(e instanceof Error?e.message:"Verification failed");}},modal:{ondismiss:()=>setMessage("Checkout closed. No access was granted.")}});checkout.open();}catch(e){setMessage(e instanceof Error?e.message:"Unable to start checkout");}finally{setBusy(false);}}
- if(!ready)return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
- if(import.meta.env.VITE_PUBLIC_PREVIEW === "true")return <><div style={{padding:"10px 16px",textAlign:"center",background:"#fff3cd",color:"#664d03",fontSize:13}}>Public preview — payments and account access are disabled on this GitHub Pages demo.</div>{children}</>;
- if(!supabase)return <div className="commerce-screen"><section className="commerce-panel"><h1>DeployLab setup required</h1><p>Configure VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY and VITE_API_URL before enabling customer access.</p></section></div>;
- if(session&&access)return <>{children}</>;
- return <main className="commerce-screen"><section className="commerce-hero"><div className="commerce-brand">DEPLOY<span>LAB</span></div><p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p><h1>Understand how production systems are built, deployed and operated.</h1><p className="commerce-lead">Explore deployment architecture maps, AWS, Azure, GCP, CI/CD, Kubernetes, Terraform, security, cost, observability and troubleshooting simulations.</p><ul className="commerce-list"><li>Interactive deployment architecture maps</li><li>Cloud and on-prem deployment patterns</li><li>CI/CD, Kubernetes and Terraform studios</li><li>Security, cost, runbooks and observability</li><li>All included deployment experiences</li></ul><div className="commerce-price">₹499 <small>one-time · lifetime access</small></div></section>
- <section className="commerce-auth"><h2>{mode==="signup"?"Create your DeployLab account":"Welcome back"}</h2><p>Sign in or create an account to continue.</p>{!session?<form onSubmit={authenticate}><label>Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="commerce-primary" disabled={busy}>{busy?"Please wait…":mode==="signup"?"Create account":"Sign in"}</button><button type="button" className="commerce-link" onClick={()=>setMode(mode==="signup"?"login":"signup")}>{mode==="signup"?"Already have an account? Sign in":"New here? Create an account"}</button></form>:<div><p>Signed in as {session.user.email}</p><button className="commerce-primary" disabled={busy} onClick={buy}>{busy?"Preparing…":"Unlock all experiences — ₹499"}</button><button className="commerce-link" onClick={()=>supabase.auth.signOut()}>Sign out</button></div>}{message&&<p className="commerce-message" role="status">{message}</p>}<small className="commerce-legal">Payment is verified by the DeployLab server before access is activated. Terms, privacy and refund details must be published before live launch.</small></section></main>;
+  const [session, setSession] = useState<Session | null>(null);
+  const [ready, setReady] = useState(false);
+  const [hasFullAccess, setHasFullAccess] = useState(false);
+  const [mode, setMode] = useState<"signup" | "login">("signup");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [purchaseBusy, setPurchaseBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (!supabase) {
+      setReady(true);
+      return;
+    }
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setReady(true);
+    });
+    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      setHasFullAccess(false);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    if (!session || !api) {
+      setHasFullAccess(false);
+      return;
+    }
+    fetch(api + "/api/me/access", {
+      headers: { Authorization: "Bearer " + session.access_token },
+    })
+      .then(async response => {
+        if (!response.ok) throw new Error("Could not check your membership. You can still use the free demo.");
+        return response.json();
+      })
+      .then(result => {
+        if (active) setHasFullAccess(Boolean(result.hasAccess));
+      })
+      .catch(error => {
+        if (active) setMessage(error instanceof Error ? error.message : "Membership check unavailable.");
+      });
+    return () => { active = false; };
+  }, [session]);
+
+  async function authenticate(event: FormEvent) {
+    event.preventDefault();
+    if (!supabase) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = mode === "signup"
+        ? await supabase.auth.signUp({ email, password })
+        : await supabase.auth.signInWithPassword({ email, password });
+      if (result.error) throw result.error;
+      if (mode === "signup" && !result.data.session) {
+        setMode("login");
+        setMessage("Account created. Check your email to confirm it, then sign in.");
+      } else {
+        setMessage("Signed in successfully.");
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Authentication failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function upgrade() {
+    if (!session) return;
+    if (!api) {
+      setMessage("Paid upgrades are not available until the DeployLab payment API is configured.");
+      return;
+    }
+    setPurchaseBusy(true);
+    setMessage("");
+    try {
+      const orderResponse = await fetch(api + "/api/payments/create-order", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+        body: "{}",
+      });
+      const order = await orderResponse.json();
+      if (!orderResponse.ok) throw new Error(order.error || "Could not create payment order.");
+      if (!(await loadCheckout()) || !window.Razorpay) throw new Error("Could not load Razorpay Checkout.");
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.orderId,
+        name: "DeployLab",
+        description: "All deployment experiences — lifetime access",
+        prefill: { email: session.user.email || "" },
+        handler: async (payment: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
+          try {
+            const verification = await fetch(api + "/api/payments/verify", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+              body: JSON.stringify(payment),
+            });
+            const result = await verification.json();
+            if (!verification.ok || !result.hasAccess) throw new Error(result.error || "Payment verification is pending.");
+            setHasFullAccess(true);
+            setMessage("Payment verified. Lifetime access is now active on your account.");
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Payment verification failed. Contact support if money was deducted.");
+          } finally {
+            setPurchaseBusy(false);
+          }
+        },
+        modal: { ondismiss: () => { setPurchaseBusy(false); setMessage("Checkout closed. No access was granted."); } },
+      });
+      checkout.open();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to start checkout.");
+      setPurchaseBusy(false);
+    }
+  }
+
+  async function signOut() {
+    if (supabase) await supabase.auth.signOut();
+    setHasFullAccess(false);
+    setMessage("");
+  }
+
+  if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
+
+  if (!supabase) {
+    return <main className="commerce-screen"><section className="commerce-panel">
+      <div className="commerce-brand">DEPLOY<span>LAB</span></div>
+      <h1>DeployLab account setup</h1>
+      <p>Email login is ready in the application, but the Supabase project URL and public anon key have not been configured for this deployment.</p>
+      <p>Set <code>VITE_SUPABASE_URL</code>, <code>VITE_SUPABASE_ANON_KEY</code> and <code>VITE_API_URL</code> in the GitHub Pages build environment after creating the Supabase project.</p>
+    </section></main>;
+  }
+
+  if (!session) {
+    return <main className="commerce-screen">
+      <section className="commerce-hero">
+        <div className="commerce-brand">DEPLOY<span>LAB</span></div>
+        <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
+        <h1>Build confidence in real-world deployment workflows.</h1>
+        <p className="commerce-lead">Learn through interactive AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, security and observability deployment simulations.</p>
+        <ul className="commerce-list">
+          <li>Create a free account and try one complete demo deployment</li>
+          <li>Upgrade once to unlock all 49 deployment experiences</li>
+          <li>Keep lifetime access on your account after payment</li>
+          <li>Safe educational simulations — no cloud credentials required</li>
+        </ul>
+        <div className="commerce-price">₹499 <small>one-time · lifetime access to all deployments</small></div>
+      </section>
+      <section className="commerce-auth">
+        <h2>{mode === "signup" ? "Create your free account" : "Welcome back"}</h2>
+        <p>{mode === "signup" ? "Start with one free demo deployment. No payment required." : "Sign in to continue to your DeployLab workspace."}</p>
+        <form onSubmit={authenticate}>
+          <label>Email address<input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
+          <label>Password<input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>
+          <button className="commerce-primary" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
+        </form>
+        <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); }}>
+          {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
+        </button>
+        {message && <p className="commerce-message" role="status">{message}</p>}
+        <small className="commerce-legal">Paid access is activated only after the server verifies your ₹499 payment. Your account retains its access when you sign in on another device.</small>
+      </section>
+    </main>;
+  }
+
+  return <CommerceAccessContext.Provider value={{
+    hasFullAccess,
+    userEmail: session.user.email || "",
+    upgrade,
+    signOut,
+    purchaseBusy,
+    accountMessage: message,
+  }}>{children}</CommerceAccessContext.Provider>;
 }
