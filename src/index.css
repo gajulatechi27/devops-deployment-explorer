@@ -2472,3 +2472,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app .left-panel .architecture-library .scenario:not(.active) small{
   color:#cbd5e1;
 }
+
+
+/* Explore flows sidebar — high-specificity contrast fix.
+   This is deliberately scoped to the architecture library only. */
+.app .left-panel .architecture-library .panel-title > div > small,
+.app .left-panel .architecture-library .panel-title h2,
+.app .left-panel .architecture-library > .group-label,
+.app .left-panel .architecture-library .scenario:not(.active) > span:nth-child(2) > b {
+  color: #f8fafc !important;
+}
+.app .left-panel .architecture-library > .group-label,
+.app .left-panel .architecture-library .scenario:not(.active) > span:nth-child(2) > small {
+  color: #cbd5e1 !important;
+}
+/* Category filters remain light with dark, readable labels. */
+.app .left-panel .architecture-library .library-filters .library-filter,
+.app .left-panel .architecture-library .library-filters .library-filter span {
+  color: #334155 !important;
+}
+.app .left-panel .architecture-library .library-filters .library-filter.active {
+  color: #0f172a !important;
+}
+.app .left-panel .architecture-library .library-filters .library-filter.active span {
+  color: #0f766e !important;
+}
+/* Preserve dark text on the selected light-teal flow item. */
+.app .left-panel .architecture-library .scenario.active,
+.app .left-panel .architecture-library .scenario.active b,
+.app .left-panel .architecture-library .scenario.active small {
+  color: #0f172a !important;
+}
