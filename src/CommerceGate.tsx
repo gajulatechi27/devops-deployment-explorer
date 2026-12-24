@@ -369,6 +369,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <button type="button" onClick={() => setLegalPage("terms")}>Terms &amp; Conditions</button>
         <button type="button" onClick={() => setLegalPage("privacy")}>Privacy Policy</button>
         <button type="button" onClick={() => setLegalPage("refund")}>Refund Policy</button>
+        <small className="commerce-copyright">© {new Date().getFullYear()} DeployLab. All rights reserved.</small>
       </footer>
       {legalPage && <div className="commerce-dialog-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLegalPage(null); }}>
         <section className="commerce-dialog" role="dialog" aria-modal="true" aria-labelledby="commerce-dialog-title">
