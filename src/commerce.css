@@ -834,33 +834,26 @@ html, body, #root {
 
 /* Prominent landing-page account entry point */
 .commerce-screen > .commerce-topnav {
-  justify-content:flex-start;
+  justify-content:space-between;
   gap:clamp(22px,3vw,42px);
 }
 .commerce-screen > .commerce-topnav .commerce-signin-cta {
-  display:flex;
-  flex-direction:column;
+  display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:3px;
-  min-width:220px;
-  min-height:62px;
+  min-width:150px;
+  min-height:56px;
   box-sizing:border-box;
-  padding:10px 22px;
+  padding:12px 26px;
   border:1px solid #6da5ff;
-  border-radius:14px;
+  border-radius:13px;
   background:linear-gradient(135deg,#3478f6,#205bd5);
   color:#fff;
   box-shadow:0 8px 24px rgba(37,99,235,.28);
-  font:800 16px/1.2 Inter,system-ui,sans-serif;
+  font:800 17px/1.2 Inter,system-ui,sans-serif;
   letter-spacing:0;
   cursor:pointer;
   transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
-}
-.commerce-screen > .commerce-topnav .commerce-signin-cta small {
-  color:#dceaff;
-  font:500 10px/1.3 Inter,system-ui,sans-serif;
-  letter-spacing:.01em;
 }
 .commerce-screen > .commerce-topnav .commerce-signin-cta:hover {
   transform:translateY(-2px);
@@ -875,10 +868,9 @@ html, body, #root {
   .commerce-screen > .commerce-topnav {gap:14px}
   .commerce-screen > .commerce-topnav .commerce-topnav-brand {font-size:27px}
   .commerce-screen > .commerce-topnav .commerce-signin-cta {
-    min-width:0;
-    min-height:52px;
-    padding:8px 12px;
-    font-size:13px;
+    min-width:112px;
+    min-height:48px;
+    padding:8px 15px;
+    font-size:14px;
   }
-  .commerce-screen > .commerce-topnav .commerce-signin-cta small {font-size:9px}
 }
