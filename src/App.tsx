@@ -702,7 +702,7 @@ function ProfilePanel({displayName,email,hasFullAccess,updateProfile,setPassword
 }
 function SettingsPanel(){return <div className="settings-grid">
  <article className="account-card"><h2>About DeployLab</h2>
- <p>DeployLab is a browser-based deployment engineering and DevOps learning platform created by Gajula Pavan Kumar. Learn how software moves from source code to a running service through guided, interactive simulations. Practise 33 deployment workflows across AWS, Azure, Google Cloud and on-premises environments, plus 6 reference architectures.</p>
+ <p>DeployLab is a browser-based deployment engineering and DevOps learning platform independently designed and developed by Gajula Pavan Kumar. Learn how software moves from source code to a running service through guided, interactive simulations. Practise 33 deployment workflows across AWS, Azure, Google Cloud and on-premises environments, plus 6 reference architectures.</p>
  <h3>What a simulation lets you do</h3><p>Choose a workflow, inspect its architecture and follow the deployment stages. Depending on the lab, you can run supported simulated terminal commands, inspect command output and logs, advance or replay steps, and practise troubleshooting or rollback decisions. These actions change the lab's simulated state only; they do not execute against your cloud account or local machine.</p>
  <h3>Deployment workflow catalogue</h3><p><b>33 workflows across four environments:</b></p><ul>
  <li><b>AWS:</b> EKS Kubernetes, EC2 virtual machine, ECS Fargate, Lambda with SAM, S3 and CloudFront static web, RDS with Flyway, Elastic Beanstalk, App Runner, Step Functions, Glue ETL and CloudFormation VPC/EC2.</li>
