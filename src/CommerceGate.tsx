@@ -359,7 +359,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         </form>
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
         <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b className="commerce-google-mark" aria-hidden="true">G</b> Continue with Google</button>
-        {mode === "login" && <button type="button" className="commerce-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
+        {mode === "login" && <button type="button" className="commerce-link commerce-forgot-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? <><span>Already have an account?</span> <strong>Sign in</strong> <span className="commerce-auth-switch-arrow">→</span></> : <><span>New to DeployLab?</span> <strong>Create a free account</strong> <span className="commerce-auth-switch-arrow">→</span></>}
         </button>
