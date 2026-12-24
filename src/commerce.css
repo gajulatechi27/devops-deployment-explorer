@@ -2040,3 +2040,40 @@ html, body, #root {
   background:#f1f5f9 !important;
   color:#334155 !important;
 }
+
+
+/* FINAL OVERRIDE — Explore flows hover contrast.
+   commerce.css is loaded after index.css in main.tsx, so keep this
+   sidebar-only correction in the last-loaded stylesheet. */
+.app aside.left-panel .architecture-library button.scenario:not(.active):hover,
+.app aside.left-panel .architecture-library button.scenario:not(.active):focus-visible {
+  background: #eaf2ff !important;
+  background-color: #eaf2ff !important;
+  color: #0f172a !important;
+  border-color: #93c5fd !important;
+  opacity: 1 !important;
+}
+.app aside.left-panel .architecture-library button.scenario:not(.active):hover > span:nth-child(2),
+.app aside.left-panel .architecture-library button.scenario:not(.active):focus-visible > span:nth-child(2),
+.app aside.left-panel .architecture-library button.scenario:not(.active):hover > span:nth-child(2) b,
+.app aside.left-panel .architecture-library button.scenario:not(.active):hover > span:nth-child(2) small,
+.app aside.left-panel .architecture-library button.scenario:not(.active):focus-visible > span:nth-child(2) b,
+.app aside.left-panel .architecture-library button.scenario:not(.active):focus-visible > span:nth-child(2) small {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.app aside.left-panel .architecture-library button.scenario.active,
+.app aside.left-panel .architecture-library button.scenario.active:hover,
+.app aside.left-panel .architecture-library button.scenario.active:focus-visible {
+  background: #ccfbf1 !important;
+  background-color: #ccfbf1 !important;
+  border-color: #0f766e !important;
+  color: #0f172a !important;
+}
+.app aside.left-panel .architecture-library button.scenario.active b,
+.app aside.left-panel .architecture-library button.scenario.active small {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+}
