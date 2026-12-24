@@ -189,7 +189,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         </form>
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
         <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
-        <button type="button" className="commerce-google commerce-apple" onClick={() => signInWithProvider("apple")} disabled={busy || !supabase}><b>●</b> Continue with Apple</button>
+        <button type="button" className="commerce-google commerce-apple" onClick={() => signInWithProvider("apple")} disabled={busy || !supabase}><b className="apple-mark"></b> Continue with Apple</button>
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
@@ -211,7 +211,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <p>All workflows are educational simulations. DeployLab does not connect to or create resources in your cloud accounts.</p>
           </> : legalPage === "terms" ? <>
             <p><b>Use of the service.</b> DeployLab provides educational deployment simulations and learning materials. You are responsible for keeping your account credentials secure and for using the service lawfully.</p>
-            <p><b>Free and paid access.</b> A free account includes the demo experience described on the website. The one-time ₹499 purchase is intended to unlock lifetime access to the available deployment experiences for the purchasing account, subject to the service remaining available.</p>
+            <p><b>Free and paid access.</b> A free account includes the demo experience described on the website. The one-time purchase at the price displayed at checkout is intended to unlock lifetime access to the available deployment experiences for the purchasing account, subject to the service remaining available.</p>
             <p><b>Payments.</b> Payments are processed by Razorpay. Access is activated only after server-side payment verification. Do not share payment credentials or passwords with anyone claiming to represent DeployLab.</p>
             <p><b>Availability and changes.</b> We may improve, update or retire learning content and features. We do not guarantee uninterrupted availability or that simulated commands will behave exactly like a live cloud environment.</p>
             <p><b>Contact.</b> For account or payment questions, use the support contact published on DeployLab.</p>
