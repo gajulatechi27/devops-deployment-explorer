@@ -1659,6 +1659,6 @@ html, body, #root {
 /* Raise the deployment card deck to align with the hero content */
 @media(min-width:900px) {
   .commerce-screen > .commerce-deployment-stack {
-    transform:translateY(-38px);
+    transform:translateY(-56px);
   }
 }
