@@ -58,3 +58,11 @@ The Terms and Conditions screen currently contains an initial product draft, not
 - Google and Apple buttons use Supabase Auth OAuth. In Supabase Authentication → Sign In / Providers, enable Google and Apple and enter each provider's client credentials. Add the deployed DeployLab origin and Supabase callback URL to the corresponding Google Cloud OAuth and Apple Developer service configuration. Also add the deployed origin to Supabase Auth URL Configuration → Redirect URLs.
 - Apple sign-in requires an Apple Developer account, a Services ID, a Sign in with Apple key and the associated team/key details. The button will not authenticate until Apple is configured.
 - Regional display detection currently uses the browser's locale region. If a visitor's browser locale does not match their country, the displayed checkout currency may not match their location; consider adding an explicit country selector or server-side geolocation before a broad international launch.
+
+
+## Password recovery and Google-user password setup
+- Login screen includes a Forgot password action. It calls Supabase `resetPasswordForEmail` and redirects to the deployed site.
+- Supabase sends a recovery email; the recovery link must open the deployed DeployLab origin and trigger the PASSWORD_RECOVERY event.
+- In Profile → Account security, signed-in users can set or change an email/password credential. This also lets Google OAuth users add a separate DeployLab password while retaining Google sign-in.
+- In Supabase Authentication → URL Configuration, make sure the deployed site origin is listed in Redirect URLs (for example `https://deploylab.live/**`). Configure the email template for password recovery and verify its link redirects to the site.
+- Test with a dedicated account: request reset, open the email link, set a new password, then sign in using email/password. Also test setting a password from Profile while signed in through Google.
