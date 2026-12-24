@@ -2503,3 +2503,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app .left-panel .architecture-library .scenario.active small {
   color: #0f172a !important;
 }
+
+
+/* Explore flows — fix hover/focus contrast without changing selected styling.
+   Hovered cards use a pale surface, so their text and icon must turn dark. */
+.app .left-panel .architecture-library .scenario:not(.active):hover,
+.app .left-panel .architecture-library .scenario:not(.active):focus-visible {
+  background: #eaf2ff !important;
+  border-color: #93c5fd !important;
+  color: #0f172a !important;
+}
+.app .left-panel .architecture-library .scenario:not(.active):hover b,
+.app .left-panel .architecture-library .scenario:not(.active):hover small,
+.app .left-panel .architecture-library .scenario:not(.active):focus-visible b,
+.app .left-panel .architecture-library .scenario:not(.active):focus-visible small {
+  color: #0f172a !important;
+}
+.app .left-panel .architecture-library .scenario:not(.active):hover .scenario-icon,
+.app .left-panel .architecture-library .scenario:not(.active):focus-visible .scenario-icon {
+  filter: saturate(1.12);
+}
+.app .left-panel .architecture-library .scenario.active,
+.app .left-panel .architecture-library .scenario.active:hover,
+.app .left-panel .architecture-library .scenario.active:focus-visible {
+  background: #ccfbf1 !important;
+  border-color: #0f766e !important;
+  color: #0f172a !important;
+}
+.app .left-panel .architecture-library .scenario.active b,
+.app .left-panel .architecture-library .scenario.active small {
+  color: #0f172a !important;
+}
