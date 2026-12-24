@@ -2345,3 +2345,36 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  .app .dashboard-workspace-art{display:none}
  .app .dashboard-hero h2{font-size:29px}
 }
+
+
+/* Unified DeployLab logo lockup across the application and public landing page */
+.app .brand.brand-home-button{
+  min-width:258px;gap:0;padding:0;border:0;background:transparent;
+  display:flex;align-items:center;justify-content:flex-start;text-align:left;
+}
+.app .brand.brand-home-button:hover{background:transparent}
+.app .brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1}
+.app .brand-lockup img{display:block;width:222px;height:auto;max-height:49px;object-fit:contain;object-position:left center}
+.app .brand-lockup small{
+  display:block;margin:1px 0 0 4px;color:#64748b;
+  font:700 7px 'DM Sans',sans-serif;letter-spacing:1.35px;
+}
+@media(max-width:700px){
+ .app .brand.brand-home-button{min-width:0}
+ .app .brand-lockup img{width:176px;max-height:40px}
+ .app .brand-lockup small{font-size:6px;letter-spacing:1px}
+}
+.commerce-screen .commerce-brand-lockup{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;
+}
+.commerce-screen .commerce-brand-lockup>span{
+  display:block;margin-left:3px;color:#64748b;
+  font:700 9px 'DM Sans',sans-serif;letter-spacing:1.35px;
+}
+.commerce-screen > .commerce-topnav .commerce-brand-lockup .commerce-topnav-logo{
+  width:clamp(230px,24vw,280px);height:auto;max-width:100%;object-fit:contain;
+}
+@media(max-width:600px){
+ .commerce-screen .commerce-brand-lockup>span{font-size:7px;letter-spacing:.9px}
+ .commerce-screen > .commerce-topnav .commerce-brand-lockup .commerce-topnav-logo{width:clamp(178px,54vw,230px)}
+}
