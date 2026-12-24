@@ -1917,3 +1917,34 @@ html, body, #root {
     margin-bottom:2px !important;
   }
 }
+
+
+/* Forgot password is a simple text action, not a gradient button */
+.commerce-auth#commerce-auth-panel .commerce-forgot-link{
+  display:block !important;
+  width:max-content !important;
+  min-height:0 !important;
+  margin:10px auto 12px !important;
+  padding:2px 6px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#557fb8 !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1.4 !important;
+  text-decoration:none;
+  transform:none !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-forgot-link:hover{
+  background:transparent !important;
+  border:0 !important;
+  color:#df626f !important;
+  text-decoration:underline;
+  transform:none !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-forgot-link:focus-visible{
+  outline:2px solid rgba(82,137,211,.35);
+  outline-offset:2px;
+}
