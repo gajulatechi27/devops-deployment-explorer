@@ -226,7 +226,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     return <main className="commerce-screen">
       <header className="commerce-topnav" aria-label="DeployLab header">
         <span className="commerce-topnav-brand">DEPLOY<span>LAB</span></span>
-        <button type="button" onClick={() => setAuthOpen(true)}>Sign in</button>
+        <button type="button" className="commerce-signin-cta" onClick={() => setAuthOpen(true)} aria-label="Sign in or create a DeployLab account"><span>Sign in / Create account</span><small>Already have an account? Welcome back</small></button>
       </header>
       <section className="commerce-hero">
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
