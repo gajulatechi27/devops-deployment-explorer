@@ -327,6 +327,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
               <li><b>Payment debited but access not activated:</b> contact support within 7 calendar days with the order/payment reference. We will activate access or refund the payment.</li>
               <li><b>Defective, deficient or materially misdescribed service:</b> contact support as soon as possible. Applicable statutory consumer rights and remedies are not restricted by the 7-day reporting period or this policy.</li>
             </ul>
+            <p>Approved refunds are initiated within [X] working days.</p>
             <p>Refunds required by applicable law will be provided as required. This policy does not limit mandatory consumer rights, chargeback rights or remedies available under applicable law. Contact support@deploylab.live and include only your order/payment reference; never share card details, UPI PINs or passwords.</p>
           </> : legalPage === "terms" ? <>
             <p><b>Last updated:</b> 24 December 2026</p>
@@ -342,7 +343,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>5. Pricing, payment processing and delivery</h3><p>Digital service only. Access is activated on your account after payment is verified; nothing is shipped.</p>
             <p>The applicable price and currency are shown before checkout. Payments are processed by Razorpay and may be subject to its terms, payment methods, bank rules, taxes or currency conversion. DeployLab does not receive or store your full card number, UPI PIN or banking password. Paid access is activated only after payment is confirmed and verified. A payment initiation, screenshot or bank debit notification alone does not establish entitlement. If money is debited but access is not activated, contact support with the order/payment reference; do not share card details, UPI PINs or passwords.</p>
             <h3>6. Refunds and cancellations</h3>
-            <p>Paid access is non-refundable for change of mind, accidental purchase or non-use once activated. Report duplicate charges or payment debited without access within 7 calendar days of the transaction, with the order/payment reference, We will activate access or refund the payment. Approved refunds are initiated within [X] working days. Approved refunds are initiated within [X] working days. Defective, deficient or materially misdescribed service issues should be reported promptly. Nothing in this policy limits statutory consumer rights, chargeback rights or remedies, or refunds required by applicable law. See the Refund Policy for details.</p>
+            <p>Paid access is non-refundable for change of mind, accidental purchase or non-use once activated. Report duplicate charges or payment debited without access within 7 calendar days of the transaction, with the order/payment reference. We will activate access or refund the payment. Approved refunds are initiated within [X] working days. Defective, deficient or materially misdescribed service issues should be reported promptly. Nothing in this policy limits statutory consumer rights, chargeback rights or remedies, or refunds required by applicable law. See the Refund Policy for details.</p>
             <h3>7. Acceptable use and intellectual property</h3>
             <p>You must not misuse the service, attempt unauthorised access, disrupt its operation, upload malware, scrape or redistribute protected content, misrepresent simulations as real production evidence, or use examples to violate law or third-party rights. DeployLab and its original content, branding and software are owned by or licensed to the operator. You may use learning examples for personal study; third-party tools, trademarks and open-source components remain subject to their respective licences.</p>
             <h3>8. Availability, updates and suspension</h3>
@@ -352,7 +353,8 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>10. Governing law and disputes</h3>
             <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in India.</p>
             <h3>11. Changes and contact</h3>
-            <p>We may update these terms by publishing a revised version with a new “Last updated” date. Questions or complaints: Gajula Pavan Kumar, support@deploylab.live.</p>
+            <p>We may update these terms by publishing a revised version with a new “Last updated” date.</p>
+            <p>Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
           </> : <>
             <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
             <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
