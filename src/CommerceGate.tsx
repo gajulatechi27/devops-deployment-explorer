@@ -361,7 +361,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b className="commerce-google-mark" aria-hidden="true">G</b> Continue with Google</button>
         {mode === "login" && <button type="button" className="commerce-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
-          {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
+          {mode === "signup" ? <><span>Already have an account?</span> <strong>Sign in</strong> <span className="commerce-auth-switch-arrow">→</span></> : <><span>New to DeployLab?</span> <strong>Create a free account</strong> <span className="commerce-auth-switch-arrow">→</span></>}
         </button>
         <p className="commerce-auth-terms">{mode === "signup" ? "By creating an account, you agree to our " : "Please review our "}<button type="button" onClick={() => { setAuthOpen(false); setLegalPage("terms"); }}>Terms &amp; Conditions</button> and <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("privacy"); }}>Privacy Policy</button>.</p>
         {message && <p className="commerce-message" role="status">{message}</p>}
