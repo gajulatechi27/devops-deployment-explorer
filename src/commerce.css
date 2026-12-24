@@ -1993,3 +1993,50 @@ html, body, #root {
   background:#fff !important;border-color:#cbd5e1 !important;color:var(--dl-heading) !important;
 }
 .commerce-screen .commerce-link{color:var(--dl-primary) !important}
+
+
+/* Sign-in popup — final alignment with the DeployLab palette */
+.commerce-auth#commerce-auth-panel{
+  background:var(--dl-card,#fff) !important;
+  border:1px solid var(--dl-border,#e2e8f0) !important;
+  color:var(--dl-heading,#0f172a) !important;
+  box-shadow:0 28px 90px rgba(15,23,42,.28) !important;
+}
+.commerce-auth#commerce-auth-panel h2{
+  color:var(--dl-heading,#0f172a) !important;
+  background:none !important;
+  -webkit-text-fill-color:var(--dl-heading,#0f172a) !important;
+}
+.commerce-auth#commerce-auth-panel>p,
+.commerce-auth#commerce-auth-panel label{
+  color:var(--dl-body,#475569) !important;
+}
+.commerce-auth#commerce-auth-panel input{
+  background:#fff !important;
+  border:1px solid #cbd5e1 !important;
+  color:var(--dl-heading,#0f172a) !important;
+}
+.commerce-auth#commerce-auth-panel input::placeholder{color:#94a3b8 !important}
+.commerce-auth#commerce-auth-panel .commerce-primary{
+  background:var(--dl-primary,#0f766e) !important;
+  border-color:var(--dl-primary,#0f766e) !important;
+  color:#fff !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-link,
+.commerce-auth#commerce-auth-panel .commerce-forgot-link{
+  color:var(--dl-primary,#0f766e) !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-google{
+  background:#fff !important;
+  border:1px solid #cbd5e1 !important;
+  color:var(--dl-heading,#0f172a) !important;
+}
+.commerce-auth-backdrop{
+  background:rgba(15,23,42,.62) !important;
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.commerce-auth#commerce-auth-panel .commerce-dialog-close{
+  background:#f1f5f9 !important;
+  color:#334155 !important;
+}
