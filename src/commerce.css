@@ -1948,3 +1948,48 @@ html, body, #root {
   outline:2px solid rgba(82,137,211,.35);
   outline-offset:2px;
 }
+
+
+/* DeployLab shared design tokens — public landing and auth palette pass */
+.commerce-screen{
+  --dl-primary:#0f766e;
+  --dl-sidebar:#0f172a;
+  --dl-heading:#0f172a;
+  --dl-body:#475569;
+  --dl-page:#f8fafc;
+  --dl-card:#ffffff;
+  --dl-border:#e2e8f0;
+  --dl-primary-soft:#ccfbf1;
+  background:var(--dl-page) !important;
+  color:var(--dl-body) !important;
+}
+.commerce-screen .commerce-hero h1{
+  color:var(--dl-heading) !important;
+  background:none !important;
+  -webkit-text-fill-color:var(--dl-heading) !important;
+}
+.commerce-screen .commerce-eyebrow{color:var(--dl-primary) !important}
+.commerce-screen .commerce-lead,
+.commerce-screen .commerce-demo-note,
+.commerce-screen .commerce-list{color:var(--dl-body) !important}
+.commerce-screen .commerce-topnav button,
+.commerce-screen .commerce-try-button,
+.commerce-screen .commerce-primary{
+  background:var(--dl-primary) !important;
+  border-color:var(--dl-primary) !important;
+  color:#fff !important;
+}
+.commerce-screen .commerce-brand-lockup>span{font-size:11px !important}
+.commerce-screen .commerce-auth,
+.commerce-screen .commerce-panel{
+  background:var(--dl-card) !important;
+  border-color:var(--dl-border) !important;
+  color:var(--dl-heading) !important;
+}
+.commerce-screen .commerce-auth p,
+.commerce-screen .commerce-panel p,
+.commerce-screen .commerce-auth label{color:var(--dl-body) !important}
+.commerce-screen .commerce-auth input{
+  background:#fff !important;border-color:#cbd5e1 !important;color:var(--dl-heading) !important;
+}
+.commerce-screen .commerce-link{color:var(--dl-primary) !important}
