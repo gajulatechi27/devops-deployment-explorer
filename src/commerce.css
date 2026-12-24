@@ -1583,3 +1583,74 @@ html, body, #root {
     width:clamp(178px,54vw,230px);
   }
 }
+
+
+/* Final landing-page readability and spacing polish */
+.commerce-screen .commerce-price {
+  margin-top:38px !important;
+  margin-bottom:18px !important;
+}
+.commerce-screen .commerce-trust {
+  margin-top:22px !important;
+  padding:17px 18px !important;
+  border-color:#e2e8f0 !important;
+  box-shadow:0 10px 26px rgba(23,40,63,.055);
+}
+.commerce-screen .commerce-preview-node b { font-size:11px !important; }
+.commerce-screen .commerce-preview-node strong {
+  font-size:13px !important;
+  line-height:1.35;
+}
+.commerce-screen .commerce-preview-node small {
+  font-size:11px !important;
+  line-height:1.35;
+}
+.commerce-screen .commerce-preview-terminal span { font-size:10px !important; }
+.commerce-screen .commerce-preview-terminal code {
+  font-size:12px !important;
+  line-height:1.5;
+}
+.commerce-screen .commerce-preview-caption {
+  font-size:13px !important;
+  line-height:1.6;
+}
+.commerce-screen .commerce-preview-top { font-size:11px !important; }
+.commerce-screen .commerce-preview-heading small,
+.commerce-screen .commerce-preview-status { font-size:11px !important; }
+@media(max-width:850px) {
+  .commerce-screen > .commerce-topnav {
+    top:16px !important;
+    left:18px !important;
+    right:18px !important;
+    width:auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:14px !important;
+  }
+  .commerce-screen > .commerce-topnav .commerce-topnav-logo {
+    width:clamp(150px,48vw,210px) !important;
+    max-width:calc(100% - 120px) !important;
+    height:auto !important;
+  }
+  .commerce-screen > .commerce-topnav .commerce-signin-cta {
+    min-width:104px !important;
+    min-height:44px !important;
+    padding:10px 14px !important;
+    flex:0 0 auto !important;
+  }
+  .commerce-screen { padding-top:82px !important; }
+}
+@media(max-width:380px) {
+  .commerce-screen > .commerce-topnav {
+    left:12px !important;
+    right:12px !important;
+    gap:8px !important;
+  }
+  .commerce-screen > .commerce-topnav .commerce-topnav-logo { width:150px !important; }
+  .commerce-screen > .commerce-topnav .commerce-signin-cta {
+    min-width:92px !important;
+    padding:9px 10px !important;
+  }
+  .commerce-screen { padding-top:76px !important; }
+}
