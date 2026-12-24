@@ -122,3 +122,14 @@
 .brand-home-button:hover .brand strong{color:#245fca}
 .topbar-creator-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 @media(max-width:900px){.topbar-creator-actions{gap:5px}.topbar-creator-actions .account-nav-button{font-size:11px;padding:7px 8px}}
+
+/* Compact authentication panel and social sign-in buttons */
+.commerce-screen{grid-template-columns:minmax(0,1.15fr) minmax(330px,.75fr);gap:clamp(28px,5vw,76px);padding:clamp(24px,4vw,64px)}
+.commerce-auth{max-width:420px;padding:28px;border-radius:18px}
+.commerce-auth h2{font-size:21px}
+.commerce-auth form{gap:12px;margin-top:18px}
+.commerce-auth input{padding:11px 12px}
+.commerce-auth .commerce-legal{margin-top:14px}
+.commerce-apple{margin-top:9px}
+.commerce-apple b{font-size:19px;color:#111827}
+@media(max-width:850px){.commerce-screen{grid-template-columns:1fr;padding:24px 18px;gap:24px}.commerce-auth{max-width:480px;width:100%;padding:24px}.commerce-eyebrow{margin-top:24px}}
