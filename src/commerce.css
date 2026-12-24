@@ -1567,3 +1567,19 @@ html, body, #root {
     font-size:42px !important;
   }
 }
+
+
+/* New four-tile DeployLab brand mark */
+.commerce-screen > .commerce-topnav .commerce-topnav-logo {
+  display:block;
+  width:clamp(230px,24vw,280px);
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+@media(max-width:600px) {
+  .commerce-screen > .commerce-topnav .commerce-topnav-logo {
+    width:clamp(178px,54vw,230px);
+  }
+}
