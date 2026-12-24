@@ -106,7 +106,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     finally { setBusy(false); }
   }
 
-  async function signInWithProvider(provider: "google" | "apple") {
+  async function signInWithProvider(provider: "google") {
     if (!supabase) { setMessage("Authentication is not configured. Please try again later."); return; }
     setBusy(true); setMessage("");
     try {
@@ -115,7 +115,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         options: { redirectTo: window.location.origin, queryParams: { access_type: "offline", prompt: "select_account" } },
       });
       if (error) throw error;
-    } catch (error) { setMessage(error instanceof Error ? error.message : `${provider === "google" ? "Google" : "Apple"} sign-in failed.`); setBusy(false); }
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Google sign-in failed."); setBusy(false); }
   }
 
   async function setAccountPassword(nextPassword: string) {
@@ -241,7 +241,6 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         </form>
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
         <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
-        <button type="button" className="commerce-google commerce-apple" onClick={() => signInWithProvider("apple")} disabled={busy || !supabase}><b className="apple-mark"></b> Continue with Apple</button>
         {mode === "login" && <button type="button" className="commerce-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
