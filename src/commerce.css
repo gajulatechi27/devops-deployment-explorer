@@ -568,3 +568,43 @@
   .commerce-preview-node{min-height:88px}
   .commerce-preview-terminal code{font-size:10px}
 }
+
+
+/* Final viewport/background correction: full-bleed backdrop, centred content */
+html, body, #root {
+  min-height:100%;
+  background:#090e18;
+}
+.commerce-screen {
+  width:100%;
+  max-width:none;
+  margin:0;
+  box-sizing:border-box;
+  padding-left:max(22px,calc((100vw - 1320px)/2 + 22px));
+  padding-right:max(22px,calc((100vw - 1320px)/2 + 22px));
+  background:radial-gradient(circle at 15% 15%,#1d3a62,#101827 45%,#090e18);
+}
+.commerce-footer {
+  background:transparent !important;
+  background-color:transparent !important;
+  color:#bdcce0;
+  border-top:1px solid #2c3e55;
+  box-shadow:none;
+}
+.commerce-footer button {
+  background:transparent !important;
+  background-color:transparent !important;
+  color:#9eb8d8 !important;
+}
+@media(max-width:899px) {
+  .commerce-screen {
+    padding-left:clamp(16px,4vw,28px);
+    padding-right:clamp(16px,4vw,28px);
+  }
+}
+@media(max-width:480px) {
+  .commerce-screen {
+    padding-left:16px;
+    padding-right:16px;
+  }
+}
