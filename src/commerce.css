@@ -1504,3 +1504,66 @@ html, body, #root {
     top:calc((1.5em - 8px) / 2) !important;
   }
 }
+
+
+/* Refine the brand, eyebrow and price typography for a cleaner premium look */
+.commerce-screen > .commerce-topnav .commerce-topnav-brand {
+  display:inline-flex !important;
+  align-items:baseline;
+  gap:0 !important;
+  color:#18283f !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:clamp(27px,2.35vw,34px) !important;
+  font-weight:800 !important;
+  letter-spacing:.075em !important;
+  line-height:1 !important;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.commerce-screen > .commerce-topnav .commerce-topnav-brand span {
+  color:#6485ad !important;
+  font-weight:800 !important;
+}
+.commerce-screen .commerce-eyebrow {
+  color:#68788d !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  letter-spacing:.145em !important;
+  line-height:1.5 !important;
+  text-transform:uppercase;
+  -webkit-font-smoothing:antialiased;
+}
+.commerce-screen .commerce-price {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px 13px;
+  color:#172943 !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:clamp(42px,3.4vw,54px) !important;
+  font-weight:800 !important;
+  letter-spacing:-.055em !important;
+  line-height:1 !important;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+.commerce-screen .commerce-price small {
+  color:#718096 !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+  letter-spacing:0 !important;
+  line-height:1.45 !important;
+}
+@media(max-width:600px) {
+  .commerce-screen > .commerce-topnav .commerce-topnav-brand {
+    font-size:25px !important;
+  }
+  .commerce-screen .commerce-eyebrow {
+    font-size:10px !important;
+    letter-spacing:.12em !important;
+  }
+  .commerce-screen .commerce-price {
+    font-size:42px !important;
+  }
+}
