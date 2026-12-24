@@ -2430,3 +2430,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app .brand-lockup small{font-size:11px !important;letter-spacing:1.15px}
 .app .brand-lockup img{max-height:52px}
 .app .dashboard-hero{min-height:130px}
+
+
+/* Dashboard layout and content pass */
+.app .dashboard-hero{min-height:122px !important;padding:8px 12px 10px 4px !important}
+.app .dashboard-hero h2{
+  font-size:38px !important;line-height:1.12 !important;
+  color:var(--dl-heading) !important;
+}
+.app .dashboard-hero h2 em{
+  background:none !important;-webkit-text-fill-color:var(--dl-heading) !important;color:var(--dl-heading) !important;
+}
+.app .dashboard-start-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:12px;padding:10px 16px;border:1px solid var(--dl-primary);
+  border-radius:9px;background:var(--dl-primary);color:#fff;
+  font:700 13px 'DM Sans',sans-serif;cursor:pointer;
+}
+.app .dashboard-start-button:hover{background:#115e59;border-color:#115e59}
+.app .dashboard-stat small{font-size:13px !important}
+.app .dashboard-stat span:not(.dashboard-stat-icon){font-size:13px !important}
+.app .dashboard-lifecycle-tag{display:none !important}
+.app .dashboard-lifecycle-step{
+  cursor:default !important;box-shadow:none !important;
+  background:#fff !important;border-color:#e2e8f0 !important;
+  pointer-events:none;
+}
+.app .dashboard-lifecycle-step b{font-size:13px !important}
+.app .dashboard-lifecycle-step>span{font-size:13px !important}
+.app .dashboard-lifecycle-step>svg:not(.dashboard-lifecycle-arrow){color:var(--dl-primary) !important}
