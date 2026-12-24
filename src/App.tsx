@@ -744,7 +744,7 @@ function SettingsPanel(){return <div className="settings-grid">
  <h3>Retention and security</h3><p>We retain account, payment, security and support records for as long as reasonably needed to provide the service, maintain entitlements, resolve disputes, prevent fraud and meet legal/accounting obligations. Some records may remain after account closure where retention is required. We use reasonable safeguards, but no online system is completely secure. Never send cloud credentials or production secrets to DeployLab.</p>
  <h3>Your choices and requests</h3><p>You may update your profile, manage Google permissions through Google, and request access, correction or deletion by contacting us. We may verify your identity and may retain records where law, payment, security or dispute requirements apply. Local browser progress can be removed by clearing the relevant browser storage.</p>
  <h3>Children, international processing and changes</h3><p>DeployLab is intended for professional and educational learning, not directed to children. Service providers may process information in other locations. We may update this policy and publish the revised date here.</p>
- <h3>Privacy and grievance contact</h3><p>Gajula Pavan Kumar, Hyderabad, India · gajulapavankumar25@gmail.com · support@deploylab.live (mailbox setup pending).</p></article>
+ <h3>Privacy and grievance contact</h3><p>Gajula Pavan Kumar, Hyderabad, India · support@deploylab.live (mailbox setup pending).</p></article>
  </div>}
 export default function App(){
  const {hasFullAccess,userEmail,displayName,updateProfile,setPassword,upgrade,signOut,purchaseBusy,accountMessage}=useCommerceAccess();
