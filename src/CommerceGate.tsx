@@ -237,11 +237,11 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <ul className="commerce-list">
           <li>One complete guided demo, free</li>
           <li>33 deployment workflows + 6 reference architectures</li>
-          <li>One-time payment for account-based access</li>
+          <li>Lifetime access on your account</li>
           <li>Simulated labs — no cloud resources or credentials</li>
         </ul>
-        <div className="commerce-price">{price.label} <small>One-time payment · all 33 workflows + 6 architectures</small></div>
-        <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
+        <div className="commerce-price">{price.label} <small>Lifetime access · all 33 workflows + 6 architectures</small></div>
+        <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>Secure checkout · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
       <section className="commerce-preview" aria-label="Illustrative simulation preview">
         <div className="commerce-preview-top"><span className="commerce-preview-dot"></span><span>DEPLOYLAB · SIMULATION PREVIEW</span><span className="commerce-preview-live">DEMO</span></div>
