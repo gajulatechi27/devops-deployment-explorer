@@ -18,6 +18,7 @@ type CommerceAccess = {
   userEmail: string;
   displayName: string;
   updateProfile: (name: string) => Promise<void>;
+  setPassword: (password: string) => Promise<void>;
   upgrade: () => Promise<void>;
   signOut: () => Promise<void>;
   purchaseBusy: boolean;
@@ -25,7 +26,7 @@ type CommerceAccess = {
 };
 const CommerceAccessContext = createContext<CommerceAccess>({
   hasFullAccess: false, userEmail: "", displayName: "", updateProfile: async () => {},
-  upgrade: async () => {}, signOut: async () => {}, purchaseBusy: false, accountMessage: "",
+  upgrade: async () => {}, setPassword: async () => {}, signOut: async () => {}, purchaseBusy: false, accountMessage: "",
 });
 export function useCommerceAccess() { return useContext(CommerceAccessContext); }
 
@@ -49,6 +50,9 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetMode, setResetMode] = useState<"request" | "update" | null>(null);
+  const [resetPassword, setResetPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -63,7 +67,8 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!supabase) { setReady(true); return; }
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === "PASSWORD_RECOVERY") setResetMode("update");
       setSession(nextSession);
       setHasFullAccess(false);
     });
@@ -111,6 +116,25 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       });
       if (error) throw error;
     } catch (error) { setMessage(error instanceof Error ? error.message : `${provider === "google" ? "Google" : "Apple"} sign-in failed.`); setBusy(false); }
+  }
+
+  async function setAccountPassword(nextPassword: string) {
+    if (!supabase) throw new Error("Authentication is not configured.");
+    if (nextPassword.length < 8) throw new Error("Password must be at least 8 characters.");
+    const { error } = await supabase.auth.updateUser({ password: nextPassword });
+    if (error) throw error;
+  }
+
+  async function requestPasswordReset() {
+    if (!supabase) throw new Error("Authentication is not configured.");
+    if (!email.trim()) throw new Error("Enter your account email address first.");
+    setBusy(true); setMessage("");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
+      if (error) throw error;
+      setMessage("Password reset link sent. Check your email and open the link on this device.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not send password reset email."); }
+    finally { setBusy(false); }
   }
 
   async function updateProfile(nextName: string) {
@@ -190,6 +214,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
         <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
         <button type="button" className="commerce-google commerce-apple" onClick={() => signInWithProvider("apple")} disabled={busy || !supabase}><b className="apple-mark"></b> Continue with Apple</button>
+        {mode === "login" && <button type="button" className="commerce-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
@@ -229,6 +254,6 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   const displayName = String(session.user.user_metadata?.full_name || session.user.user_metadata?.name || "");
   return <CommerceAccessContext.Provider value={{
-    hasFullAccess, userEmail: session.user.email || "", displayName, updateProfile, upgrade, signOut, purchaseBusy, accountMessage: message,
+    hasFullAccess, userEmail: session.user.email || "", displayName, updateProfile, setPassword: setAccountPassword, upgrade, signOut, purchaseBusy, accountMessage: message,
   }}>{children}</CommerceAccessContext.Provider>;
 }
