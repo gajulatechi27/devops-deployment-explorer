@@ -366,7 +366,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <p className="commerce-auth-terms">{mode === "signup" ? "By creating an account, you agree to our " : "Please review our "}<button type="button" onClick={() => { setAuthOpen(false); setLegalPage("terms"); }}>Terms &amp; Conditions</button> and <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("privacy"); }}>Privacy Policy</button>.</p>
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
-        <small className="commerce-legal">Your paid access is activated once your payment is successfully confirmed. Your account retains its access when you sign in on another device.</small>
+        <small className="commerce-legal"></small>
       </section>}
       <footer className="commerce-footer" aria-label="Company information">
         <button type="button" onClick={() => setLegalPage("about")}>About DeployLab</button>
