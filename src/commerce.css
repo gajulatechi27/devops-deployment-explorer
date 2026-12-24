@@ -1844,3 +1844,56 @@ html, body, #root {
     line-height:1.45 !important;
   }
 }
+
+
+/* Make the account-switch action visibly match the DeployLab coral/blue identity */
+.commerce-auth#commerce-auth-panel .commerce-link{
+  display:flex !important;
+  width:100%;
+  min-height:44px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px;
+  box-sizing:border-box;
+  margin:12px 0 0 !important;
+  padding:11px 14px !important;
+  border:1px solid rgba(232,112,119,.22) !important;
+  border-radius:12px !important;
+  background:linear-gradient(105deg,rgba(241,103,119,.14) 0%,rgba(239,145,104,.13) 52%,rgba(82,137,211,.15) 100%) !important;
+  color:#24364e !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1.35;
+  text-align:center;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.commerce-auth#commerce-auth-panel .commerce-link strong{
+  color:#df626f;
+  font-weight:800;
+}
+.commerce-auth#commerce-auth-panel .commerce-link .commerce-auth-switch-arrow{
+  color:#5688cf;
+  font-size:17px;
+  font-weight:800;
+  line-height:1;
+  margin-left:2px;
+}
+.commerce-auth#commerce-auth-panel .commerce-link:hover{
+  background:linear-gradient(105deg,rgba(241,103,119,.22),rgba(239,145,104,.2),rgba(82,137,211,.22)) !important;
+  border-color:rgba(226,112,119,.42) !important;
+  transform:translateY(-1px);
+}
+.commerce-auth#commerce-auth-panel .commerce-link:focus-visible{
+  outline:3px solid rgba(82,137,211,.3);
+  outline-offset:2px;
+}
+@media(max-width:480px){
+  .commerce-auth#commerce-auth-panel .commerce-link{
+    min-height:42px;
+    padding:10px 8px !important;
+    font-size:12px !important;
+    gap:4px;
+  }
+}
