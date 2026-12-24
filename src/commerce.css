@@ -1490,3 +1490,15 @@ html, body, #root {
 .commerce-screen .commerce-list li {
   padding-left:24px !important;
 }
+
+
+/* Final precise alignment: centre each green dot against the first text line */
+.commerce-screen .commerce-list li:before {
+  top:calc((1.48em - 8px) / 2) !important;
+  transform:none !important;
+}
+@media(max-width:899px) {
+  .commerce-screen .commerce-list li:before {
+    top:calc((1.5em - 8px) / 2) !important;
+  }
+}
