@@ -241,7 +241,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <li>Safe educational simulations — no cloud credentials required</li>
         </ul>
         <div className="commerce-price">{price.label} <small>one-time · lifetime access to all workflows and architectures</small></div>
-        <div className="commerce-trust"><b>Created by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
+        <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
       <section className="commerce-preview" aria-label="Illustrative simulation preview">
         <div className="commerce-preview-top"><span className="commerce-preview-dot"></span><span>DEPLOYLAB · SIMULATION PREVIEW</span><span className="commerce-preview-live">DEMO</span></div>
@@ -287,7 +287,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <button className="commerce-dialog-close" type="button" onClick={() => setLegalPage(null)} aria-label="Close">×</button>
           <h2 id="commerce-dialog-title">{legalPage === "about" ? "About DeployLab" : legalPage === "terms" ? "Terms & Conditions" : legalPage === "privacy" ? "Privacy Policy" : "Refund Policy"}</h2>
           {legalPage === "about" ? <>
-            <p><b>DeployLab</b> is a browser-based deployment engineering and DevOps learning platform created by Gajula Pavan Kumar. It helps learners understand how software moves from source code to a running service through guided, interactive and repeatable simulations.</p>
+            <p><b>DeployLab</b> is a browser-based deployment engineering and DevOps learning platform independently designed and developed by Gajula Pavan Kumar. It helps learners understand how software moves from source code to a running service through guided, interactive and repeatable simulations.</p>
             <h3>What you can learn</h3>
             <p><b>Catalogue:</b> 33 deployment workflows and 6 reference architectures are included in the paid catalogue. Workflows cover AWS, Microsoft Azure, Google Cloud and on-premises deployments.</p>
             <p><b>How simulations work:</b> choose a workflow, inspect its architecture and follow guided deployment stages. Depending on the lab, you can run supported simulated terminal commands, inspect command output and logs, advance or replay steps, and practise troubleshooting or rollback decisions. These actions update simulated lab state only; they do not execute against your cloud account or local machine.</p>
