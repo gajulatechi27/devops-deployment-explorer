@@ -1418,3 +1418,44 @@ html, body, #root {
     transition:none !important;
   }
 }
+
+
+/* Sign in uses the same coral-to-blue visual language as the primary demo CTA */
+.commerce-screen > .commerce-topnav .commerce-signin-cta {
+  min-width:148px !important;
+  min-height:54px !important;
+  padding:13px 26px !important;
+  border:1px solid rgba(255,255,255,.34) !important;
+  border-radius:14px !important;
+  background:linear-gradient(105deg,#f15f75 0%,#ed756c 42%,#5689d5 100%) !important;
+  color:#fff !important;
+  font:800 15px/1.2 Inter,ui-sans-serif,system-ui,sans-serif !important;
+  letter-spacing:0 !important;
+  box-shadow:0 9px 22px rgba(224,103,116,.2),0 3px 8px rgba(86,137,213,.12) !important;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease !important;
+}
+.commerce-screen > .commerce-topnav .commerce-signin-cta:hover {
+  transform:translateY(-3px) !important;
+  filter:saturate(1.1) brightness(1.03);
+  border-color:rgba(255,255,255,.55) !important;
+  background:linear-gradient(105deg,#f15f75 0%,#ed756c 42%,#5689d5 100%) !important;
+  color:#fff !important;
+  box-shadow:0 14px 28px rgba(224,103,116,.28),0 6px 14px rgba(86,137,213,.17) !important;
+}
+.commerce-screen > .commerce-topnav .commerce-signin-cta:focus-visible {
+  outline:3px solid rgba(237,117,108,.35) !important;
+  outline-offset:4px;
+}
+@media(max-width:600px) {
+  .commerce-screen > .commerce-topnav .commerce-signin-cta {
+    min-width:108px !important;
+    min-height:46px !important;
+    padding:10px 16px !important;
+    font-size:13px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .commerce-screen > .commerce-topnav .commerce-signin-cta {
+    transition:none !important;
+  }
+}
