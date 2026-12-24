@@ -126,13 +126,14 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   }
 
   async function requestPasswordReset() {
-    if (!supabase) throw new Error("Authentication is not configured.");
-    if (!email.trim()) throw new Error("Enter your account email address first.");
+    if (!supabase) { setMessage("Password recovery is temporarily unavailable. Please contact support."); return; }
+    const cleanEmail = email.trim();
+    if (!cleanEmail) { setMessage("Enter your account email address first."); return; }
     setBusy(true); setMessage("");
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
+      const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo: window.location.origin });
       if (error) throw error;
-      setMessage("Password reset link sent. Check your email and open the link on this device.");
+      setMessage("If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Could not send password reset email."); }
     finally { setBusy(false); }
   }
@@ -186,7 +187,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   }
 
   if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
-  if (!session && resetMode === "update") {
+  if (resetMode === "update") {
     async function submitNewPassword(event: FormEvent) {
       event.preventDefault();
       if (resetPassword.length < 8) { setMessage("Password must be at least 8 characters."); return; }
@@ -259,20 +260,88 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <button className="commerce-dialog-close" type="button" onClick={() => setLegalPage(null)} aria-label="Close">×</button>
           <h2 id="commerce-dialog-title">{legalPage === "about" ? "About DeployLab" : legalPage === "terms" ? "Terms & Conditions" : "Privacy Policy"}</h2>
           {legalPage === "about" ? <>
-            <p>DeployLab is an interactive learning environment for deployment engineering. Explore guided simulations covering cloud infrastructure, Kubernetes, CI/CD, Terraform, security and observability.</p>
-            <p>All workflows are educational simulations. DeployLab does not connect to or create resources in your cloud accounts.</p>
+            <p><b>DeployLab</b> is a browser-based deployment engineering and DevOps learning platform created by Gajula Pavan Kumar. It helps learners understand how software moves from source code to a running service through guided, interactive and repeatable simulations.</p>
+            <h3>What you can learn</h3>
+            <ul>
+              <li><b>Deployment architectures:</b> Explore cloud and on-premises reference designs, application components, infrastructure relationships and deployment flows.</li>
+              <li><b>Deployment simulator:</b> Follow staged CI/CD and release workflows, inspect commands and logs, observe simulated success or failure, and practise retry and rollback decisions.</li>
+              <li><b>Terminal and command practice:</b> Try supported simulated Git, Docker and Kubernetes commands and learn how command output changes application state.</li>
+              <li><b>Infrastructure as Code:</b> Inspect Terraform examples, configuration files and simulated plan/apply concepts.</li>
+              <li><b>Kubernetes:</b> Review workload manifests and practise deployments, services, pods and related operational tasks in a simulated cluster.</li>
+              <li><b>Deployment files:</b> Browse architecture-specific example files such as YAML manifests, Dockerfiles, pipeline definitions and Terraform configuration, and download available reference files for offline study.</li>
+              <li><b>Operations:</b> Study security guidance, cost estimates, runbooks, synthetic observability data and architecture-aware troubleshooting scenarios.</li>
+              <li><b>Learning paths:</b> Work through lessons and knowledge checks connected to deployment scenarios.</li>
+            </ul>
+            <h3>How to get started</h3>
+            <ol>
+              <li>Create a free account with an email address and password, or continue with Google.</li>
+              <li>Open the free demo deployment and select a workspace such as Architectures, Terminal, Terraform or Kubernetes.</li>
+              <li>Inspect the overview, files, commands and guided steps before running the simulation.</li>
+              <li>Advance the simulation, inspect generated logs, practise troubleshooting and use reset to repeat the exercise.</li>
+              <li>Use the file browser to download available sample configuration files and study them locally.</li>
+            </ol>
+            <p><b>Important simulation boundary:</b> DeployLab is an educational simulator. It does not provision, modify or manage real AWS, Azure, GCP or on-premises infrastructure. Commands, costs, logs, metrics, alerts, security checks and deployment results are illustrative. Never enter real cloud credentials, API keys or production secrets.</p>
+            <p><b>Owner:</b> Gajula Pavan Kumar · Hyderabad, India<br/><b>Contact:</b> gajulapavankumar25@gmail.com<br/><b>Support:</b> support@deploylab.live (support mailbox setup pending).</p>
           </> : legalPage === "terms" ? <>
-            <p><b>Use of the service.</b> DeployLab provides educational deployment simulations and learning materials. You are responsible for keeping your account credentials secure and for using the service lawfully.</p>
-            <p><b>Free and paid access.</b> A free account includes the demo experience described on the website. The one-time purchase at the price displayed at checkout is intended to unlock lifetime access to the available deployment experiences for the purchasing account, subject to the service remaining available.</p>
-            <p><b>Payments.</b> Payments are processed by Razorpay. Access is activated only after server-side payment verification. Do not share payment credentials or passwords with anyone claiming to represent DeployLab.</p>
-            <p><b>Availability and changes.</b> We may improve, update or retire learning content and features. We do not guarantee uninterrupted availability or that simulated commands will behave exactly like a live cloud environment.</p>
-            <p><b>Contact.</b> For account or payment questions, use the support contact published on DeployLab.</p>
-            <p className="commerce-legal-draft">Starter terms draft: add the legal operator's name, support contact, governing law and a reviewed refund/cancellation policy before public paid launch.</p>
+            <p><b>Last updated:</b> 24 December 2026</p>
+            <p>These Terms &amp; Conditions govern access to DeployLab at deploylab.live. By creating an account, accessing or purchasing the service, you agree to these terms. If you do not agree, do not use the service.</p>
+            <h3>1. Operator and contact</h3>
+            <p>DeployLab is operated by Gajula Pavan Kumar, an individual based in Hyderabad, India. Contact: gajulapavankumar25@gmail.com. Support: support@deploylab.live (mailbox setup pending).</p>
+            <h3>2. Service description and educational limitations</h3>
+            <p>DeployLab provides browser-based educational content and simulations for deployment engineering, cloud architecture, CI/CD, Terraform, Kubernetes, terminal commands, security, cost estimation, runbooks and observability. Unless expressly stated otherwise, all infrastructure, commands, files, logs, metrics, costs, security results and deployment outcomes are examples or simulations. The service does not connect to or operate your cloud accounts, provision infrastructure, execute commands on your machines or provide production monitoring. You must independently validate any example before using it outside DeployLab.</p>
+            <h3>3. Accounts and security</h3>
+            <p>You must provide accurate account information, keep your password and sign-in methods secure, and promptly notify us of suspected unauthorised access. You are responsible for activity performed through your account, except to the extent applicable law provides otherwise. You must not share, resell, transfer or commercially exploit account access without our written permission.</p>
+            <h3>4. Free and paid access</h3>
+            <p>A free account provides access to the free demo experience as identified in the product interface. Paid access is a one-time purchase for the DeployLab account used at checkout. Once payment is successfully verified by our server, the account is granted lifetime access to the paid deployment experiences then included in the product. “Lifetime” means for as long as the relevant product/service is operated and made available by DeployLab; it is not a promise that every feature will remain unchanged or that the service will operate forever. Access is personal to the purchasing account and is not transferable.</p>
+            <h3>5. Pricing and payment processing</h3>
+            <p>The applicable price and currency are shown before checkout. Payments are processed by Razorpay and may be subject to its terms, payment methods, bank rules, taxes or currency conversion. DeployLab does not receive or store your full card number, UPI PIN or banking password. Paid access is activated only after payment is confirmed and verified. A payment initiation, screenshot or bank debit notification alone does not establish entitlement. If money is debited but access is not activated, contact support with the order/payment reference; do not share card details, UPI PINs or passwords.</p>
+            <h3>6. Refunds and cancellations</h3>
+            <p><b>All purchases are intended to be final and non-refundable once paid access has been successfully activated.</b> Please review the product description, price, account and purchase details before paying. We do not offer discretionary refunds for change of mind, accidental purchase, unused access or failure to use the service. This policy does not exclude or limit any refund, replacement, chargeback, remedy or consumer right that cannot lawfully be excluded, including where the service is not provided, is materially different from its description, or is defective/deficient under applicable law. Duplicate charges, verified payment errors and legally required refunds will be reviewed and handled in accordance with applicable law and payment-provider rules. Contact support with your transaction reference.</p>
+            <h3>7. Acceptable use and intellectual property</h3>
+            <p>You must not misuse the service, attempt unauthorised access, disrupt its operation, upload malware, scrape or redistribute protected content, misrepresent simulations as real production evidence, or use examples to violate law or third-party rights. DeployLab and its original content, branding and software are owned by or licensed to the operator. You may use learning examples for personal study; third-party tools, trademarks and open-source components remain subject to their respective licences.</p>
+            <h3>8. Availability, updates and suspension</h3>
+            <p>We may maintain, update, change or discontinue content and features to improve security, accuracy or operation. We will not intentionally misrepresent a simulated capability as a live integration. We may suspend access for suspected fraud, security threats, unlawful use or material breach, subject to applicable law and any rights you may have.</p>
+            <h3>9. Disclaimers and limitation</h3>
+            <p>The service is provided for educational purposes and, to the extent permitted by law, on an “as available” basis. We do not warrant that simulations are error-free, that sample configurations are suitable for production, or that the service will be uninterrupted. Nothing in these terms excludes liability that cannot be excluded under applicable law, including statutory consumer rights or liability for fraud or wilful misconduct.</p>
+            <h3>10. Governing law and disputes</h3>
+            <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in Hyderabad, Telangana, India.</p>
+            <h3>11. Changes and contact</h3>
+            <p>We may update these terms by publishing a revised version with a new “Last updated” date. Questions or complaints: Gajula Pavan Kumar, gajulapavankumar25@gmail.com; support@deploylab.live (mailbox setup pending).</p>
           </> : <>
-            <p>DeployLab uses your email address and account details to create and secure your account, provide sign-in, remember your access entitlement and respond to support requests.</p>
-            <p>Payments are handled by Razorpay. DeployLab does not store your full card, UPI PIN or banking credentials. Payment status and transaction references are processed by our server to verify access.</p>
-            <p>We use Supabase for authentication and account data and may process technical information needed to operate and protect the service. We do not ask you to provide cloud-provider credentials for the educational simulations.</p>
-            <p>Contact DeployLab support for privacy requests or questions. A final policy should identify the legal operator, contact address, retention periods and applicable privacy rights before public paid launch.</p>
+            <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
+            <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (Hyderabad, India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
+            <h3>1. Information we collect</h3>
+            <ul>
+              <li><b>Account information:</b> email address, name/profile details and authentication identifiers. If you use Google sign-in, Google provides account information permitted by the sign-in flow, such as your email address, name and profile image.</li>
+              <li><b>Account and service records:</b> sign-in/session-related records, account preferences, access entitlements and support correspondence.</li>
+              <li><b>Payment information:</b> order IDs, payment IDs, amount, currency, payment status and verification records. Payments are handled by Razorpay; we do not store full card numbers, UPI PINs or bank passwords.</li>
+              <li><b>Technical and usage information:</b> device/browser information, IP/network information processed by hosting/security services, page and feature usage, diagnostic events and cookies or similar identifiers.</li>
+              <li><b>Local learning state:</b> some simulation and quiz progress may be stored in your browser on your device. Clearing browser storage may remove that local progress.</li>
+            </ul>
+            <h3>2. Why we use information</h3>
+            <p>We use information to create and authenticate accounts, maintain sessions, provide the free demo and paid entitlement, process and verify payments, operate and secure the service, diagnose errors, understand aggregate site usage, display and measure advertising where enabled, respond to support requests, prevent fraud and comply with legal obligations.</p>
+            <h3>3. Service providers and sharing</h3>
+            <ul>
+              <li><b>Supabase:</b> authentication and account/commerce database infrastructure.</li>
+              <li><b>Razorpay:</b> payment checkout and payment processing/verification.</li>
+              <li><b>Google:</b> Google OAuth sign-in, Google Analytics measurement and Google AdSense advertising technologies currently included on the website. Google may use cookies or similar technologies under its own policies and settings.</li>
+              <li><b>Hosting and delivery providers:</b> website/API hosting, security, error handling and content delivery as required to operate DeployLab.</li>
+            </ul>
+            <p>We share only information reasonably needed by these providers to perform their services, to protect the service, or where required by law. We do not sell your personal information.</p>
+            <h3>4. Cookies, analytics and advertising</h3>
+            <p>DeployLab and its providers may use essential storage/cookies for authentication, security and preferences. Google Analytics may use identifiers to measure website usage. Google AdSense may use cookies or similar technologies to serve, limit or measure advertisements, subject to Google settings and applicable requirements. You can manage cookies through your browser and available Google ad/privacy controls; disabling essential cookies may affect sign-in or other functions.</p>
+            <h3>5. Data retention</h3>
+            <p>We retain account and transaction records while needed to provide the service, maintain access entitlements, resolve disputes, prevent fraud and meet legal/accounting obligations. Some payment and security records may need to be retained after account closure. Local learning data remains in your browser until you clear it or it is otherwise removed. We do not promise a fixed deletion period where legal, security or accounting requirements require longer retention.</p>
+            <h3>6. Security</h3>
+            <p>We use service providers and reasonable technical/organisational safeguards intended to protect information. No internet transmission or storage system can be guaranteed completely secure. Do not enter cloud credentials, private keys, production secrets or payment authentication details into DeployLab labs or support messages.</p>
+            <h3>7. Your choices and requests</h3>
+            <p>You may update profile information in your account, manage Google account permissions through Google, and request access, correction or deletion of personal information by contacting us. We may need to verify your identity before acting. Account deletion or data removal may be limited where records must be retained for legal, payment, security or dispute purposes. You may withdraw permissions for optional provider features through the relevant provider settings; this may affect those features.</p>
+            <h3>8. Children</h3>
+            <p>DeployLab is intended for people using it for professional or educational learning and is not directed to children. Do not create an account or submit a child's personal information where parental consent or other legal requirements have not been met.</p>
+            <h3>9. International processing and changes</h3>
+            <p>Our service providers may process information in locations outside your state or country, subject to their infrastructure and applicable law. We may update this policy from time to time and will publish the revised date on this page.</p>
+            <h3>10. Privacy contact and grievance requests</h3>
+            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Hyderabad, India; gajulapavankumar25@gmail.com. Support: support@deploylab.live (mailbox setup pending). We will review and respond in accordance with applicable law.</p>
           </>}
         </section>
       </div>}
