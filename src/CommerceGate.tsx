@@ -231,16 +231,16 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       <section className="commerce-hero">
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
         <h1>Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.</h1>
-        <p className="commerce-lead">Learn through interactive AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, security and observability deployment simulations.</p>
+        <p className="commerce-lead">Explore guided labs for AWS, Azure, Google Cloud, Kubernetes, Terraform, CI/CD, security and observability.</p>
         <button type="button" className="commerce-try-button" onClick={() => setGuestDemo(true)}>Try a free deployment <span aria-hidden="true">→</span></button>
-        <p className="commerce-demo-note">No account required to explore the free demo. No cloud account or credentials needed.</p>
+        <p className="commerce-demo-note">Start instantly — no sign-up, cloud account or credentials required.</p>
         <ul className="commerce-list">
-          <li>Try one complete demo free, no sign-up</li>
-          <li>Unlock all 33 deployment workflows plus 6 reference architectures</li>
-          <li>Keep lifetime access on your account after payment</li>
-          <li>Safe educational simulations — no cloud credentials required</li>
+          <li>One complete guided demo, free</li>
+          <li>33 deployment workflows + 6 reference architectures</li>
+          <li>One-time payment for account-based access</li>
+          <li>Simulated labs — no cloud resources or credentials</li>
         </ul>
-        <div className="commerce-price">{price.label} <small>one-time · lifetime access to all workflows and architectures</small></div>
+        <div className="commerce-price">{price.label} <small>One-time payment · all 33 workflows + 6 architectures</small></div>
         <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
       <section className="commerce-preview" aria-label="Illustrative simulation preview">
