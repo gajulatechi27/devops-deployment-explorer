@@ -1038,3 +1038,98 @@ html, body, #root {
 @media (prefers-reduced-motion:reduce) {
   .commerce-rotating-headline { animation:none; }
 }
+
+
+/* Behind-the-Paycheck-inspired landing palette: warm gradient type on a clean canvas */
+.commerce-screen {
+  background:
+    radial-gradient(circle at 82% 18%,rgba(255,224,214,.34),transparent 23%),
+    linear-gradient(180deg,#fffdfa 0%,#fff 68%,#fffaf7 100%) !important;
+  color:#1b2638 !important;
+}
+.commerce-screen > .commerce-topnav .commerce-topnav-brand {
+  color:#17243a !important;
+}
+.commerce-screen > .commerce-topnav .commerce-topnav-brand span {
+  color:#5277a8 !important;
+}
+.commerce-screen > .commerce-topnav .commerce-signin-cta {
+  color:#23334c !important;
+  border-color:#cbd5e1 !important;
+  background:rgba(255,255,255,.78) !important;
+}
+.commerce-screen > .commerce-topnav .commerce-signin-cta:hover {
+  color:#17243a !important;
+  border-color:#9aaec8 !important;
+  background:#f5f8fc !important;
+}
+.commerce-eyebrow {
+  color:#64748b !important;
+  letter-spacing:.18em !important;
+}
+.commerce-hero h1 {
+  color:#f07868 !important;
+  background:linear-gradient(100deg,#ef6468 0%,#f28b4d 54%,#d69a58 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-weight:780 !important;
+  letter-spacing:-.055em !important;
+  line-height:1.06 !important;
+  min-height:3.18em;
+}
+.commerce-lead {
+  color:#687386 !important;
+}
+.commerce-demo-note {
+  color:#69778b !important;
+}
+.commerce-list li {
+  color:#344256 !important;
+}
+.commerce-list li:before {
+  background:#fff0e9 !important;
+  color:#e87861 !important;
+}
+.commerce-price {
+  color:#1e293b !important;
+}
+.commerce-price small {
+  color:#66758a !important;
+}
+.commerce-trust {
+  border-color:#e7eaf0 !important;
+  background:rgba(255,255,255,.88) !important;
+  color:#475569 !important;
+  box-shadow:0 10px 30px rgba(30,41,59,.045);
+}
+.commerce-trust b {
+  color:#26364d !important;
+}
+.commerce-trust span {
+  color:#69778b !important;
+}
+.commerce-footer {
+  border-color:#e6eaf0 !important;
+  color:#64748b !important;
+}
+.commerce-footer button {
+  color:#526b8b !important;
+}
+.commerce-rotating-headline {
+  animation:commerce-headline-in .72s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes commerce-headline-in {
+  from { opacity:0; transform:translateY(14px); filter:blur(3px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+@media (max-width:899px) {
+  .commerce-hero h1 {
+    min-height:0;
+    font-size:clamp(36px,8vw,54px) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .commerce-rotating-headline { animation:none !important; }
+}
