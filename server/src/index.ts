@@ -141,7 +141,7 @@ app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
 
 app.post("/api/internal/email-outbox/process", asyncRoute(async (req, res) => {
   const configuredSecret = process.env.EMAIL_WORKER_SECRET || "";
-  const suppliedSecret = req.header("authorization")?.replace(/^Bearer\\s+/i, "") || "";
+  const suppliedSecret = req.header("authorization")?.replace(/^Bearer\s+/i, "") || "";
   const expected = Buffer.from(configuredSecret);
   const actual = Buffer.from(suppliedSecret);
   if (!configuredSecret || expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
