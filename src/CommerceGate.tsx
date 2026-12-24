@@ -241,6 +241,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <li>Safe educational simulations — no cloud credentials required</li>
         </ul>
         <div className="commerce-price">{price.label} <small>one-time · lifetime access to all deployments</small></div>
+        <div className="commerce-trust"><b>Created by Gajula Pavan Kumar</b><span>Questions? gajulapavankumar25@gmail.com</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
       <section className="commerce-auth">
         <h2>{mode === "signup" ? "Create your free account" : "Welcome back"}</h2>
