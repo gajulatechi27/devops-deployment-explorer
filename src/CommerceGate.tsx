@@ -310,21 +310,21 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             </ul>
             <h3>How to get started</h3>
             <ol>
-              <li>Create a free account with an email address and password, or continue with Google.</li>
+              <li>Try the free demo without signing up. Create an account when you want to buy access.</li>
               <li>Open the free demo deployment and select a workspace such as Architectures, Terminal, Terraform or Kubernetes.</li>
               <li>Inspect the overview, files, commands and guided steps before running the simulation.</li>
               <li>Advance the simulation, inspect generated logs, practise troubleshooting and use reset to repeat the exercise.</li>
               <li>Use the file browser to download available sample configuration files and study them locally.</li>
             </ol>
             <p><b>Important simulation boundary:</b> DeployLab is an educational simulator. It does not provision, modify or manage real AWS, Azure, GCP or on-premises infrastructure. Commands, costs, logs, metrics, alerts, security checks and deployment results are illustrative. Never enter real cloud credentials, API keys or production secrets.</p>
-            <p><b>Owner:</b> Gajula Pavan Kumar · Hyderabad, India<br/><b>Support:</b> support@deploylab.live.</p>
+            <h3>Contact &amp; Grievance Officer</h3><p>Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer<br/>Address: [Full postal address to be added]<br/>Phone: [Phone number to be added]<br/>Email: support@deploylab.live<br/>We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
           </> : legalPage === "refund" ? <>
             <p><b>Last updated: 24 December 2026</b></p>
             <p><b>After paid access is activated, purchases are non-refundable for change of mind, accidental purchase or non-use.</b> Please check the account, product description and ₹499 price before checkout.</p>
             <h3>Eligible payment issues</h3>
             <ul>
               <li><b>Duplicate charge:</b> report the duplicate transaction within 7 calendar days of the charge. Verified duplicate payments will be refunded to the original payment method, subject to payment-provider processing.</li>
-              <li><b>Payment debited but access not activated:</b> contact support within 7 calendar days with the order/payment reference so the payment can be checked and access corrected or the payment refunded where appropriate.</li>
+              <li><b>Payment debited but access not activated:</b> contact support within 7 calendar days with the order/payment reference. We will activate access or refund the payment.</li>
               <li><b>Defective, deficient or materially misdescribed service:</b> contact support as soon as possible. Applicable statutory consumer rights and remedies are not restricted by the 7-day reporting period or this policy.</li>
             </ul>
             <p>Refunds required by applicable law will be provided as required. This policy does not limit mandatory consumer rights, chargeback rights or remedies available under applicable law. Contact support@deploylab.live and include only your order/payment reference; never share card details, UPI PINs or passwords.</p>
@@ -332,17 +332,17 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <p><b>Last updated:</b> 24 December 2026</p>
             <p>These Terms &amp; Conditions govern access to DeployLab at deploylab.live. By creating an account, accessing or purchasing the service, you agree to these terms. If you do not agree, do not use the service.</p>
             <h3>1. Operator and contact</h3>
-            <p>DeployLab is operated by Gajula Pavan Kumar, an individual based in Hyderabad, India. Support: support@deploylab.live.</p>
+            <p>DeployLab is operated by Gajula Pavan Kumar, India. Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
             <h3>2. Service description and educational limitations</h3>
             <p>DeployLab provides browser-based educational content and simulations for deployment engineering, cloud architecture, CI/CD, Terraform, Kubernetes, terminal commands, security, cost estimation, runbooks and observability. Unless expressly stated otherwise, all infrastructure, commands, files, logs, metrics, costs, security results and deployment outcomes are examples or simulations. The service does not connect to or operate your cloud accounts, provision infrastructure, execute commands on your machines or provide production monitoring. You must independently validate any example before using it outside DeployLab.</p>
             <h3>3. Accounts and security</h3>
             <p>You must provide accurate account information, keep your password and sign-in methods secure, and promptly notify us of suspected unauthorised access. You are responsible for activity performed through your account, except to the extent applicable law provides otherwise. You must not share, resell, transfer or commercially exploit account access without our written permission.</p>
             <h3>4. Free and paid access</h3>
-            <p>A free account provides access to the free demo experience as identified in the product interface. Paid access is a one-time purchase for the DeployLab account used at checkout. Once payment is successfully verified by our server, the account is granted lifetime access to the paid deployment experiences then included in the product. “Lifetime” means for as long as the relevant product/service is operated and made available by DeployLab; it is not a promise that every feature will remain unchanged or that the service will operate forever. Access is personal to the purchasing account and is not transferable.</p>
-            <h3>5. Pricing and payment processing</h3>
+            <p>You can try the free demo without signing up. Create an account when you want to purchase paid access. The free demo scope is identified in the product interface. Paid access is a one-time purchase for the DeployLab account used at checkout. Once payment is successfully verified by our server, the account is granted lifetime access to the paid deployment experiences then included in the product. “Lifetime” means for as long as the relevant product/service is operated and made available by DeployLab; it is not a promise that every feature will remain unchanged or that the service will operate forever. Access is personal to the purchasing account and is not transferable.</p>
+            <h3>5. Pricing, payment processing and delivery</h3><p>Digital service only. Access is activated on your account after payment is verified; nothing is shipped.</p>
             <p>The applicable price and currency are shown before checkout. Payments are processed by Razorpay and may be subject to its terms, payment methods, bank rules, taxes or currency conversion. DeployLab does not receive or store your full card number, UPI PIN or banking password. Paid access is activated only after payment is confirmed and verified. A payment initiation, screenshot or bank debit notification alone does not establish entitlement. If money is debited but access is not activated, contact support with the order/payment reference; do not share card details, UPI PINs or passwords.</p>
             <h3>6. Refunds and cancellations</h3>
-            <p>Paid access is non-refundable for change of mind, accidental purchase or non-use once activated. Report duplicate charges or payment debited without access within 7 calendar days of the transaction, with the order/payment reference, for investigation and refund/correction where verified. Defective, deficient or materially misdescribed service issues should be reported promptly. Nothing in this policy limits statutory consumer rights, chargeback rights or remedies, or refunds required by applicable law. See the Refund Policy for details.</p>
+            <p>Paid access is non-refundable for change of mind, accidental purchase or non-use once activated. Report duplicate charges or payment debited without access within 7 calendar days of the transaction, with the order/payment reference, We will activate access or refund the payment. Approved refunds are initiated within [X] working days. Approved refunds are initiated within [X] working days. Defective, deficient or materially misdescribed service issues should be reported promptly. Nothing in this policy limits statutory consumer rights, chargeback rights or remedies, or refunds required by applicable law. See the Refund Policy for details.</p>
             <h3>7. Acceptable use and intellectual property</h3>
             <p>You must not misuse the service, attempt unauthorised access, disrupt its operation, upload malware, scrape or redistribute protected content, misrepresent simulations as real production evidence, or use examples to violate law or third-party rights. DeployLab and its original content, branding and software are owned by or licensed to the operator. You may use learning examples for personal study; third-party tools, trademarks and open-source components remain subject to their respective licences.</p>
             <h3>8. Availability, updates and suspension</h3>
@@ -350,12 +350,12 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>9. Disclaimers and limitation</h3>
             <p>The service is provided for educational purposes and, to the extent permitted by law, on an “as available” basis. We do not warrant that simulations are error-free, that sample configurations are suitable for production, or that the service will be uninterrupted. Nothing in these terms excludes liability that cannot be excluded under applicable law, including statutory consumer rights or liability for fraud or wilful misconduct.</p>
             <h3>10. Governing law and disputes</h3>
-            <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in Hyderabad, Telangana, India.</p>
+            <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in India.</p>
             <h3>11. Changes and contact</h3>
             <p>We may update these terms by publishing a revised version with a new “Last updated” date. Questions or complaints: Gajula Pavan Kumar, support@deploylab.live.</p>
           </> : <>
             <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
-            <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (Hyderabad, India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
+            <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
             <h3>1. Information we collect</h3>
             <ul>
               <li><b>Account information:</b> email address, name/profile details and authentication identifiers. If you use Google sign-in, Google provides account information permitted by the sign-in flow, such as your email address, name and profile image.</li>
@@ -383,11 +383,11 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>7. Your choices and requests</h3>
             <p>You may update profile information in your account, manage Google account permissions through Google, and request access, correction or deletion of personal information by contacting us. We may need to verify your identity before acting. Account deletion or data removal may be limited where records must be retained for legal, payment, security or dispute purposes. You may withdraw permissions for optional provider features through the relevant provider settings; this may affect those features.</p>
             <h3>8. Children</h3>
-            <p>DeployLab is intended for people using it for professional or educational learning and is not directed to children. Do not create an account or submit a child's personal information where parental consent or other legal requirements have not been met.</p>
+            <p>You must be 18 years or older to create a DeployLab account or purchase access. DeployLab is not intended for children.</p>
             <h3>9. International processing and changes</h3>
             <p>Our service providers may process information in locations outside your state or country, subject to their infrastructure and applicable law. We may update this policy from time to time and will publish the revised date on this page.</p>
             <h3>10. Privacy contact and grievance requests</h3>
-            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Hyderabad, India; support@deploylab.live. We will review and respond in accordance with applicable law.</p>
+            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
           </>}
         </section>
       </div>}
