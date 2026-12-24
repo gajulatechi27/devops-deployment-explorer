@@ -1025,3 +1025,16 @@ html, body, #root {
   color:#fff !important;
   box-shadow:0 0 0 3px rgba(96,165,250,.1) !important;
 }
+
+
+/* Rotating hero headline: subtle transition without shifting the layout */
+.commerce-rotating-headline {
+  animation:commerce-headline-in .42s ease both;
+}
+@keyframes commerce-headline-in {
+  from { opacity:.35; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .commerce-rotating-headline { animation:none; }
+}
