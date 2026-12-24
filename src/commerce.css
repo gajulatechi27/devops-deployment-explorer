@@ -133,3 +133,5 @@
 .commerce-apple{margin-top:9px}
 .commerce-apple b{font-size:19px;color:#111827}
 @media(max-width:850px){.commerce-screen{grid-template-columns:1fr;padding:24px 18px;gap:24px}.commerce-auth{max-width:480px;width:100%;padding:24px}.commerce-eyebrow{margin-top:24px}}
+
+.commerce-apple .apple-mark{font-family:Arial,sans-serif;font-size:20px;line-height:1;color:#111827}
