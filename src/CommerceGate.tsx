@@ -236,7 +236,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <p className="commerce-demo-note">No account required to explore the free demo. No cloud account or credentials needed.</p>
         <ul className="commerce-list">
           <li>Create a free account and try one complete demo deployment</li>
-          <li>Upgrade once to unlock all 49 deployment experiences</li>
+          <li>Unlock all 33 deployment workflows plus 6 reference architectures</li>
           <li>Keep lifetime access on your account after payment</li>
           <li>Safe educational simulations — no cloud credentials required</li>
         </ul>
