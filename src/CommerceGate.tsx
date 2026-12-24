@@ -186,6 +186,34 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   }
 
   if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
+  if (!session && resetMode === "update") {
+    async function submitNewPassword(event: FormEvent) {
+      event.preventDefault();
+      if (resetPassword.length < 8) { setMessage("Password must be at least 8 characters."); return; }
+      if (resetPassword !== resetConfirmPassword) { setMessage("Passwords do not match."); return; }
+      setBusy(true); setMessage("");
+      try {
+        const { error } = await supabase!.auth.updateUser({ password: resetPassword });
+        if (error) throw error;
+        await supabase!.auth.signOut();
+        setResetMode(null); setResetPassword(""); setResetConfirmPassword("");
+        setPassword(""); setMessage("Password updated. Sign in using your new password.");
+      } catch (error) { setMessage(error instanceof Error ? error.message : "Could not update password."); }
+      finally { setBusy(false); }
+    }
+    return <main className="commerce-screen"><section className="commerce-auth">
+      <div className="commerce-brand">DEPLOY<span>LAB</span></div>
+      <h2>Create a new password</h2>
+      <p>Choose a new password for your DeployLab account.</p>
+      <form onSubmit={submitNewPassword}>
+        <label>New password<input type="password" minLength={8} required autoComplete="new-password" value={resetPassword} onChange={event => setResetPassword(event.target.value)} /></label>
+        <label>Confirm new password<input type="password" minLength={8} required autoComplete="new-password" value={resetConfirmPassword} onChange={event => setResetConfirmPassword(event.target.value)} /></label>
+        <button className="commerce-primary" disabled={busy}>{busy ? "Updating…" : "Update password"}</button>
+      </form>
+      {message && <p className="commerce-message" role="status">{message}</p>}
+    </section></main>;
+  }
+
   if (!session) {
     return <main className="commerce-screen">
       <section className="commerce-hero">
