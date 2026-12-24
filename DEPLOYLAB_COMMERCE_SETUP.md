@@ -55,8 +55,7 @@ The Terms and Conditions screen currently contains an initial product draft, not
 - The public entry screen opens in email/password sign-in mode. New visitors can choose "New to DeployLab? Create a free account".
 - The frontend displays ₹499 for an India locale and US$5.99 for other detected locales. The API independently creates a fixed INR 49,900-paise or USD 599-cent Razorpay order; it does not trust a browser-supplied amount.
 - Set `PRODUCT_AMOUNT_USD_CENTS=599` in Render if you want to override the default. USD checkout requires the Razorpay account to be eligible for and configured to accept international payments. Test this in Razorpay Test Mode before enabling production payments.
-- Google and Apple buttons use Supabase Auth OAuth. In Supabase Authentication → Sign In / Providers, enable Google and Apple and enter each provider's client credentials. Add the deployed DeployLab origin and Supabase callback URL to the corresponding Google Cloud OAuth and Apple Developer service configuration. Also add the deployed origin to Supabase Auth URL Configuration → Redirect URLs.
-- Apple sign-in requires an Apple Developer account, a Services ID, a Sign in with Apple key and the associated team/key details. The button will not authenticate until Apple is configured.
+- Google sign-in uses Supabase Auth OAuth. In Supabase Authentication → Sign In / Providers, enable Google and enter its client credentials. Add the deployed DeployLab origin and Supabase callback URL to Google Cloud OAuth. Also add the deployed origin to Supabase Auth URL Configuration → Redirect URLs.
 - Regional display detection currently uses the browser's locale region. If a visitor's browser locale does not match their country, the displayed checkout currency may not match their location; consider adding an explicit country selector or server-side geolocation before a broad international launch.
 
 
