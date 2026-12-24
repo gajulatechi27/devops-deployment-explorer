@@ -317,7 +317,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
               <li>Use the file browser to download available sample configuration files and study them locally.</li>
             </ol>
             <p><b>Important simulation boundary:</b> DeployLab is an educational simulator. It does not provision, modify or manage real AWS, Azure, GCP or on-premises infrastructure. Commands, costs, logs, metrics, alerts, security checks and deployment results are illustrative. Never enter real cloud credentials, API keys or production secrets.</p>
-            <h3>Contact &amp; Grievance Officer</h3><p>Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer<br/>Address: [Full postal address to be added]<br/>Phone: [Phone number to be added]<br/>Email: support@deploylab.live<br/>We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
+            <h3>Contact &amp; Grievance Officer</h3><p>Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer<br/>Address: [Full postal address to be added]<br/>Phone: [Phone number to be added]<br/>Email: support@deploylab.live<br/>We acknowledge complaints within 48 hours and resolve them within one month.</p>
           </> : legalPage === "refund" ? <>
             <p><b>Last updated: 24 December 2026</b></p>
             <p><b>After paid access is activated, purchases are non-refundable for change of mind, accidental purchase or non-use.</b> Please check the account, product description and ₹499 price before checkout.</p>
@@ -328,12 +328,13 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
               <li><b>Defective, deficient or materially misdescribed service:</b> contact support as soon as possible. Applicable statutory consumer rights and remedies are not restricted by the 7-day reporting period or this policy.</li>
             </ul>
             <p>Approved refunds are initiated within [X] working days.</p>
+            <p>Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and resolve them within one month.</p>
             <p>Refunds required by applicable law will be provided as required. This policy does not limit mandatory consumer rights, chargeback rights or remedies available under applicable law. Contact support@deploylab.live and include only your order/payment reference; never share card details, UPI PINs or passwords.</p>
           </> : legalPage === "terms" ? <>
             <p><b>Last updated:</b> 24 December 2026</p>
             <p>These Terms &amp; Conditions govern access to DeployLab at deploylab.live. By creating an account, accessing or purchasing the service, you agree to these terms. If you do not agree, do not use the service.</p>
             <h3>1. Operator and contact</h3>
-            <p>DeployLab is operated by Gajula Pavan Kumar, India. Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
+            <p>DeployLab is operated by Gajula Pavan Kumar, India. Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and resolve them within one month.</p>
             <h3>2. Service description and educational limitations</h3>
             <p>DeployLab provides browser-based educational content and simulations for deployment engineering, cloud architecture, CI/CD, Terraform, Kubernetes, terminal commands, security, cost estimation, runbooks and observability. Unless expressly stated otherwise, all infrastructure, commands, files, logs, metrics, costs, security results and deployment outcomes are examples or simulations. The service does not connect to or operate your cloud accounts, provision infrastructure, execute commands on your machines or provide production monitoring. You must independently validate any example before using it outside DeployLab.</p>
             <h3>3. Accounts and security</h3>
@@ -354,7 +355,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in India.</p>
             <h3>11. Changes and contact</h3>
             <p>We may update these terms by publishing a revised version with a new “Last updated” date.</p>
-            <p>Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
+            <p>Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and resolve them within one month.</p>
           </> : <>
             <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
             <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
@@ -389,7 +390,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>9. International processing and changes</h3>
             <p>Our service providers may process information in locations outside your state or country, subject to their infrastructure and applicable law. We may update this policy from time to time and will publish the revised date on this page.</p>
             <h3>10. Privacy contact and grievance requests</h3>
-            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and aim to resolve them within one month.</p>
+            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: [Full postal address to be added]. Phone: [Phone number to be added]. Email: support@deploylab.live. We acknowledge complaints within 48 hours and resolve them within one month.</p>
           </>}
         </section>
       </div>}
