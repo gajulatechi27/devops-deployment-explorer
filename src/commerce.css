@@ -1897,3 +1897,23 @@ html, body, #root {
     gap:4px;
   }
 }
+
+
+/* Keep the sign-in helper copy on one line and tighten its position */
+.commerce-auth#commerce-auth-panel>p{
+  margin-top:4px !important;
+  margin-bottom:10px !important;
+  line-height:1.35 !important;
+}
+@media(max-width:520px){
+  .commerce-auth#commerce-auth-panel>p{
+    white-space:nowrap !important;
+    font-size:clamp(10px,3.05vw,13px) !important;
+    letter-spacing:-.015em;
+    margin-top:2px !important;
+    margin-bottom:8px !important;
+  }
+  .commerce-auth#commerce-auth-panel h2{
+    margin-bottom:2px !important;
+  }
+}
