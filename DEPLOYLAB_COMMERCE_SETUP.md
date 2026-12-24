@@ -65,3 +65,14 @@ The Terms and Conditions screen currently contains an initial product draft, not
 - In Profile → Account security, signed-in users can set or change an email/password credential. This also lets Google OAuth users add a separate DeployLab password while retaining Google sign-in.
 - In Supabase Authentication → URL Configuration, make sure the deployed site origin is listed in Redirect URLs (for example `https://deploylab.live/**`). Configure the email template for password recovery and verify its link redirects to the site.
 - Test with a dedicated account: request reset, open the email link, set a new password, then sign in using email/password. Also test setting a password from Profile while signed in through Google.
+
+
+## Public legal and support information
+- The public About, Terms & Conditions and Privacy Policy content is maintained in `src/CommerceGate.tsx` (unauthenticated landing-page dialogs) and `src/App.tsx` (signed-in Settings page).
+- Public operator details currently published: Gajula Pavan Kumar, individual operator, Hyderabad, India.
+- Public contact email: gajulapavankumar25@gmail.com.
+- Proposed support address: support@deploylab.live. **This mailbox has not been provisioned yet.** Create and test the mailbox/forwarding in the domain email provider before publishing it as a working support channel or accepting paid customers. Until then, the public contact email is the working contact.
+- The Terms state that purchases are final after successful access activation, while preserving mandatory statutory rights and remedies. Do not remove this exception or represent a blanket no-refund clause as overriding Indian consumer law.
+- The Privacy Policy describes current Supabase Auth/database, Razorpay, Google OAuth, Google Analytics, Google AdSense and hosting/security provider usage. Revisit it whenever providers, analytics, advertising, data flows or retention practices change.
+- Before launch, have an India-qualified lawyer review the Terms, privacy notice, refund language, consumer grievance process and applicability of the DPDP Act/Rules and Consumer Protection (E-Commerce) Rules to the actual operating model.
+- Supabase owner configuration still required: in Authentication → URL Configuration, set the production Site URL to `https://deploylab.live` and allow `https://deploylab.live/**` (and the exact local development callback only if needed). Test signup confirmation, Google OAuth and password recovery on the production domain.
