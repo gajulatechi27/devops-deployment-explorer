@@ -358,12 +358,12 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <button className="commerce-primary" disabled={busy || !supabase}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
         </form>
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
-        <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
+        <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b className="commerce-google-mark" aria-hidden="true">G</b> Continue with Google</button>
         {mode === "login" && <button type="button" className="commerce-link" onClick={() => void requestPasswordReset()} disabled={busy}>Forgot password?</button>}
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
-        {mode === "signup" && <p className="commerce-auth-terms">By creating an account, you agree to our <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("terms"); }}>Terms &amp; Conditions</button> and <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("privacy"); }}>Privacy Policy</button>.</p>}
+        <p className="commerce-auth-terms">{mode === "signup" ? "By creating an account, you agree to our " : "Please review our "}<button type="button" onClick={() => { setAuthOpen(false); setLegalPage("terms"); }}>Terms &amp; Conditions</button> and <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("privacy"); }}>Privacy Policy</button>.</p>
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
         <small className="commerce-legal">Your paid access is activated once your payment is successfully confirmed. Your account retains its access when you sign in on another device.</small>
