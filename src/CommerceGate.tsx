@@ -231,7 +231,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       <section className="commerce-hero">
         <div className="commerce-brand" style={{display:"block",position:"relative",visibility:"visible",opacity:1,color:"#edf4ff",fontSize:"clamp(38px,3vw,48px)",fontWeight:950,lineHeight:1.1,letterSpacing:".08em",margin:"0 0 34px",zIndex:2}}>DEPLOY<span style={{color:"#60a5fa"}}>LAB</span></div>
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
-        <h1>Build confidence in real-world deployment workflows.</h1>
+        <h1>Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.</h1>
         <p className="commerce-lead">Learn through interactive AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, security and observability deployment simulations.</p>
         <button type="button" className="commerce-try-button" onClick={() => setGuestDemo(true)}>Try a free deployment <span aria-hidden="true">→</span></button>
         <p className="commerce-demo-note">No account required to explore the free demo. No cloud account or credentials needed.</p>
@@ -243,6 +243,18 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         </ul>
         <div className="commerce-price">{price.label} <small>one-time · lifetime access to all workflows and architectures</small></div>
         <div className="commerce-trust"><b>Created by Gajula Pavan Kumar</b><span>Support: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
+      </section>
+      <section className="commerce-preview" aria-label="Illustrative simulation preview">
+        <div className="commerce-preview-top"><span className="commerce-preview-dot"></span><span>DEPLOYLAB · SIMULATION PREVIEW</span><span className="commerce-preview-live">DEMO</span></div>
+        <div className="commerce-preview-heading"><div><small>AWS · KUBERNETES</small><h2>GitHub Actions → Amazon EKS</h2></div><span className="commerce-preview-status">● Simulated</span></div>
+        <div className="commerce-preview-flow">
+          <div className="commerce-preview-node"><b>01</b><strong>GitHub</strong><small>Source</small></div><span className="commerce-preview-arrow">→</span>
+          <div className="commerce-preview-node"><b>02</b><strong>Actions</strong><small>Build &amp; test</small></div><span className="commerce-preview-arrow">→</span>
+          <div className="commerce-preview-node"><b>03</b><strong>Amazon ECR</strong><small>Image registry</small></div><span className="commerce-preview-arrow">→</span>
+          <div className="commerce-preview-node"><b>04</b><strong>Amazon EKS</strong><small>Rollout</small></div>
+        </div>
+        <div className="commerce-preview-terminal"><div><i></i><i></i><i></i><span>SIMULATED TERMINAL</span></div><code>$ kubectl apply -f deployment.yaml</code><code className="commerce-preview-ok">deployment.apps/web configured</code><code>$ kubectl rollout status deploy/web</code><code className="commerce-preview-ok">deployment successfully rolled out</code></div>
+        <p className="commerce-preview-caption">Illustrative preview of a guided lab. Run supported simulated commands, inspect output and logs, step through the workflow, and practise recovery decisions. No real cloud resources are created.</p>
       </section>
       {authOpen && <section className="commerce-auth" id="commerce-auth-panel">
         <button type="button" className="commerce-dialog-close" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
