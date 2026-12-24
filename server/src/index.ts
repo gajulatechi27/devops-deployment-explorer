@@ -11,8 +11,8 @@ for (const key of required) if (!process.env[key]) throw new Error(`Missing requ
 
 const app = express();
 const port = Number(process.env.PORT || 4242);
-const amount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
-const currency = process.env.PRODUCT_CURRENCY || "INR";
+const inrAmount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
+const usdAmount = Number(process.env.PRODUCT_AMOUNT_USD_CENTS || 599);
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
   auth: { autoRefreshToken: false, persistSession: false }
@@ -50,7 +50,7 @@ app.get("/api/me/access", requireUser, asyncRoute(async (req, res) => {
 }));
 
 app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) => {
-  const input = z.object({}).safeParse(req.body ?? {});
+  const input = z.object({ currency: z.enum(["INR", "USD"]).default("INR") }).safeParse(req.body ?? {});
   if (!input.success) return res.status(400).json({ error: "Invalid request" });
 
   const { data: existing, error: entitlementError } = await supabase.from("entitlements")
@@ -58,6 +58,8 @@ app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) 
   if (entitlementError) throw entitlementError;
   if (existing) return res.status(409).json({ error: "Lifetime access is already active" });
 
+  const currency = input.data.currency;
+  const amount = currency === "USD" ? usdAmount : inrAmount;
   const receipt = `dl_${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;
   const order = await razorpay.orders.create({ amount, currency, receipt, notes: { user_id: req.user!.id, product_key: "deploylab_all" } });
   const { error } = await supabase.from("payment_orders").insert({
@@ -75,20 +77,21 @@ const verifySchema = z.object({
 });
 
 async function grantLifetimeAccess(paymentId: string, orderId: string, userId: string) {
-  const payment = await razorpay.payments.fetch(paymentId);
-  if (payment.order_id !== orderId || payment.status !== "captured" || Number(payment.amount) !== amount || payment.currency !== currency) {
-    throw new Error("Payment is not captured for the expected order and amount");
-  }
   const { data: order, error: orderError } = await supabase.from("payment_orders")
     .select("id,user_id,status,product_key,amount_paise,currency")
     .eq("razorpay_order_id", orderId).maybeSingle();
   if (orderError) throw orderError;
   if (!order || order.user_id !== userId || order.product_key !== "deploylab_all" ||
-      order.amount_paise !== amount || order.currency !== currency) throw new Error("Order does not match this account or product");
+      !["INR", "USD"].includes(order.currency)) throw new Error("Order does not match this account or product");
+  const expectedAmount = order.currency === "USD" ? usdAmount : inrAmount;
+  const payment = await razorpay.payments.fetch(paymentId);
+  if (payment.order_id !== orderId || payment.status !== "captured" || Number(payment.amount) !== expectedAmount || payment.currency !== order.currency || Number(order.amount_paise) !== expectedAmount) {
+    throw new Error("Payment is not captured for the expected order and amount");
+  }
 
   const { error: paymentError } = await supabase.from("payment_records").upsert({
     razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
-    amount_paise: amount, currency, status: "captured"
+    amount_paise: Number(order.amount_paise), currency: order.currency, status: "captured"
   }, { onConflict: "razorpay_payment_id" });
   if (paymentError) throw paymentError;
 
