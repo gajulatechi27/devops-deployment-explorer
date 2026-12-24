@@ -59,9 +59,10 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | null>(null);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
 
+  // DeployLab currently displays and charges one fixed India price to all visitors.
+  // Keep the checkout currency aligned with the displayed ₹499 price.
   useEffect(() => {
-    const country = (Intl.DateTimeFormat().resolvedOptions().locale.split("-")[1] || "").toUpperCase();
-    if (country && country !== "IN") setPrice({amount:599,currency:"USD",symbol:"$",label:"$5.99"});
+    setPrice({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
   }, []);
 
   useEffect(() => {
