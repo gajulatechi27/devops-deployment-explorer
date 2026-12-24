@@ -56,8 +56,9 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | null>(null);
+  const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | "refund" | null>(null);
   const [guestDemo, setGuestDemo] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
 
   // DeployLab currently displays and charges one fixed India price to all visitors.
@@ -225,7 +226,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     return <main className="commerce-screen">
       <nav className="commerce-topnav" aria-label="Main navigation">
         <span className="commerce-topnav-brand">DEPLOY<span>LAB</span></span>
-        <button type="button" onClick={() => document.getElementById("commerce-auth-panel")?.scrollIntoView({behavior:"smooth",block:"center"})}>Sign in</button>
+        <button type="button" onClick={() => setAuthOpen(true)}>Sign in</button>
       </nav>
       <section className="commerce-hero">
         <div className="commerce-brand" style={{display:"block",position:"relative",visibility:"visible",opacity:1,color:"#edf4ff",fontSize:"clamp(38px,3vw,48px)",fontWeight:950,lineHeight:1.1,letterSpacing:".08em",margin:"0 0 34px",zIndex:2}}>DEPLOY<span style={{color:"#60a5fa"}}>LAB</span></div>
@@ -235,16 +236,17 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <button type="button" className="commerce-try-button" onClick={() => setGuestDemo(true)}>Try a free deployment <span aria-hidden="true">→</span></button>
         <p className="commerce-demo-note">No account required to explore the free demo. No cloud account or credentials needed.</p>
         <ul className="commerce-list">
-          <li>Create a free account and try one complete demo deployment</li>
+          <li>Try one complete demo free, no sign-up</li>
           <li>Unlock all 33 deployment workflows plus 6 reference architectures</li>
           <li>Keep lifetime access on your account after payment</li>
           <li>Safe educational simulations — no cloud credentials required</li>
         </ul>
-        <div className="commerce-price">{price.label} <small>one-time · lifetime access to all deployments</small></div>
-        <div className="commerce-trust"><b>Created by Gajula Pavan Kumar</b><span>Questions? gajulapavankumar25@gmail.com</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
+        <div className="commerce-price">{price.label} <small>one-time · lifetime access to all workflows and architectures</small></div>
+        <div className="commerce-trust"><b>Created by Gajula Pavan Kumar</b><span>Support: support@deploylab.live</span><span>One-time payment · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
-      <section className="commerce-auth">
-        <h2>{mode === "signup" ? "Create your free account" : "Welcome back"}</h2>
+      {authOpen && <section className="commerce-auth" id="commerce-auth-panel">
+        <button type="button" className="commerce-dialog-close" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
+        <h2>{mode === "signup" ? "Create your free account" : "Sign in"}</h2>
         <p>{mode === "signup" ? "Start with one free demo deployment. No payment required." : "Sign in to continue to your DeployLab workspace."}</p>
         <form onSubmit={authenticate}>
           {mode === "signup" && <label>Full name<input type="text" autoComplete="name" required maxLength={80} value={name} onChange={event => setName(event.target.value)} placeholder="Your full name" /></label>}
@@ -266,12 +268,13 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <button type="button" onClick={() => setLegalPage("about")}>About DeployLab</button>
           <button type="button" onClick={() => setLegalPage("terms")}>Terms &amp; Conditions</button>
           <button type="button" onClick={() => setLegalPage("privacy")}>Privacy Policy</button>
+          <button type="button" onClick={() => setLegalPage("refund")}>Refund Policy</button>
         </footer>
-      </section>
+      </section>}
       {legalPage && <div className="commerce-dialog-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setLegalPage(null); }}>
         <section className="commerce-dialog" role="dialog" aria-modal="true" aria-labelledby="commerce-dialog-title">
           <button className="commerce-dialog-close" type="button" onClick={() => setLegalPage(null)} aria-label="Close">×</button>
-          <h2 id="commerce-dialog-title">{legalPage === "about" ? "About DeployLab" : legalPage === "terms" ? "Terms & Conditions" : "Privacy Policy"}</h2>
+          <h2 id="commerce-dialog-title">{legalPage === "about" ? "About DeployLab" : legalPage === "terms" ? "Terms & Conditions" : legalPage === "privacy" ? "Privacy Policy" : "Refund Policy"}</h2>
           {legalPage === "about" ? <>
             <p><b>DeployLab</b> is a browser-based deployment engineering and DevOps learning platform created by Gajula Pavan Kumar. It helps learners understand how software moves from source code to a running service through guided, interactive and repeatable simulations.</p>
             <h3>What you can learn</h3>
@@ -294,12 +297,22 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
               <li>Use the file browser to download available sample configuration files and study them locally.</li>
             </ol>
             <p><b>Important simulation boundary:</b> DeployLab is an educational simulator. It does not provision, modify or manage real AWS, Azure, GCP or on-premises infrastructure. Commands, costs, logs, metrics, alerts, security checks and deployment results are illustrative. Never enter real cloud credentials, API keys or production secrets.</p>
-            <p><b>Owner:</b> Gajula Pavan Kumar · Hyderabad, India<br/><b>Contact:</b> gajulapavankumar25@gmail.com<br/><b>Support:</b> support@deploylab.live (support mailbox setup pending).</p>
+            <p><b>Owner:</b> Gajula Pavan Kumar · Hyderabad, India<br/><b>Support:</b> support@deploylab.live (mailbox setup pending).</p>
+          </> : legalPage === "refund" ? <>
+            <p><b>Last updated: 24 December 2026</b></p>
+            <p><b>After paid access is activated, purchases are non-refundable for change of mind, accidental purchase or non-use.</b> Please check the account, product description and ₹499 price before checkout.</p>
+            <h3>Eligible payment issues</h3>
+            <ul>
+              <li><b>Duplicate charge:</b> report the duplicate transaction within 7 calendar days of the charge. Verified duplicate payments will be refunded to the original payment method, subject to payment-provider processing.</li>
+              <li><b>Payment debited but access not activated:</b> contact support within 7 calendar days with the order/payment reference so the payment can be checked and access corrected or the payment refunded where appropriate.</li>
+              <li><b>Defective, deficient or materially misdescribed service:</b> contact support as soon as possible. Applicable statutory consumer rights and remedies are not restricted by the 7-day reporting period or this policy.</li>
+            </ul>
+            <p>Refunds required by applicable law will be provided as required. This policy does not limit mandatory consumer rights, chargeback rights or remedies available under applicable law. Contact support@deploylab.live and include only your order/payment reference; never share card details, UPI PINs or passwords.</p>
           </> : legalPage === "terms" ? <>
             <p><b>Last updated:</b> 24 December 2026</p>
             <p>These Terms &amp; Conditions govern access to DeployLab at deploylab.live. By creating an account, accessing or purchasing the service, you agree to these terms. If you do not agree, do not use the service.</p>
             <h3>1. Operator and contact</h3>
-            <p>DeployLab is operated by Gajula Pavan Kumar, an individual based in Hyderabad, India. Contact: gajulapavankumar25@gmail.com. Support: support@deploylab.live (mailbox setup pending).</p>
+            <p>DeployLab is operated by Gajula Pavan Kumar, an individual based in Hyderabad, India. Support: support@deploylab.live (mailbox setup pending).</p>
             <h3>2. Service description and educational limitations</h3>
             <p>DeployLab provides browser-based educational content and simulations for deployment engineering, cloud architecture, CI/CD, Terraform, Kubernetes, terminal commands, security, cost estimation, runbooks and observability. Unless expressly stated otherwise, all infrastructure, commands, files, logs, metrics, costs, security results and deployment outcomes are examples or simulations. The service does not connect to or operate your cloud accounts, provision infrastructure, execute commands on your machines or provide production monitoring. You must independently validate any example before using it outside DeployLab.</p>
             <h3>3. Accounts and security</h3>
@@ -309,7 +322,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>5. Pricing and payment processing</h3>
             <p>The applicable price and currency are shown before checkout. Payments are processed by Razorpay and may be subject to its terms, payment methods, bank rules, taxes or currency conversion. DeployLab does not receive or store your full card number, UPI PIN or banking password. Paid access is activated only after payment is confirmed and verified. A payment initiation, screenshot or bank debit notification alone does not establish entitlement. If money is debited but access is not activated, contact support with the order/payment reference; do not share card details, UPI PINs or passwords.</p>
             <h3>6. Refunds and cancellations</h3>
-            <p><b>All purchases are intended to be final and non-refundable once paid access has been successfully activated.</b> Please review the product description, price, account and purchase details before paying. We do not offer discretionary refunds for change of mind, accidental purchase, unused access or failure to use the service. This policy does not exclude or limit any refund, replacement, chargeback, remedy or consumer right that cannot lawfully be excluded, including where the service is not provided, is materially different from its description, or is defective/deficient under applicable law. Duplicate charges, verified payment errors and legally required refunds will be reviewed and handled in accordance with applicable law and payment-provider rules. Contact support with your transaction reference.</p>
+            <p>Paid access is non-refundable for change of mind, accidental purchase or non-use once activated. Report duplicate charges or payment debited without access within 7 calendar days of the transaction, with the order/payment reference, for investigation and refund/correction where verified. Defective, deficient or materially misdescribed service issues should be reported promptly. Nothing in this policy limits statutory consumer rights, chargeback rights or remedies, or refunds required by applicable law. See the Refund Policy for details.</p>
             <h3>7. Acceptable use and intellectual property</h3>
             <p>You must not misuse the service, attempt unauthorised access, disrupt its operation, upload malware, scrape or redistribute protected content, misrepresent simulations as real production evidence, or use examples to violate law or third-party rights. DeployLab and its original content, branding and software are owned by or licensed to the operator. You may use learning examples for personal study; third-party tools, trademarks and open-source components remain subject to their respective licences.</p>
             <h3>8. Availability, updates and suspension</h3>
@@ -319,7 +332,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>10. Governing law and disputes</h3>
             <p>These terms are governed by the laws of India. Subject to mandatory consumer-protection rights and the jurisdiction of competent consumer authorities/courts, disputes will be subject to the competent courts in Hyderabad, Telangana, India.</p>
             <h3>11. Changes and contact</h3>
-            <p>We may update these terms by publishing a revised version with a new “Last updated” date. Questions or complaints: Gajula Pavan Kumar, gajulapavankumar25@gmail.com; support@deploylab.live (mailbox setup pending).</p>
+            <p>We may update these terms by publishing a revised version with a new “Last updated” date. Questions or complaints: Gajula Pavan Kumar, support@deploylab.live (mailbox setup pending).</p>
           </> : <>
             <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
             <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (Hyderabad, India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
