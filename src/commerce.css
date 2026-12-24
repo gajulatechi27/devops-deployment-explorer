@@ -608,3 +608,129 @@ html, body, #root {
     padding-right:16px;
   }
 }
+
+
+/* Landing header: logo and Sign in share the hero/footer content grid */
+.commerce-screen > .commerce-topnav {
+  position:static !important;
+  inset:auto !important;
+  grid-column:1 / -1;
+  grid-row:1;
+  display:flex;
+  width:100%;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin:0;
+  padding:0;
+  z-index:5;
+}
+.commerce-screen > .commerce-topnav .commerce-topnav-brand {
+  display:inline-flex !important;
+  align-items:center;
+  color:#edf4ff;
+  font-size:clamp(30px,2.35vw,42px);
+  line-height:1;
+  font-weight:950;
+  letter-spacing:.095em;
+}
+.commerce-screen > .commerce-topnav .commerce-topnav-brand span {
+  color:#60a5fa;
+}
+.commerce-screen > .commerce-topnav button {
+  position:static !important;
+  flex:0 0 auto;
+  margin:0;
+}
+.commerce-screen > .commerce-hero {
+  grid-column:1;
+  grid-row:2;
+  min-width:0;
+}
+.commerce-screen > .commerce-preview {
+  grid-column:2;
+  grid-row:2;
+  margin-top:20px;
+}
+.commerce-screen > .commerce-footer {
+  grid-column:1 / -1;
+}
+@media(max-width:899px) {
+  .commerce-screen > .commerce-topnav {
+    grid-column:1;
+    grid-row:1;
+    margin-bottom:0;
+  }
+  .commerce-screen > .commerce-hero {
+    grid-column:1;
+    grid-row:2;
+  }
+  .commerce-screen > .commerce-preview {
+    grid-column:1;
+    grid-row:3;
+    margin-top:0;
+  }
+  .commerce-screen > .commerce-footer {
+    grid-column:1;
+  }
+}
+@media(max-height:700px) and (min-width:900px) {
+  .commerce-screen {
+    row-gap:12px;
+  }
+  .commerce-screen > .commerce-topnav {
+    min-height:40px;
+  }
+  .commerce-screen > .commerce-topnav .commerce-topnav-brand {
+    font-size:32px;
+  }
+  .commerce-screen > .commerce-topnav button {
+    padding:8px 14px;
+  }
+  .commerce-screen > .commerce-preview {
+    margin-top:20px;
+  }
+  .commerce-hero h1 {
+    font-size:clamp(29px,min(3.4vw,5.8vh),42px) !important;
+    line-height:1.01;
+    margin-bottom:7px;
+  }
+  .commerce-eyebrow {
+    margin-bottom:7px !important;
+    font-size:10px;
+  }
+  .commerce-lead {
+    font-size:13px;
+    line-height:1.32;
+  }
+  .commerce-try-button {
+    margin-top:5px;
+    margin-bottom:0;
+    padding:9px 16px;
+  }
+  .commerce-demo-note {
+    margin:3px 0 5px !important;
+    font-size:10px !important;
+  }
+  .commerce-list {
+    gap:3px 10px;
+  }
+  .commerce-list li {
+    font-size:10px;
+    line-height:1.25;
+  }
+  .commerce-price {
+    margin-top:6px;
+    font-size:30px;
+  }
+  .commerce-price small {
+    font-size:10px;
+  }
+  .commerce-trust {
+    margin-top:5px;
+    padding:6px 9px;
+    font-size:9px;
+    line-height:1.3;
+  }
+}
