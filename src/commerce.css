@@ -2223,3 +2223,115 @@ html, body, #root {
   line-height:1.5;
 }
 
+/* Settings navigation: keep legal and About content in separate views. */
+.app .settings-shell{
+  display:grid;
+  grid-template-columns:210px minmax(0,1fr);
+  gap:20px;
+  width:min(100%,1100px);
+  margin:0 auto;
+  align-items:start;
+}
+.app .settings-nav{
+  position:sticky;
+  top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px;
+  border:1px solid #dfe7f0;
+  border-radius:12px;
+  background:#fff;
+}
+.app .settings-nav button{
+  width:100%;
+  padding:11px 12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#475569;
+  text-align:left;
+  font-size:13px;
+  font-weight:650;
+  cursor:pointer;
+}
+.app .settings-nav button:hover{
+  background:#f0fdfa;
+  color:#0f766e;
+}
+.app .settings-nav button.active{
+  background:#0f766e;
+  color:#fff;
+}
+.app .settings-content{
+  min-width:0;
+}
+.app .settings-content .account-card{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.app .settings-overview h2{
+  margin-bottom:8px;
+}
+.app .settings-shortcuts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:22px 0;
+}
+.app .settings-shortcuts button{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  min-height:78px;
+  padding:14px;
+  border:1px solid #dfe7f0;
+  border-radius:10px;
+  background:#fff;
+  color:#0f172a;
+  text-align:left;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.app .settings-shortcuts button:hover{
+  border-color:#0f766e;
+  background:#f0fdfa;
+}
+.app .settings-shortcuts button span{
+  color:#64748b;
+  font-size:13px;
+  font-weight:400;
+}
+.app .settings-profile-hint{
+  margin:18px 0 0;
+  padding:12px 14px;
+  border-radius:9px;
+  background:#f1f5f9;
+  color:#475569;
+  font-size:13px;
+}
+@media(max-width:900px){
+  .app .settings-shell{
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  .app .settings-nav{
+    position:static;
+    flex-direction:row;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .app .settings-nav button{
+    width:auto;
+    flex:0 0 auto;
+  }
+}
+@media(max-width:560px){
+  .app .settings-shortcuts{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
