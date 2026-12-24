@@ -71,7 +71,7 @@ The Terms and Conditions screen currently contains an initial product draft, not
 - The public About, Terms & Conditions and Privacy Policy content is maintained in `src/CommerceGate.tsx` (unauthenticated landing-page dialogs) and `src/App.tsx` (signed-in Settings page).
 - Public operator details currently published: Gajula Pavan Kumar, individual operator, Hyderabad, India.
 - Public contact email: gajulapavankumar25@gmail.com.
-- Support address: support@deploylab.live. The address is now displayed across the product's public contact and legal pages. Mailbox delivery/forwarding still needs to be provisioned and tested before relying on it for customer support.
+- Support address: gajulapavankumar25@gmail.com. The address is now displayed across the product's public contact and legal pages. Mailbox delivery/forwarding still needs to be provisioned and tested before relying on it for customer support.
 - The Terms state that purchases are final after successful access activation, while preserving mandatory statutory rights and remedies. Do not remove this exception or represent a blanket no-refund clause as overriding Indian consumer law.
 - The Privacy Policy describes current Supabase Auth/database, Razorpay, Google OAuth, Google Analytics, Google AdSense and hosting/security provider usage. Revisit it whenever providers, analytics, advertising, data flows or retention practices change.
 - Before launch, have an India-qualified lawyer review the Terms, privacy notice, refund language, consumer grievance process and applicability of the DPDP Act/Rules and Consumer Protection (E-Commerce) Rules to the actual operating model.
