@@ -1749,3 +1749,48 @@ html, body, #root {
     padding:26px 22px;
   }
 }
+
+
+/* Restore brand and ensure the complete auth guidance remains available on compact screens */
+.commerce-auth#commerce-auth-panel .commerce-auth-logo{
+  display:block;
+  width:clamp(142px,42%,180px);
+  height:auto;
+  max-height:42px;
+  object-fit:contain;
+  object-position:left center;
+  margin:0 46px 18px 0;
+}
+.commerce-auth#commerce-auth-panel .commerce-legal{
+  display:block;
+  margin-top:18px !important;
+  padding-top:14px;
+  border-top:1px solid #e7eaf0;
+  color:#66758a !important;
+  font-size:12px !important;
+  line-height:1.6;
+}
+.commerce-auth#commerce-auth-panel .commerce-auth-terms{
+  margin-top:12px !important;
+  padding-top:10px;
+  border-top:1px solid #eceff3;
+}
+@media(max-width:480px){
+  .commerce-auth#commerce-auth-panel{
+    width:calc(100vw - 24px);
+    max-height:calc(100dvh - 24px);
+    padding:22px 20px;
+    border-radius:16px;
+  }
+  .commerce-auth#commerce-auth-panel .commerce-auth-logo{margin-bottom:12px}
+  .commerce-auth#commerce-auth-panel h2{font-size:25px !important}
+  .commerce-auth#commerce-auth-panel>p{font-size:13px;line-height:1.45}
+  .commerce-auth#commerce-auth-panel form{gap:10px;margin-top:14px}
+  .commerce-auth#commerce-auth-panel label{gap:6px;font-size:12px}
+  .commerce-auth#commerce-auth-panel input{padding:10px 11px !important}
+  .commerce-auth#commerce-auth-panel .commerce-primary{min-height:44px;padding:11px}
+  .commerce-auth#commerce-auth-panel .commerce-divider{margin:12px 0}
+  .commerce-auth#commerce-auth-panel .commerce-google{padding:10px}
+  .commerce-auth#commerce-auth-panel .commerce-link{margin:8px auto}
+  .commerce-auth#commerce-auth-panel .commerce-legal{font-size:11px !important;margin-top:12px !important;padding-top:10px}
+}
