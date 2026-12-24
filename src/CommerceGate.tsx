@@ -224,12 +224,11 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   if (!session) {
     return <main className="commerce-screen">
-      <nav className="commerce-topnav" aria-label="Main navigation">
+      <header className="commerce-topnav" aria-label="DeployLab header">
         <span className="commerce-topnav-brand">DEPLOY<span>LAB</span></span>
         <button type="button" onClick={() => setAuthOpen(true)}>Sign in</button>
-      </nav>
+      </header>
       <section className="commerce-hero">
-        <div className="commerce-brand" style={{display:"block",position:"relative",visibility:"visible",opacity:1,color:"#edf4ff",fontSize:"clamp(38px,3vw,48px)",fontWeight:950,lineHeight:1.1,letterSpacing:".08em",margin:"0 0 34px",zIndex:2}}>DEPLOY<span style={{color:"#60a5fa"}}>LAB</span></div>
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
         <h1>Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.</h1>
         <p className="commerce-lead">Learn through interactive AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, security and observability deployment simulations.</p>
