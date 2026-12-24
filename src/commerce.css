@@ -2209,14 +2209,14 @@ html, body, #root {
   }
 }
 
-/* Profile heading hierarchy refinement */
+/* Profile heading hierarchy refinement — visibly larger than the base 30px heading. */
 .app .profile-account-page .account-page-head h1{
-  font-size:28px !important;
-  line-height:1.25;
-  font-weight:700 !important;
-  letter-spacing:-0.02em;
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:750 !important;
+  letter-spacing:-0.025em;
   text-align:left;
-  color:#0f172a;
+  color:#0f172a !important;
 }
 .app .profile-account-page .account-page-head p{
   font-size:14px !important;
