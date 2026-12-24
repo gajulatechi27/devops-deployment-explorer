@@ -41,6 +41,15 @@ function loadCheckout(): Promise<boolean> {
   });
 }
 
+const heroHeadlines = [
+  "Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.",
+  "Build practical AWS, Azure and Google Cloud deployment skills.",
+  "Learn Kubernetes, Terraform and CI/CD through guided simulations.",
+  "Explore infrastructure, security and observability — hands-on.",
+  "Practise deployment failures, inspect logs and sharpen recovery skills.",
+  "Turn DevOps concepts into practical experience, one interactive lab at a time.",
+];
+
 export default function CommerceGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
@@ -58,8 +67,16 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [message, setMessage] = useState("");
   const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | "refund" | null>(null);
   const [guestDemo, setGuestDemo] = useState(false);
+  const [heroHeadlineIndex, setHeroHeadlineIndex] = useState(0);
   const [authOpen, setAuthOpen] = useState(false);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setHeroHeadlineIndex(current => (current + 1) % heroHeadlines.length);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   // DeployLab currently displays and charges one fixed India price to all visitors.
   // Keep the checkout currency aligned with the displayed ₹499 price.
@@ -230,7 +247,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       </header>
       <section className="commerce-hero">
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
-        <h1>Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.</h1>
+        <h1 key={heroHeadlineIndex} className="commerce-rotating-headline">{heroHeadlines[heroHeadlineIndex]}</h1>
         <p className="commerce-lead">Explore guided labs for AWS, Azure, Google Cloud, Kubernetes, Terraform, CI/CD, security and observability.</p>
         <button type="button" className="commerce-try-button" onClick={() => setGuestDemo(true)}>Try a free deployment <span aria-hidden="true">→</span></button>
         <p className="commerce-demo-note">Start instantly — no sign-up, cloud account or credentials required.</p>
