@@ -2209,3 +2209,17 @@ html, body, #root {
   }
 }
 
+/* Profile heading hierarchy refinement */
+.app .profile-account-page .account-page-head h1{
+  font-size:28px !important;
+  line-height:1.25;
+  font-weight:700 !important;
+  letter-spacing:-0.02em;
+  text-align:left;
+  color:#0f172a;
+}
+.app .profile-account-page .account-page-head p{
+  font-size:14px !important;
+  line-height:1.5;
+}
+
