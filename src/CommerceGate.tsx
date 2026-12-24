@@ -57,6 +57,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | null>(null);
+  const [guestDemo, setGuestDemo] = useState(false);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
 
   // DeployLab currently displays and charges one fixed India price to all visitors.
@@ -216,6 +217,10 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     </section></main>;
   }
 
+  if (!session && guestDemo) {
+    return <CommerceAccessContext.Provider value={{hasFullAccess:false,userEmail:"",displayName:"",updateProfile:async()=>{},setPassword:setAccountPassword,upgrade:async()=>{setMessage("Create a free account to purchase and keep paid access.");},signOut:async()=>{setGuestDemo(false);},purchaseBusy:false,accountMessage:""}}>{children}</CommerceAccessContext.Provider>;
+  }
+
   if (!session) {
     return <main className="commerce-screen">
       <section className="commerce-hero">
@@ -223,6 +228,8 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
         <h1>Build confidence in real-world deployment workflows.</h1>
         <p className="commerce-lead">Learn through interactive AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, security and observability deployment simulations.</p>
+        <button type="button" className="commerce-try-button" onClick={() => setGuestDemo(true)}>Try a free deployment <span aria-hidden="true">→</span></button>
+        <p className="commerce-demo-note">No account required to explore the free demo. No cloud account or credentials needed.</p>
         <ul className="commerce-list">
           <li>Create a free account and try one complete demo deployment</li>
           <li>Upgrade once to unlock all 49 deployment experiences</li>
@@ -249,7 +256,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         </button>
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
-        <small className="commerce-legal">Paid access is activated only after the server verifies your payment. Your account retains its access when you sign in on another device.</small>
+        <small className="commerce-legal">Your paid access is activated once your payment is successfully confirmed. Your account retains its access when you sign in on another device.</small>
         <footer className="commerce-footer" aria-label="Company information">
           <button type="button" onClick={() => setLegalPage("about")}>About DeployLab</button>
           <button type="button" onClick={() => setLegalPage("terms")}>Terms &amp; Conditions</button>
