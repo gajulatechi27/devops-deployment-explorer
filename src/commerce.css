@@ -1210,3 +1210,73 @@ html, body, #root {
     transform:none !important;
   }
 }
+
+
+/* Showcase card: match the reference's floating, softly tilted product mockup */
+.commerce-screen > .commerce-preview {
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  border:1px solid rgba(210,220,234,.92) !important;
+  border-radius:26px !important;
+  background:linear-gradient(145deg,#1b304f 0%,#142641 54%,#101e34 100%) !important;
+  box-shadow:
+    0 30px 65px rgba(31,48,73,.20),
+    0 8px 22px rgba(31,48,73,.10),
+    inset 0 1px 0 rgba(255,255,255,.08) !important;
+  transform:perspective(1400px) rotateY(-5deg) rotateX(1.5deg) rotateZ(-.35deg);
+  transform-origin:center center;
+  transition:
+    transform .75s cubic-bezier(.2,.75,.25,1),
+    box-shadow .75s ease,
+    border-color .75s ease !important;
+  will-change:transform;
+}
+.commerce-screen > .commerce-preview::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:42%;
+  aspect-ratio:1;
+  top:-14%;
+  right:-7%;
+  border-radius:50%;
+  background:linear-gradient(145deg,rgba(246,139,125,.17),rgba(114,151,216,.13));
+  filter:blur(2px);
+  pointer-events:none;
+}
+.commerce-screen > .commerce-preview::after {
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:12% -4% -8% 8%;
+  border-radius:34px;
+  background:rgba(42,65,97,.12);
+  filter:blur(30px);
+  pointer-events:none;
+}
+.commerce-screen > .commerce-preview:hover {
+  transform:perspective(1400px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateY(-5px);
+  border-color:rgba(178,199,226,.95) !important;
+  box-shadow:
+    0 38px 78px rgba(31,48,73,.24),
+    0 12px 28px rgba(31,48,73,.12),
+    inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+.commerce-screen > .commerce-preview:focus-within {
+  transform:perspective(1400px) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+}
+@media(max-width:899px) {
+  .commerce-screen > .commerce-preview {
+    transform:perspective(1000px) rotateY(-2deg) rotateX(.5deg);
+  }
+  .commerce-screen > .commerce-preview:hover {
+    transform:perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-3px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .commerce-screen > .commerce-preview {
+    transition:none !important;
+    transform:none !important;
+  }
+}
