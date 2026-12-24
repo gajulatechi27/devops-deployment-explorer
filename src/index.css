@@ -2534,3 +2534,123 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app .left-panel .architecture-library .scenario.active small {
   color: #0f172a !important;
 }
+
+/* DeployLab header alignment patch — layout only; preserve all app behavior. */
+.app .topbar{
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:12px;
+  min-width:0;
+  box-sizing:border-box;
+}
+.app .brand.brand-home-button{
+  flex:0 0 auto;
+  min-width:0;
+  margin-right:0;
+}
+.app .topbar-creator-actions{
+  display:flex !important;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 1 auto;
+  flex-wrap:nowrap;
+  gap:8px !important;
+  min-width:0;
+  margin-left:auto !important;
+  margin-right:0 !important;
+}
+.app .topbar-creator-actions .account-nav-button{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.app .topbar-creator-actions .account-chip{
+  display:block !important;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:150px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.app .top-actions{
+  display:flex;
+  align-items:center;
+  flex:0 1 280px;
+  min-width:140px;
+  margin-left:0 !important;
+}
+.app .header-search{
+  width:100%;
+  max-width:280px;
+  min-width:0;
+  box-sizing:border-box;
+}
+@media(max-width:900px){
+  .app .topbar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand account" "search search";
+    height:auto;
+    min-height:0;
+    gap:8px 12px;
+    padding:10px 14px;
+  }
+  .app .brand.brand-home-button{
+    grid-area:brand;
+    min-width:0;
+    max-width:100%;
+  }
+  .app .topbar-creator-actions{
+    grid-area:account;
+    display:flex !important;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:8px !important;
+    max-width:100%;
+    margin:0 !important;
+  }
+  .app .topbar-creator-actions .account-nav-button{
+    padding:7px 9px;
+    font-size:11px;
+  }
+  .app .topbar-creator-actions .account-chip{
+    max-width:120px;
+  }
+  .app .top-actions{
+    grid-area:search;
+    width:100%;
+    min-width:0;
+    margin:0 !important;
+  }
+  .app .header-search{
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+}
+@media(max-width:600px){
+  .app .topbar{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"brand" "account" "search";
+    gap:8px;
+    padding:10px 12px;
+  }
+  .app .topbar-creator-actions{
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    width:100%;
+    overflow:visible;
+  }
+  .app .topbar-creator-actions .account-chip{
+    max-width:140px;
+  }
+  .app .top-actions,
+  .app .header-search{
+    width:100%;
+  }
+  .app .brand-lockup img{
+    max-width:100%;
+  }
+}
+
