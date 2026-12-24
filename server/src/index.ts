@@ -5,6 +5,7 @@ import express, { type Request, type Response, type NextFunction } from "express
 import Razorpay from "razorpay";
 import { createClient, type User } from "@supabase/supabase-js";
 import { z } from "zod";
+import { enqueuePaymentEmails, processEmailOutbox } from "./email.js";
 
 const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"] as const;
 for (const key of required) if (!process.env[key]) throw new Error(`Missing required environment variable: ${key}`);
@@ -104,6 +105,24 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   const { error: updateError } = await supabase.from("payment_orders")
     .update({ status: "paid", razorpay_payment_id: paymentId }).eq("razorpay_order_id", orderId);
   if (updateError) throw updateError;
+
+  // Email is queued after access is granted. Email-provider failures never roll back
+  // a captured payment or prevent the customer from receiving lifetime access.
+  try {
+    await enqueuePaymentEmails(supabase, {
+      paymentId,
+      orderId,
+      userId,
+      amountMinor: Number(order.amount_paise),
+      currency: order.currency
+    });
+    void processEmailOutbox(supabase).catch(error => {
+      console.error("[email] Background outbox processing failed", error);
+    });
+  } catch (error) {
+    // A later payment verification/webhook retry can safely enqueue the same unique rows.
+    console.error("[email] Could not enqueue payment notifications", { paymentId, error });
+  }
 }
 
 app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
@@ -118,6 +137,18 @@ app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
 
   await grantLifetimeAccess(paymentId, orderId, req.user!.id);
   res.json({ verified: true, hasAccess: true, accessType: "lifetime" });
+}));
+
+app.post("/api/internal/email-outbox/process", asyncRoute(async (req, res) => {
+  const configuredSecret = process.env.EMAIL_WORKER_SECRET || "";
+  const suppliedSecret = req.header("authorization")?.replace(/^Bearer\\s+/i, "") || "";
+  const expected = Buffer.from(configuredSecret);
+  const actual = Buffer.from(suppliedSecret);
+  if (!configuredSecret || expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const result = await processEmailOutbox(supabase, 25);
+  res.json({ ok: true, ...result });
 }));
 
 app.post("/api/webhooks/razorpay", asyncRoute(async (req, res) => {
