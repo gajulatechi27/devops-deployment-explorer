@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="92" viewBox="0 0 420 92" role="img" aria-labelledby="title desc">
+  <title id="title">DeployLab</title>
+  <desc id="desc">DeployLab logo with a teal rounded square and four colorful deployment tiles.</desc>
+  <defs>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087f78"/>
+      <stop offset="1" stop-color="#075b59"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ce7d4"/>
+      <stop offset="1" stop-color="#22c7b5"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="84" height="84" rx="19" fill="url(#tileBg)"/>
+  <rect x="17" y="17" width="27" height="27" rx="6" fill="url(#cyan)"/>
+  <rect x="51" y="14" width="25" height="27" rx="6" fill="#f4cb3f" transform="rotate(11 63.5 27.5)"/>
+  <rect x="17" y="51" width="27" height="27" rx="6" fill="#fff"/>
+  <rect x="51" y="51" width="27" height="27" rx="6" fill="#d9f7f1"/>
+  <text x="108" y="62" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="49" font-weight="800" letter-spacing="-1.8" fill="#17283f">Deploy<tspan fill="#087f78">Lab</tspan></text>
+</svg>
