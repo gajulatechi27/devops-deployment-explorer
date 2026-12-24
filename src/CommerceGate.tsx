@@ -204,7 +204,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       } catch (error) { setMessage(error instanceof Error ? error.message : "Could not update password."); }
       finally { setBusy(false); }
     }
-    return <main className="commerce-screen"><section className="commerce-auth">
+    return <main className="commerce-screen"><section className="commerce-auth" id="commerce-auth-panel">
       <div className="commerce-brand">DEPLOY<span>LAB</span></div>
       <h2>Create a new password</h2>
       <p>Choose a new password for your DeployLab account.</p>
@@ -223,6 +223,10 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   if (!session) {
     return <main className="commerce-screen">
+      <nav className="commerce-topnav" aria-label="Main navigation">
+        <span className="commerce-topnav-brand">DEPLOY<span>LAB</span></span>
+        <button type="button" onClick={() => document.getElementById("commerce-auth-panel")?.scrollIntoView({behavior:"smooth",block:"center"})}>Sign in</button>
+      </nav>
       <section className="commerce-hero">
         <div className="commerce-brand" style={{display:"block",position:"relative",visibility:"visible",opacity:1,color:"#edf4ff",fontSize:"clamp(38px,3vw,48px)",fontWeight:950,lineHeight:1.1,letterSpacing:".08em",margin:"0 0 34px",zIndex:2}}>DEPLOY<span style={{color:"#60a5fa"}}>LAB</span></div>
         <p className="commerce-eyebrow">DEPLOYMENT ENGINEERING, MADE INTERACTIVE</p>
