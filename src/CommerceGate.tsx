@@ -367,7 +367,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <h3>9. International processing and changes</h3>
             <p>Our service providers may process information in locations outside your state or country, subject to their infrastructure and applicable law. We may update this policy from time to time and will publish the revised date on this page.</p>
             <h3>10. Privacy contact and grievance requests</h3>
-            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Hyderabad, India; gajulapavankumar25@gmail.com. Support: support@deploylab.live (mailbox setup pending). We will review and respond in accordance with applicable law.</p>
+            <p>For privacy questions, data requests or complaints, contact: Gajula Pavan Kumar, Hyderabad, India; support@deploylab.live (mailbox setup pending). We will review and respond in accordance with applicable law.</p>
           </>}
         </section>
       </div>}
