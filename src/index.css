@@ -2461,14 +2461,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .app .dashboard-lifecycle-step>svg:not(.dashboard-lifecycle-arrow){color:var(--dl-primary) !important}
 
 
-/* Explore flows sidebar: restore readable contrast on the dark navigation surface.
+/* Explore flows sidebar: restore readable contrast on its dark navigation surface.
    Keep selected flow text and the light category filter buttons unchanged. */
-.app.dark .left-panel .architecture-library .panel-title h2,
-.app.dark .left-panel .architecture-library .scenario:not(.active) b{
+.app .left-panel .architecture-library .panel-title h2,
+.app .left-panel .architecture-library .scenario:not(.active) b{
   color:#f8fafc;
 }
-.app.dark .left-panel .architecture-library .panel-title small,
-.app.dark .left-panel .architecture-library .group-label,
-.app.dark .left-panel .architecture-library .scenario:not(.active) small{
+.app .left-panel .architecture-library .panel-title small,
+.app .left-panel .architecture-library .group-label,
+.app .left-panel .architecture-library .scenario:not(.active) small{
   color:#cbd5e1;
 }
