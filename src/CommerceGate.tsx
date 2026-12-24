@@ -110,6 +110,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [activeDeploymentCard, setActiveDeploymentCard] = useState(0);
   const [deploymentStackHovered, setDeploymentStackHovered] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
 
   useEffect(() => {
@@ -343,14 +344,15 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         })}
         <div className="commerce-stack-hint" aria-hidden="true"><span>4 DEPLOYMENT PREVIEWS</span><span>Move pointer to explore →</span></div>
       </div>
-      {authOpen && <section className="commerce-auth" id="commerce-auth-panel">
+      {authOpen && <div className="commerce-auth-backdrop" aria-hidden="true" onMouseDown={() => setAuthOpen(false)} />}
+      {authOpen && <section className="commerce-auth" id="commerce-auth-panel" role="dialog" aria-modal="true" aria-labelledby="commerce-auth-title">
         <button type="button" className="commerce-dialog-close" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
-        <h2>{mode === "signup" ? "Create your free account" : "Sign in"}</h2>
+        <h2 id="commerce-auth-title">{mode === "signup" ? "Create your free account" : "Sign in"}</h2>
         <p>{mode === "signup" ? "Start with one free demo deployment. No payment required." : "Sign in to continue to your DeployLab workspace."}</p>
         <form onSubmit={authenticate}>
           {mode === "signup" && <label>Full name<input type="text" autoComplete="name" required maxLength={80} value={name} onChange={event => setName(event.target.value)} placeholder="Your full name" /></label>}
           <label>Email address<input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
-          <label>Password<input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>
+          <label>Password<div className="commerce-password-field"><input type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={mode === "signup" ? 8 : undefined} required value={password} onChange={event => setPassword(event.target.value)} placeholder={mode === "signup" ? "At least 8 characters" : "Enter your password"} /><button type="button" className="commerce-password-toggle" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button></div></label>
           {mode === "signup" && <label>Confirm password<input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} placeholder="Re-enter your password" /></label>}
           <button className="commerce-primary" disabled={busy || !supabase}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
         </form>
@@ -360,6 +362,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
+        {mode === "signup" && <p className="commerce-auth-terms">By creating an account, you agree to our <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("terms"); }}>Terms &amp; Conditions</button> and <button type="button" onClick={() => { setAuthOpen(false); setLegalPage("privacy"); }}>Privacy Policy</button>.</p>}
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
         <small className="commerce-legal">Your paid access is activated once your payment is successfully confirmed. Your account retains its access when you sign in on another device.</small>
