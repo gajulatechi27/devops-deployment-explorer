@@ -1662,3 +1662,90 @@ html, body, #root {
     transform:translateY(-56px);
   }
 }
+
+
+/* Light-theme sign-in dialog matching the DeployLab coral-to-blue landing page */
+.commerce-auth-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:29;
+  background:rgba(15,23,42,.62);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.commerce-auth#commerce-auth-panel{
+  z-index:30;
+  background:linear-gradient(145deg,#fff 0%,#fffaf8 70%,#fff5f3 100%) !important;
+  color:#1b2d46 !important;
+  border:1px solid #e7eaf0 !important;
+  box-shadow:0 28px 90px rgba(12,25,45,.32) !important;
+}
+.commerce-auth#commerce-auth-panel h2{
+  color:#ed716c !important;
+  background:linear-gradient(100deg,#ed6b70,#f09b58 58%,#5a8ed2);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-size:28px !important;
+  font-weight:800;
+}
+.commerce-auth#commerce-auth-panel>p,
+.commerce-auth#commerce-auth-panel label{
+  color:#52647a !important;
+}
+.commerce-auth#commerce-auth-panel input{
+  background:#fff !important;
+  color:#1c2d45 !important;
+  border:1px solid #d4dce7 !important;
+  border-radius:11px !important;
+}
+.commerce-auth#commerce-auth-panel input::placeholder{color:#8793a3}
+.commerce-auth#commerce-auth-panel input:focus{
+  border-color:#e58b83 !important;
+  box-shadow:0 0 0 3px rgba(237,113,108,.14) !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-primary{
+  background:linear-gradient(105deg,#f05f78 0%,#e98170 48%,#5689d7 100%) !important;
+  color:#fff !important;
+  border-radius:11px !important;
+  box-shadow:0 8px 20px rgba(221,111,124,.18);
+}
+.commerce-auth#commerce-auth-panel .commerce-divider{color:#8290a2}
+.commerce-auth#commerce-auth-panel .commerce-divider:before,
+.commerce-auth#commerce-auth-panel .commerce-divider:after{background:#e1e6ed}
+.commerce-auth#commerce-auth-panel .commerce-google{
+  background:#fff !important;
+  color:#1b2d46 !important;
+  border-color:#d7dfe9 !important;
+}
+.commerce-auth#commerce-auth-panel .commerce-link{color:#557fb8 !important}
+.commerce-auth#commerce-auth-panel .commerce-legal{color:#738197 !important}
+.commerce-auth#commerce-auth-panel .commerce-dialog-close{
+  background:#f1f4f8 !important;
+  color:#43536a !important;
+}
+.commerce-password-field{position:relative;display:flex;align-items:center}
+.commerce-password-field input{padding-right:66px !important}
+.commerce-password-toggle{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:#6482a8;font-size:12px;font-weight:700;
+  padding:7px 8px;cursor:pointer;
+}
+.commerce-password-toggle:focus-visible,
+.commerce-auth-terms button:focus-visible{outline:2px solid #e77b78;outline-offset:2px}
+.commerce-auth-terms{
+  margin:12px 0 0 !important;
+  color:#738197 !important;
+  font-size:11px;
+  line-height:1.6;
+}
+.commerce-auth-terms button{
+  border:0;background:none;padding:0;color:#527fb9;text-decoration:underline;
+  font:inherit;font-weight:700;cursor:pointer;
+}
+@media(max-width:850px){
+  .commerce-auth#commerce-auth-panel{
+    max-height:calc(100dvh - 28px);
+    padding:26px 22px;
+  }
+}
