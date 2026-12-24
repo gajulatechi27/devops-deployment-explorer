@@ -2077,3 +2077,135 @@ html, body, #root {
   color: #0f172a !important;
   -webkit-text-fill-color: #0f172a !important;
 }
+
+/* DeployLab profile refresh — presentation only; existing auth and checkout handlers are reused. */
+/* Keep the app header's requested right inset. */
+.app .topbar{
+  padding-right:24px !important;
+}
+
+/* Align profile title and profile card to the same compact width. */
+.app .profile-account-page{
+  font-size:13px;
+}
+.app .profile-account-page .account-page-head,
+.app .profile-account-page .profile-card{
+  width:100%;
+  max-width:640px;
+  box-sizing:border-box;
+}
+.app .profile-account-page .account-page-head{
+  margin:0 auto 20px;
+}
+.app .profile-account-page .profile-card{
+  margin:0 auto;
+  padding:28px;
+}
+
+/* Teal account identity and membership treatment. */
+.app .profile-account-page .profile-avatar{
+  background:#0f766e;
+  color:#fff;
+}
+.app .profile-account-page .membership-state{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+  margin:20px 0;
+  padding:16px;
+  border:1px solid #99d5ce;
+  border-radius:12px;
+  background:#e6f5f3;
+  color:#115e59;
+  font-size:13px;
+}
+.app .profile-account-page .membership-state strong,
+.app .profile-account-page .membership-state span{
+  color:#115e59;
+  font-size:13px;
+}
+.app .profile-account-page .membership-state.active{
+  border-color:#99d5ce;
+  background:#e6f5f3;
+  color:#115e59;
+}
+
+/* Teal buttons; Sign out intentionally remains red. */
+.app .profile-account-page .account-save,
+.app .profile-account-page .account-back,
+.app .profile-account-page .account-upgrade{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:11px 16px;
+  border:1px solid #0f766e;
+  border-radius:9px;
+  background:#0f766e;
+  color:#fff;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+.app .profile-account-page .account-save:hover:not(:disabled),
+.app .profile-account-page .account-back:hover,
+.app .profile-account-page .account-upgrade:hover:not(:disabled){
+  background:#115e59;
+  border-color:#115e59;
+}
+.app .profile-account-page .account-save:disabled,
+.app .profile-account-page .account-upgrade:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+.app .profile-account-page .account-danger button{
+  border:1px solid #fecaca;
+  background:#fff0f0;
+  color:#b42318;
+  font-size:13px;
+}
+.app .profile-account-page .account-danger button:hover{
+  background:#fee2e2;
+}
+.app .profile-account-page .account-field-note,
+.app .profile-account-page .profile-field-note{
+  display:block;
+  margin-top:-10px;
+  color:#64748b;
+  font-size:13px;
+  line-height:1.5;
+}
+.app .profile-account-page .account-card label,
+.app .profile-account-page .account-card input,
+.app .profile-account-page .account-card p,
+.app .profile-account-page .account-card small,
+.app .profile-account-page .account-card button{
+  font-size:13px;
+}
+.app .profile-account-page .account-card input{
+  min-height:42px;
+}
+.app .profile-account-page .account-card h2{
+  font-size:18px;
+}
+.app .profile-account-page .account-page-head p{
+  font-size:13px;
+}
+@media(max-width:600px){
+  .app .profile-account-page{
+    padding:22px 14px;
+  }
+  .app .profile-account-page .account-page-head,
+  .app .profile-account-page .profile-card{
+    max-width:640px;
+  }
+  .app .profile-account-page .profile-card{
+    padding:20px;
+  }
+  .app .topbar{
+    padding-right:24px !important;
+  }
+}
+
