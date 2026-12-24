@@ -44,7 +44,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [hasFullAccess, setHasFullAccess] = useState(false);
-  const [mode, setMode] = useState<"signup" | "login">("signup");
+  const [mode, setMode] = useState<"signup" | "login">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,6 +53,12 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [purchaseBusy, setPurchaseBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | null>(null);
+  const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
+
+  useEffect(() => {
+    const country = (Intl.DateTimeFormat().resolvedOptions().locale.split("-")[1] || "").toUpperCase();
+    if (country && country !== "IN") setPrice({amount:599,currency:"USD",symbol:"$",label:"$5.99"});
+  }, []);
 
   useEffect(() => {
     if (!supabase) { setReady(true); return; }
@@ -95,16 +101,16 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     finally { setBusy(false); }
   }
 
-  async function signInWithGoogle() {
+  async function signInWithProvider(provider: "google" | "apple") {
     if (!supabase) { setMessage("Authentication is not configured. Please try again later."); return; }
     setBusy(true); setMessage("");
     try {
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider,
         options: { redirectTo: window.location.origin, queryParams: { access_type: "offline", prompt: "select_account" } },
       });
       if (error) throw error;
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Google sign-in failed."); setBusy(false); }
+    } catch (error) { setMessage(error instanceof Error ? error.message : `${provider === "google" ? "Google" : "Apple"} sign-in failed.`); setBusy(false); }
   }
 
   async function updateProfile(nextName: string) {
@@ -123,7 +129,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     setPurchaseBusy(true); setMessage("");
     try {
       const orderResponse = await fetch(api + "/api/payments/create-order", {
-        method: "POST", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: "{}",
+        method: "POST", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ currency: price.currency }),
       });
       const order = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(order.error || "Could not create payment order.");
@@ -169,7 +175,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <li>Keep lifetime access on your account after payment</li>
           <li>Safe educational simulations — no cloud credentials required</li>
         </ul>
-        <div className="commerce-price">₹499 <small>one-time · lifetime access to all deployments</small></div>
+        <div className="commerce-price">{price.label} <small>one-time · lifetime access to all deployments</small></div>
       </section>
       <section className="commerce-auth">
         <h2>{mode === "signup" ? "Create your free account" : "Welcome back"}</h2>
@@ -182,13 +188,14 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
           <button className="commerce-primary" disabled={busy || !supabase}>{busy ? "Please wait…" : mode === "signup" ? "Create free account" : "Sign in"}</button>
         </form>
         <div className="commerce-divider"><span>OR CONTINUE WITH</span></div>
-        <button type="button" className="commerce-google" onClick={signInWithGoogle} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
+        <button type="button" className="commerce-google" onClick={() => signInWithProvider("google")} disabled={busy || !supabase}><b>G</b> Continue with Google</button>
+        <button type="button" className="commerce-google commerce-apple" onClick={() => signInWithProvider("apple")} disabled={busy || !supabase}><b>●</b> Continue with Apple</button>
         <button type="button" className="commerce-link" onClick={() => { setMode(mode === "signup" ? "login" : "signup"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
           {mode === "signup" ? "Already have an account? Sign in" : "New to DeployLab? Create a free account"}
         </button>
         {message && <p className="commerce-message" role="status">{message}</p>}
         {!supabase && <p className="commerce-message" role="status">Authentication is not configured. Please contact DeployLab support.</p>}
-        <small className="commerce-legal">Paid access is activated only after the server verifies your ₹499 payment. Your account retains its access when you sign in on another device.</small>
+        <small className="commerce-legal">Paid access is activated only after the server verifies your payment. Your account retains its access when you sign in on another device.</small>
         <footer className="commerce-footer" aria-label="Company information">
           <button type="button" onClick={() => setLegalPage("about")}>About DeployLab</button>
           <button type="button" onClick={() => setLegalPage("terms")}>Terms &amp; Conditions</button>
