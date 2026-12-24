@@ -1794,3 +1794,53 @@ html, body, #root {
   .commerce-auth#commerce-auth-panel .commerce-link{margin:8px auto}
   .commerce-auth#commerce-auth-panel .commerce-legal{font-size:11px !important;margin-top:12px !important;padding-top:10px}
 }
+
+
+/* Complete sign-in modal details: Google brand mark and always-visible policy links */
+.commerce-auth#commerce-auth-panel .commerce-google{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.commerce-auth#commerce-auth-panel .commerce-google-mark{
+  display:inline-block;
+  font-family:Arial,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  line-height:1;
+  background:conic-gradient(from -45deg,#4285F4 0deg 90deg,#34A853 90deg 165deg,#FBBC05 165deg 235deg,#EA4335 235deg 300deg,#4285F4 300deg 360deg);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.commerce-auth#commerce-auth-panel .commerce-auth-terms{
+  display:block !important;
+  width:100%;
+  box-sizing:border-box;
+  margin:12px 0 0 !important;
+  padding:11px 2px 2px !important;
+  border-top:1px solid #e7eaf0;
+  color:#66758a !important;
+  font-size:11px !important;
+  line-height:1.55 !important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.commerce-auth#commerce-auth-panel .commerce-auth-terms button{
+  display:inline;
+  white-space:normal;
+}
+.commerce-auth#commerce-auth-panel{
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+@media(max-width:480px){
+  .commerce-auth#commerce-auth-panel .commerce-auth-terms{
+    margin-top:9px !important;
+    padding-top:9px !important;
+    font-size:10px !important;
+    line-height:1.45 !important;
+  }
+}
