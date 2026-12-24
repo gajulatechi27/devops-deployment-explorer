@@ -457,17 +457,17 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
               <li><b>Local learning state:</b> some simulation and quiz progress may be stored in your browser on your device. Clearing browser storage may remove that local progress.</li>
             </ul>
             <h3>2. Why we use information</h3>
-            <p>We use information to create and authenticate accounts, maintain sessions, provide the free demo and paid entitlement, process and verify payments, operate and secure the service, diagnose errors, understand aggregate site usage, display and measure advertising where enabled, respond to support requests, prevent fraud and comply with legal obligations.</p>
+            <p>We use information to create and authenticate accounts, maintain sessions, provide the free demo and paid entitlement, process and verify payments, operate and secure the service, diagnose errors, understand aggregate site usage, respond to support requests, prevent fraud and comply with legal obligations.</p>
             <h3>3. Service providers and sharing</h3>
             <ul>
               <li><b>Supabase:</b> authentication and account/commerce database infrastructure.</li>
               <li><b>Razorpay:</b> payment checkout and payment processing/verification.</li>
-              <li><b>Google:</b> Google OAuth sign-in, Google Analytics measurement and Google AdSense advertising technologies currently included on the website. Google may use cookies or similar technologies under its own policies and settings.</li>
+              <li><b>Google:</b> Google OAuth sign-in and Google Analytics measurement. Google may process data under its own policies and settings.</li>
               <li><b>Hosting and delivery providers:</b> website/API hosting, security, error handling and content delivery as required to operate DeployLab.</li>
             </ul>
             <p>We share only information reasonably needed by these providers to perform their services, to protect the service, or where required by law. We do not sell your personal information.</p>
-            <h3>4. Cookies, analytics and advertising</h3>
-            <p>DeployLab and its providers may use essential storage/cookies for authentication, security and preferences. Google Analytics may use identifiers to measure website usage. Google AdSense may use cookies or similar technologies to serve, limit or measure advertisements, subject to Google settings and applicable requirements. You can manage cookies through your browser and available Google ad/privacy controls; disabling essential cookies may affect sign-in or other functions.</p>
+            <h3>4. Cookies and analytics</h3>
+            <p>DeployLab and its providers may use essential storage/cookies for authentication, security and preferences. Google Analytics may use identifiers to measure website usage. You can manage cookies through your browser; disabling essential cookies may affect sign-in or other functions. DeployLab does not currently use advertising cookies or display third-party ads.</p>
             <h3>5. Data retention</h3>
             <p>We retain account and transaction records while needed to provide the service, maintain access entitlements, resolve disputes, prevent fraud and meet legal/accounting obligations. Some payment and security records may need to be retained after account closure. Local learning data remains in your browser until you clear it or it is otherwise removed. We do not promise a fixed deletion period where legal, security or accounting requirements require longer retention.</p>
             <h3>6. Security</h3>
