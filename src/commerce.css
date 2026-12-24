@@ -114,3 +114,11 @@
   .commerce-brand{display:inline-flex !important;visibility:visible !important;opacity:1 !important;margin:0 0 34px !important;font-size:clamp(38px,3vw,46px) !important;line-height:1.1 !important}
   .commerce-auth{margin-top:0 !important;align-self:start !important}
 }
+
+
+/* Account navigation: the DeployLab wordmark and Dashboard control always return home. */
+.brand-home-button{appearance:none;border:0;padding:0;margin:0;background:transparent;color:inherit;text-align:left;cursor:pointer;flex-shrink:0}
+.brand-home-button:focus-visible{outline:2px solid #2563eb;outline-offset:5px;border-radius:8px}
+.brand-home-button:hover .brand strong{color:#245fca}
+.topbar-creator-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+@media(max-width:900px){.topbar-creator-actions{gap:5px}.topbar-creator-actions .account-nav-button{font-size:11px;padding:7px 8px}}
