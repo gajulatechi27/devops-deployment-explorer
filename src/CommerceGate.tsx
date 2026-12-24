@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createClient, type Session } from "@supabase/supabase-js";
 
@@ -41,6 +41,45 @@ function loadCheckout(): Promise<boolean> {
   });
 }
 
+const deploymentCards = [
+  {
+    category: "AWS · KUBERNETES",
+    title: "GitHub Actions → Amazon EKS",
+    nodes: [["GitHub","Source"],["Actions","Build & test"],["Amazon ECR","Image registry"],["Amazon EKS","Rollout"]],
+    command: "$ kubectl apply -f deployment.yaml",
+    result: "deployment.apps/web configured",
+    verify: "$ kubectl rollout status deploy/web",
+    success: "deployment successfully rolled out",
+  },
+  {
+    category: "AWS · TERRAFORM",
+    title: "Terraform → AWS VPC",
+    nodes: [["Git","Configuration"],["Terraform","Plan"],["AWS VPC","Networking"],["Subnets","Provisioned"]],
+    command: "$ terraform init",
+    result: "Terraform providers initialized",
+    verify: "$ terraform apply",
+    success: "Infrastructure plan applied successfully",
+  },
+  {
+    category: "AZURE · CONTAINERS",
+    title: "Azure Pipelines → AKS",
+    nodes: [["Azure Repos","Source"],["Pipelines","Build & test"],["ACR","Image registry"],["AKS","Deployment"]],
+    command: "$ az aks get-credentials --name demo",
+    result: "Kubernetes context configured",
+    verify: "$ kubectl rollout status deploy/api",
+    success: "deployment successfully rolled out",
+  },
+  {
+    category: "GCP · KUBERNETES",
+    title: "Cloud Build → Google GKE",
+    nodes: [["Cloud Source","Repository"],["Cloud Build","Build"],["Artifact Reg.","Image"],["Google GKE","Rollout"]],
+    command: "$ gcloud container clusters get-credentials demo",
+    result: "GKE cluster credentials configured",
+    verify: "$ kubectl get deployments",
+    success: "all simulated workloads available",
+  },
+];
+
 const heroHeadlines = [
   "Practise 33 deployment workflows in your browser. No cloud account. No cloud bill.",
   "Build practical AWS, Azure and Google Cloud deployment skills.",
@@ -68,6 +107,8 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [legalPage, setLegalPage] = useState<"about" | "terms" | "privacy" | "refund" | null>(null);
   const [guestDemo, setGuestDemo] = useState(false);
   const [heroHeadlineIndex, setHeroHeadlineIndex] = useState(0);
+  const [activeDeploymentCard, setActiveDeploymentCard] = useState(0);
+  const [deploymentStackHovered, setDeploymentStackHovered] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [price, setPrice] = useState<{amount:number;currency:"INR"|"USD";symbol:string;label:string}>({amount:49900,currency:"INR",symbol:"₹",label:"₹499"});
 
@@ -77,6 +118,14 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     }, 5000);
     return () => window.clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if (!deploymentStackHovered) return;
+    const interval = window.setInterval(() => {
+      setActiveDeploymentCard(current => (current + 1) % deploymentCards.length);
+    }, 1700);
+    return () => window.clearInterval(interval);
+  }, [deploymentStackHovered]);
 
   // DeployLab currently displays and charges one fixed India price to all visitors.
   // Keep the checkout currency aligned with the displayed ₹499 price.
@@ -260,18 +309,40 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <div className="commerce-price">{price.label} <small>Lifetime access · all 33 workflows + 6 architectures</small></div>
         <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>Secure checkout · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
-      <section className="commerce-preview" aria-label="Illustrative simulation preview">
-        <div className="commerce-preview-top"><span className="commerce-preview-dot"></span><span>DEPLOYLAB · SIMULATION PREVIEW</span><span className="commerce-preview-live">DEMO</span></div>
-        <div className="commerce-preview-heading"><div><small>AWS · KUBERNETES</small><h2>GitHub Actions → Amazon EKS</h2></div><span className="commerce-preview-status">● Simulated</span></div>
-        <div className="commerce-preview-flow">
-          <div className="commerce-preview-node"><b>01</b><strong>GitHub</strong><small>Source</small></div><span className="commerce-preview-arrow">→</span>
-          <div className="commerce-preview-node"><b>02</b><strong>Actions</strong><small>Build &amp; test</small></div><span className="commerce-preview-arrow">→</span>
-          <div className="commerce-preview-node"><b>03</b><strong>Amazon ECR</strong><small>Image registry</small></div><span className="commerce-preview-arrow">→</span>
-          <div className="commerce-preview-node"><b>04</b><strong>Amazon EKS</strong><small>Rollout</small></div>
-        </div>
-        <div className="commerce-preview-terminal"><div><i></i><i></i><i></i><span>SIMULATED TERMINAL</span></div><code>$ kubectl apply -f deployment.yaml</code><code className="commerce-preview-ok">deployment.apps/web configured</code><code>$ kubectl rollout status deploy/web</code><code className="commerce-preview-ok">deployment successfully rolled out</code></div>
-        <p className="commerce-preview-caption">Illustrative preview of a guided lab. Run supported simulated commands, inspect output and logs, step through the workflow, and practise recovery decisions. No real cloud resources are created.</p>
-      </section>
+      <div
+        className="commerce-deployment-stack"
+        aria-label="Four interactive deployment workflow previews"
+        onMouseEnter={() => setDeploymentStackHovered(true)}
+        onMouseLeave={() => setDeploymentStackHovered(false)}
+        onFocus={() => setDeploymentStackHovered(true)}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDeploymentStackHovered(false); }}
+      >
+        {deploymentCards.map((card,index) => {
+          const position = (index - activeDeploymentCard + deploymentCards.length) % deploymentCards.length;
+          return (
+            <section
+              key={card.title}
+              className={`commerce-preview commerce-stack-card commerce-stack-position-${position}`}
+              aria-label={card.title + " simulated deployment preview"}
+              aria-hidden={position !== 0}
+            >
+              <div className="commerce-preview-top"><span className="commerce-preview-dot"></span><span>DEPLOYLAB · SIMULATION PREVIEW</span><span className="commerce-preview-live">DEMO</span></div>
+              <div className="commerce-preview-heading"><div><small>{card.category}</small><h2>{card.title}</h2></div><span className="commerce-preview-status">● Simulated</span></div>
+              <div className="commerce-preview-flow">
+                {card.nodes.map((node,nodeIndex) => (
+                  <React.Fragment key={node[0]}>
+                    <div className="commerce-preview-node"><b>{String(nodeIndex+1).padStart(2,"0")}</b><strong>{node[0]}</strong><small>{node[1]}</small></div>
+                    {nodeIndex < card.nodes.length-1 && <span className="commerce-preview-arrow">→</span>}
+                  </React.Fragment>
+                ))}
+              </div>
+              <div className="commerce-preview-terminal"><div><i></i><i></i><i></i><span>SIMULATED TERMINAL</span></div><code>{card.command}</code><code className="commerce-preview-ok">{card.result}</code><code>{card.verify}</code><code className="commerce-preview-ok">{card.success}</code></div>
+              <p className="commerce-preview-caption">Illustrative guided lab. Explore deployment steps, inspect simulated output and practise recovery decisions. No real cloud resources are created.</p>
+            </section>
+          );
+        })}
+        <div className="commerce-stack-hint" aria-hidden="true"><span>4 DEPLOYMENT PREVIEWS</span><span>Move pointer to explore →</span></div>
+      </div>
       {authOpen && <section className="commerce-auth" id="commerce-auth-panel">
         <button type="button" className="commerce-dialog-close" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
         <h2>{mode === "signup" ? "Create your free account" : "Sign in"}</h2>
