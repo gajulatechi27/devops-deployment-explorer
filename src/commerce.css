@@ -1009,3 +1009,19 @@ html, body, #root {
     color:#b7c9df !important;
   }
 }
+
+
+/* Keep the free demo as the single filled primary action */
+.commerce-screen > .commerce-topnav .commerce-signin-cta {
+  background:transparent !important;
+  background-color:transparent !important;
+  border:1px solid #7fa9dc !important;
+  color:#dceaff !important;
+  box-shadow:none !important;
+}
+.commerce-screen > .commerce-topnav .commerce-signin-cta:hover {
+  background:rgba(96,165,250,.12) !important;
+  border-color:#a9ccf5 !important;
+  color:#fff !important;
+  box-shadow:0 0 0 3px rgba(96,165,250,.1) !important;
+}
