@@ -347,6 +347,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       {authOpen && <div className="commerce-auth-backdrop" aria-hidden="true" onMouseDown={() => setAuthOpen(false)} />}
       {authOpen && <section className="commerce-auth" id="commerce-auth-panel" role="dialog" aria-modal="true" aria-labelledby="commerce-auth-title">
         <button type="button" className="commerce-dialog-close" onClick={() => setAuthOpen(false)} aria-label="Close sign-in">×</button>
+        <img className="commerce-auth-logo" src="/deploylab-logo.svg" alt="DeployLab" width="180" height="40" />
         <h2 id="commerce-auth-title">{mode === "signup" ? "Create your free account" : "Sign in"}</h2>
         <p>{mode === "signup" ? "Start with one free demo deployment. No payment required." : "Sign in to continue to your DeployLab workspace."}</p>
         <form onSubmit={authenticate}>
