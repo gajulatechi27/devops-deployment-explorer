@@ -1494,7 +1494,9 @@ html, body, #root {
 
 /* Final precise alignment: centre each green dot against the first text line */
 .commerce-screen .commerce-list li:before {
-  top:calc((1.48em - 8px) / 2) !important;
+  /* Keep em tied to the benefit text, not the zero-sized decorative dot. */
+  font-size:inherit !important;
+  top:calc((1.4em - 8px) / 2) !important;
   transform:none !important;
 }
 @media(max-width:899px) {
