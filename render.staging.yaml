@@ -25,6 +25,8 @@ services:
         value: "49900"
       - key: PRODUCT_CURRENCY
         value: INR
+      - key: ACCESS_LIFETIME_CUTOFF
+        value: "2027-01-01T06:30:00.000Z"
       - key: EMAIL_FROM
         value: DeployLab Staging <staging-receipts@notify.deploylab.live>
       - key: EMAIL_REPLY_TO
