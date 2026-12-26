@@ -2654,3 +2654,47 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
 }
 
+/* DeployLab Settings: readable policy and information pages */
+.account-page{width:100%;max-width:1180px;margin:0 auto;padding:28px 28px 48px;min-width:0}
+.account-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:0 0 22px}
+.account-page-head h1{margin:5px 0 6px;font:700 clamp(25px,3vw,32px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.7px;color:#17243b}
+.account-page-head p{margin:0;color:#64748b;font-size:14px;line-height:1.6}
+.account-back{flex-shrink:0;border:1px solid #dbe3ec;border-radius:9px;background:#fff;color:#334155;padding:9px 13px;font-size:12px;font-weight:600}
+.settings-shell{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:start;gap:20px;min-width:0}
+.settings-nav{position:sticky;top:88px;display:flex;flex-direction:column;gap:4px;padding:9px;background:#fff;border:1px solid #e1e7ef;border-radius:12px;box-shadow:0 2px 8px #17243b08}
+.settings-nav button{width:100%;min-height:39px;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:#475569;text-align:left;font-size:12px;font-weight:600;line-height:1.35;transition:background .15s,color .15s}
+.settings-nav button:hover{background:#f1f7f6;color:#0f766e}
+.settings-nav button.active{background:#0f766e;color:#fff}
+.settings-content{min-width:0}
+.settings-content .account-card{min-width:0;margin:0;padding:26px 28px;background:#fff;border:1px solid #e1e7ef;border-radius:14px;box-shadow:0 3px 12px #17243b08;color:#334155}
+.settings-content .account-card h2{margin:0 0 18px;color:#17243b;font:700 23px/1.3 'Space Grotesk',sans-serif;letter-spacing:-.35px}
+.settings-content .account-card h3{margin:27px 0 9px;padding-top:18px;border-top:1px solid #edf1f5;color:#17243b;font:700 15px/1.4 'DM Sans',sans-serif}
+.settings-content .account-card p{margin:0 0 13px;color:#475569;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.settings-content .account-card ul,.settings-content .account-card ol{margin:8px 0 17px;padding-left:23px;color:#475569}
+.settings-content .account-card li{padding-left:4px;margin:0 0 9px;font-size:13px;line-height:1.75}
+.settings-content .account-card li::marker{color:#0f766e;font-weight:700}
+.settings-content .account-card b,.settings-content .account-card strong{color:#243449;font-weight:700}
+.settings-content .account-card p:last-child,.settings-content .account-card ul:last-child,.settings-content .account-card ol:last-child{margin-bottom:0}
+.settings-content .settings-overview h2{margin-bottom:8px}
+.settings-content .settings-overview .settings-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.settings-content .settings-overview .settings-shortcuts button{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #e1e7ef;border-radius:10px;background:#fbfdff;color:#17243b;text-align:left;font-size:13px;font-weight:700}
+.settings-content .settings-overview .settings-shortcuts button:hover{border-color:#8fc8bd;background:#f3faf8}
+.settings-content .settings-overview .settings-shortcuts span{color:#64748b;font-size:11px;font-weight:400;line-height:1.5}
+.settings-content .account-card .settings-profile-hint{margin-top:18px;padding:12px 14px;border-radius:9px;background:#f1f7f6;color:#526477;font-size:12px;line-height:1.65}
+@media(max-width:760px){
+ .account-page{padding:20px 14px 32px}
+ .account-page-head{gap:12px;align-items:flex-start}
+ .account-page-head h1{font-size:25px}
+ .settings-shell{grid-template-columns:1fr;gap:12px}
+ .settings-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
+ .settings-nav button{font-size:11px;min-height:36px;padding:8px}
+ .settings-content .account-card{padding:20px 17px}
+ .settings-content .account-card h2{font-size:21px}
+ .settings-content .account-card h3{margin-top:23px;padding-top:15px}
+ .settings-content .account-card p,.settings-content .account-card li{font-size:12.5px;line-height:1.75}
+}
+@media(max-width:430px){
+ .account-page-head{display:block}
+ .account-back{margin-top:12px}
+ .settings-content .settings-overview .settings-shortcuts{grid-template-columns:1fr}
+}
