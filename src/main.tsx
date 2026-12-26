@@ -26,13 +26,12 @@ function LaunchRouter() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Temporary QA: the staging branch exposes the full app on its GitHub Pages
-  // and custom-domain hosts. Remove deploylab.live after the test window.
+  // Keep the full application available on staging hosts only.
+  // Production deploylab.live remains on the Coming Soon page until launch day.
   const host = window.location.hostname;
   const isStagingHost =
     host === "staging.deploylab.live" ||
-    host === "gajulatechi27.github.io" ||
-    host === "deploylab.live";
+    host === "gajulatechi27.github.io";
   return launchDay || isStagingHost ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
 }
 
