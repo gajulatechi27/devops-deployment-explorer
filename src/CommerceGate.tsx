@@ -418,7 +418,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <p><b>Important simulation boundary:</b> DeployLab is an educational simulator. It does not provision, modify or manage real AWS, Azure, GCP or on-premises infrastructure. Commands, costs, logs, metrics, alerts, security checks and deployment results are illustrative. Never enter real cloud credentials, API keys or production secrets.</p>
             <h3>Contact &amp; Grievance Officer</h3><p>Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer<br/>Address: Hyderabad, Hitech City – Izzathnagar, Telangana, India<br/>Phone: 9618000948<br/>Email: support@deploylab.live<br/>We acknowledge complaints within 48 hours and resolve them within one month.</p>
           </> : legalPage === "refund" ? <>
-            <p><b>Last updated: 24 December 2026</b></p>
+            <p><b>Last updated: 26 December 2026</b></p>
             <p><b>After paid access is activated, purchases are non-refundable for change of mind, accidental purchase or non-use.</b> Please check the access term, account, product description and ₹499 price before checkout. The launch offer provides lifetime access for eligible orders created before 1 January 2027 at 12:00 PM IST. Orders created at or after that cutoff receive a 12-month access pass. Both are one-time ₹499 payments; the 12-month pass expires automatically and is not renewed or charged again.</p>
             <h3>Eligible payment issues</h3>
             <ul>
@@ -456,7 +456,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             <p>We may update these terms by publishing a revised version with a new “Last updated” date.</p>
             <p>Contact &amp; Grievance Officer: Gajula Pavan Kumar, Proprietor/Operator and Grievance Officer. Address: Hyderabad, Hitech City – Izzathnagar, Telangana, India. Phone: 9618000948. Email: support@deploylab.live. We acknowledge complaints within 48 hours and resolve them within one month.</p>
           </> : <>
-            <p><b>Privacy Policy · Last updated: 24 December 2026</b></p>
+            <p><b>Privacy Policy · Last updated: 26 December 2026</b></p>
             <p>This policy explains how Gajula Pavan Kumar, the individual operator of DeployLab (India), collects and uses personal data when you visit deploylab.live, create an account, use learning simulations or make a purchase.</p>
             <h3>1. Information we collect</h3>
             <ul>
