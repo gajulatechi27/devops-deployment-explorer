@@ -98,7 +98,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [hasFullAccess, setHasFullAccess] = useState(false);
   const [accessType, setAccessType] = useState<"lifetime" | "12_month" | null>(null);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
-  const [offerAccessType, setOfferAccessType] = useState<"lifetime" | "12_month">(Date.now() < LIFETIME_CUTOFF ? "lifetime" : "12_month");
+  const offerAccessType: "lifetime" | "12_month" = Date.now() < LIFETIME_CUTOFF ? "lifetime" : "12_month";
   const [mode, setMode] = useState<"signup" | "login">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
