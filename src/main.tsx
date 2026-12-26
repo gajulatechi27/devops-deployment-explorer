@@ -26,7 +26,9 @@ function LaunchRouter() {
     return () => window.clearInterval(timer);
   }, []);
 
-  return launchDay ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
+  // The staging hostname always exposes the application for QA, regardless of the public launch date.
+  const isStagingHost = window.location.hostname === "staging.deploylab.live";
+  return launchDay || isStagingHost ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
