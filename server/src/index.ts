@@ -15,6 +15,16 @@ const port = Number(process.env.PORT || 4242);
 const inrAmount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
 const usdAmount = Number(process.env.PRODUCT_AMOUNT_USD_CENTS || 599);
 const lifetimeCutoff = Date.parse("2027-01-01T06:30:00.000Z"); // 12:00 PM IST
+
+function addUtcMonthsClamped(value: Date, months: number) {
+  const result = new Date(value);
+  const day = result.getUTCDate();
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)).getUTCDate();
+  result.setUTCDate(Math.min(day, lastDay));
+  return result;
+}
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
   auth: { autoRefreshToken: false, persistSession: false }
@@ -94,7 +104,7 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   }
 
   const accessType = order.access_type === "12_month" ? "12_month" : "lifetime";
-  const expiresAt = accessType === "12_month" ? (order.expires_at || (() => { const expiry = new Date(); expiry.setUTCMonth(expiry.getUTCMonth() + 12); return expiry.toISOString(); })()) : null;
+  const expiresAt = accessType === "12_month" ? (order.expires_at || addUtcMonthsClamped(new Date(), 12).toISOString()) : null;
 
   const { error: paymentError } = await supabase.from("payment_records").upsert({
     razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
@@ -102,11 +112,16 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   }, { onConflict: "razorpay_payment_id" });
   if (paymentError) throw paymentError;
 
+  if (accessType === "12_month" && !order.expires_at) {
+    const { error: expiryError } = await supabase.from("payment_orders").update({ expires_at: expiresAt }).eq("razorpay_order_id", orderId);
+    if (expiryError) throw expiryError;
+  }
+
   const { data: currentEntitlement, error: currentEntitlementError } = await supabase.from("entitlements")
     .select("access_type,status,expires_at").eq("user_id", userId).eq("product_key", "deploylab_all").maybeSingle();
   if (currentEntitlementError) throw currentEntitlementError;
   // Never replace an existing lifetime grant with a time-limited purchase.
-  if (!(currentEntitlement?.access_type === "lifetime" && currentEntitlement.status === "active")) {
+  if (currentEntitlement?.access_type !== "lifetime") {
     const { error: entitlementError } = await supabase.from("entitlements").upsert({
       user_id: userId, product_key: "deploylab_all", access_type: accessType, status: "active",
       expires_at: expiresAt, source_payment_id: paymentId, granted_at: order.created_at
@@ -115,7 +130,7 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   }
 
   const { error: updateError } = await supabase.from("payment_orders")
-    .update({ status: "paid", razorpay_payment_id: paymentId, expires_at: expiresAt }).eq("razorpay_order_id", orderId);
+    .update({ status: "paid", razorpay_payment_id: paymentId }).eq("razorpay_order_id", orderId);
   if (updateError) throw updateError;
 
   // Email is queued after access is granted. Email-provider failures never roll back
