@@ -6,7 +6,7 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 const api = ((import.meta.env.VITE_API_URL as string | undefined) || "").replace(/\/$/, "");
 const supabase = url && anon ? createClient(url, anon) : null;
-const LIFETIME_CUTOFF = Date.parse("2027-01-01T06:30:00.000Z"); // 1 Jan 2027, 12:00 PM IST
+const LIFETIME_CUTOFF = Date.parse((import.meta.env.VITE_ACCESS_LIFETIME_CUTOFF as string | undefined) || "2027-01-01T06:30:00.000Z"); // staging may override for offer-path QA
 
 declare global {
   interface Window {
