@@ -1,12 +1,14 @@
 # DeployLab API — payment and access foundation
 
-This service implements the trusted server side of the ₹499 one-time lifetime purchase.
+This service implements DeployLab's ₹499 one-time paid-access offer. Orders created before 1 January 2027 at 12:00 PM IST (launch offer from 28 December 2026) receive lifetime access. Orders created at or after the cutoff receive a 12-month access pass.
 
 ## What it does
 - Authenticates requests with Supabase Auth access tokens.
 - Creates a Razorpay order for exactly INR 499 (49,900 paise).
 - Verifies Razorpay checkout signatures and independently fetches the payment from Razorpay.
-- Grants the `deploylab_all` lifetime entitlement only for a captured payment matching the expected order, user, amount and currency.
+- Snapshots the applicable access term when the server creates the Razorpay order: `lifetime` before the cutoff, `12_month` from the cutoff onward.
+- Grants the entitlement only for a captured payment matching the expected order, user, amount and currency. A 12-month pass starts when payment is verified and activated, then expires automatically.
+- Uses one-time Razorpay Orders only. There is no recurring subscription, auto-renewal, mandate or second-year charge. Existing lifetime entitlements are preserved.
 - Accepts signed Razorpay webhooks and deduplicates event delivery.
 
 ## Local setup
@@ -22,6 +24,13 @@ This service implements the trusted server side of the ₹499 one-time lifetime 
 - `POST /api/payments/create-order` — requires Supabase access token
 - `POST /api/payments/verify` — requires Supabase access token and Razorpay checkout response
 - `POST /api/webhooks/razorpay` — public endpoint; validates Razorpay webhook signature
+
+## Access policy and database migration
+- Cutoff: `2027-01-01T06:30:00.000Z` (1 January 2027, 12:00 PM IST).
+- The offer is fixed on the server when `POST /api/payments/create-order` creates the order. If checkout remains open after the cutoff, the order retains the access term shown at order creation.
+- The 12-month expiry is calculated from successful payment activation and stored on the order so verification/webhook retries cannot extend it.
+- For an existing Supabase project, run `supabase/migrations/202612260001_time_limited_access.sql` once. For a new project, run the updated `supabase/schema.sql`.
+- `GET /api/me/access` returns `accessType` and `expiresAt`; expired 12-month passes are not treated as active. Expired users may purchase a new one-time pass.
 
 ## Security notes
 - Never put the Supabase service-role key, Razorpay secret or webhook secret in frontend environment variables.
