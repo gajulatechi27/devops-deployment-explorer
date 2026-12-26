@@ -27,6 +27,7 @@ Configure Preview environment variables scoped specifically to branch `staging`:
 - `VITE_SUPABASE_URL`: staging Supabase project URL
 - `VITE_SUPABASE_ANON_KEY`: staging Supabase anon/publishable key
 - `VITE_API_URL`: staging Render API URL (for example `https://deploylab-api-staging.onrender.com` after Render creates it)
+- `VITE_ACCESS_LIFETIME_CUTOFF`: normally `2027-01-01T06:30:00.000Z`; change only temporarily to a past ISO timestamp to test the 12-month offer path, then restore the real cutoff and redeploy
 
 Add `staging.deploylab.live` to the Vercel project and assign it to the Preview environment with Git branch `staging`. Do not attach it to Production or change the existing `deploylab.live` domain. Vercel's dashboard will show the exact DNS record target; add that record at the current DNS provider and verify it there. Do not guess or replace existing apex/www records.
 
@@ -58,6 +59,7 @@ Set these service variables using staging-only values:
 - `FRONTEND_URL`: `https://staging.deploylab.live`
 - `PRODUCT_AMOUNT_PAISE`: `49900`
 - `PRODUCT_CURRENCY`: `INR`
+- `ACCESS_LIFETIME_CUTOFF`: normally `2027-01-01T06:30:00.000Z`; use the same temporary past timestamp as the frontend only when testing the 12-month path, then restore the real cutoff and redeploy
 - `EMAIL_FROM`, `EMAIL_REPLY_TO`, `OWNER_NOTIFICATION_EMAIL`: staging-safe email settings.
 
 Configure the Razorpay Test Mode webhook to point to:
@@ -72,7 +74,7 @@ Subscribe to the required captured-payment event. Keep this webhook separate fro
 4. Test email signup, confirmation, login, logout and password reset using test accounts.
 5. Test Google OAuth only after adding the staging callback URL to the OAuth provider and Supabase Auth configuration.
 6. Confirm free demo access without payment.
-7. Use Razorpay Test Mode only. Verify an order, captured-payment webhook, signature verification, duplicate webhook handling and receipt delivery.
+7. Use Razorpay Test Mode only. Verify an order, captured-payment webhook, signature verification, duplicate webhook handling and receipt delivery. To test both offer paths before the real cutoff, temporarily set both staging cutoff variables to a past timestamp to test the 12-month pass; restore both to `2027-01-01T06:30:00.000Z` and redeploy to test lifetime. Never set these overrides in Production.
 8. Confirm the access API returns the correct access type and expiry. Test expiry using a staging-only test row or controlled test clock; do not alter production entitlements.
 9. Confirm the Terms & Conditions and Refund Policy show the one-time payment and no-auto-renewal policy.
 10. Confirm browser network requests use only the staging Supabase and staging API hostnames.
