@@ -40,6 +40,9 @@ jobs:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_PUBLIC_PREVIEW: "false"
 
+      - name: Preserve custom domain
+        run: echo "deploylab.live" > dist/CNAME
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
