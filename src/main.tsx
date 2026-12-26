@@ -26,8 +26,11 @@ function LaunchRouter() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // The staging hostname always exposes the application for QA, regardless of the public launch date.
-  const isStagingHost = window.location.hostname === "staging.deploylab.live";
+  // Staging QA hosts bypass the public launch gate; production remains unchanged.
+  const host = window.location.hostname;
+  const isStagingHost =
+    host === "staging.deploylab.live" ||
+    host === "gajulatechi27.github.io";
   return launchDay || isStagingHost ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
 }
 
