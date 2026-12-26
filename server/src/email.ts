@@ -6,6 +6,8 @@ type PaymentEmailInput = {
   userId: string;
   amountMinor: number;
   currency: string;
+  accessType: "lifetime" | "12_month";
+  expiresAt: string | null;
 };
 
 type OutboxEmail = {
@@ -39,6 +41,9 @@ export async function enqueuePaymentEmails(
   payment: PaymentEmailInput
 ) {
   const amount = money(payment.amountMinor, payment.currency);
+  const accessLabel = payment.accessType === "lifetime" ? "Lifetime access" : "12-month access pass";
+  const expiryLine = payment.expiresAt ? `<p><b>Access valid until:</b> ${escapeHtml(new Date(payment.expiresAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long" }))}</p>` : "";
+  const expiryText = payment.expiresAt ? ` Access valid until: ${new Date(payment.expiresAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "long" })}.` : "";
   const { data: authResult, error: authError } = await supabase.auth.admin.getUserById(payment.userId);
   if (authError) throw authError;
   const customerEmail = authResult.user?.email;
@@ -49,9 +54,9 @@ export async function enqueuePaymentEmails(
       payment_id: payment.paymentId,
       notification_type: "customer_receipt",
       recipient: customerEmail,
-      subject: "Your DeployLab lifetime access is confirmed",
-      html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#17202a"><h1 style="color:#0f766e">Welcome to DeployLab!</h1><p>Your payment was successful and your lifetime access is now active.</p><div style="padding:18px;background:#f3f7f6;border-radius:10px"><p><b>Product:</b> DeployLab All Access (Lifetime)</p><p><b>Amount:</b> ${escapeHtml(amount)}</p><p><b>Payment ID:</b> ${escapeHtml(payment.paymentId)}</p><p><b>Order ID:</b> ${escapeHtml(payment.orderId)}</p></div><p>You can sign in at <a href="https://deploylab.live">deploylab.live</a> to start building.</p><p>Need help? Reply to this email or contact support@deploylab.live.</p><p>— DeployLab Team</p></div>`,
-      text: `Welcome to DeployLab! Your lifetime access is active. Amount: ${amount}. Payment ID: ${payment.paymentId}. Order ID: ${payment.orderId}. Sign in at https://deploylab.live. Support: support@deploylab.live`
+      subject: `Your DeployLab ${accessLabel.toLowerCase()} is confirmed`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#17202a"><h1 style="color:#0f766e">Welcome to DeployLab!</h1><p>Your payment was successful and your ${escapeHtml(accessLabel.toLowerCase())} is now active.</p><div style="padding:18px;background:#f3f7f6;border-radius:10px"><p><b>Product:</b> DeployLab All Access (${escapeHtml(accessLabel)})</p><p><b>Amount:</b> ${escapeHtml(amount)}</p>${expiryLine}<p><b>Payment ID:</b> ${escapeHtml(payment.paymentId)}</p><p><b>Order ID:</b> ${escapeHtml(payment.orderId)}</p></div><p>This is a one-time payment. There is no automatic renewal or future charge.</p><p>You can sign in at <a href="https://deploylab.live">deploylab.live</a> to start building.</p><p>Need help? Reply to this email or contact support@deploylab.live.</p><p>— DeployLab Team</p></div>`,
+      text: `Welcome to DeployLab! Your ${accessLabel.toLowerCase()} is active.${expiryText} This is a one-time payment with no automatic renewal or future charge. Amount: ${amount}. Payment ID: ${payment.paymentId}. Order ID: ${payment.orderId}. Sign in at https://deploylab.live. Support: support@deploylab.live`
     });
   } else {
     console.warn("[email] Customer receipt not queued: Supabase user has no email", { userId: payment.userId, paymentId: payment.paymentId });
@@ -62,8 +67,8 @@ export async function enqueuePaymentEmails(
     notification_type: "owner_payment",
     recipient: ownerEmail,
     subject: `DeployLab: payment received — ${amount}`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#17202a"><h2>New DeployLab payment</h2><p>A lifetime-access payment was captured.</p><p><b>Amount:</b> ${escapeHtml(amount)}</p><p><b>Customer:</b> ${escapeHtml(customerEmail || "Email unavailable")}</p><p><b>User ID:</b> ${escapeHtml(payment.userId)}</p><p><b>Payment ID:</b> ${escapeHtml(payment.paymentId)}</p><p><b>Order ID:</b> ${escapeHtml(payment.orderId)}</p></div>`,
-    text: `New DeployLab payment. Amount: ${amount}. Customer: ${customerEmail || "Email unavailable"}. User ID: ${payment.userId}. Payment ID: ${payment.paymentId}. Order ID: ${payment.orderId}.`
+    html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#17202a"><h2>New DeployLab payment</h2><p>A ${escapeHtml(accessLabel.toLowerCase())} payment was captured.</p><p><b>Access type:</b> ${escapeHtml(accessLabel)}</p>${expiryLine}<p><b>Amount:</b> ${escapeHtml(amount)}</p><p><b>Customer:</b> ${escapeHtml(customerEmail || "Email unavailable")}</p><p><b>User ID:</b> ${escapeHtml(payment.userId)}</p><p><b>Payment ID:</b> ${escapeHtml(payment.paymentId)}</p><p><b>Order ID:</b> ${escapeHtml(payment.orderId)}</p></div>`,
+    text: `New DeployLab payment. Access type: ${accessLabel}.${expiryText} Amount: ${amount}. Customer: ${customerEmail || "Email unavailable"}. User ID: ${payment.userId}. Payment ID: ${payment.paymentId}. Order ID: ${payment.orderId}.`
   });
 
   const { error } = await supabase.from("email_outbox").upsert(rows, {
