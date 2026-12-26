@@ -82,7 +82,7 @@ const verifySchema = z.object({
 
 async function grantLifetimeAccess(paymentId: string, orderId: string, userId: string) {
   const { data: order, error: orderError } = await supabase.from("payment_orders")
-    .select("id,user_id,status,product_key,amount_paise,currency,access_type,created_at")
+    .select("id,user_id,status,product_key,amount_paise,currency,access_type,created_at,expires_at")
     .eq("razorpay_order_id", orderId).maybeSingle();
   if (orderError) throw orderError;
   if (!order || order.user_id !== userId || order.product_key !== "deploylab_all" ||
@@ -94,7 +94,7 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   }
 
   const accessType = order.access_type === "12_month" ? "12_month" : "lifetime";
-  const expiresAt = accessType === "12_month" ? (() => { const expiry = new Date(order.created_at); expiry.setUTCMonth(expiry.getUTCMonth() + 12); return expiry.toISOString(); })() : null;
+  const expiresAt = accessType === "12_month" ? (order.expires_at || (() => { const expiry = new Date(); expiry.setUTCMonth(expiry.getUTCMonth() + 12); return expiry.toISOString(); })()) : null;
 
   const { error: paymentError } = await supabase.from("payment_records").upsert({
     razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
@@ -103,10 +103,10 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   if (paymentError) throw paymentError;
 
   const { data: currentEntitlement, error: currentEntitlementError } = await supabase.from("entitlements")
-    .select("access_type,expires_at").eq("user_id", userId).eq("product_key", "deploylab_all").maybeSingle();
+    .select("access_type,status,expires_at").eq("user_id", userId).eq("product_key", "deploylab_all").maybeSingle();
   if (currentEntitlementError) throw currentEntitlementError;
   // Never replace an existing lifetime grant with a time-limited purchase.
-  if (currentEntitlement?.access_type !== "lifetime") {
+  if (!(currentEntitlement?.access_type === "lifetime" && currentEntitlement.status === "active")) {
     const { error: entitlementError } = await supabase.from("entitlements").upsert({
       user_id: userId, product_key: "deploylab_all", access_type: accessType, status: "active",
       expires_at: expiresAt, source_payment_id: paymentId, granted_at: order.created_at
@@ -115,11 +115,11 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
   }
 
   const { error: updateError } = await supabase.from("payment_orders")
-    .update({ status: "paid", razorpay_payment_id: paymentId }).eq("razorpay_order_id", orderId);
+    .update({ status: "paid", razorpay_payment_id: paymentId, expires_at: expiresAt }).eq("razorpay_order_id", orderId);
   if (updateError) throw updateError;
 
   // Email is queued after access is granted. Email-provider failures never roll back
-  // a captured payment or prevent the customer from receiving lifetime access.
+  // a captured payment or prevent the customer from receiving their purchased access.
   try {
     await enqueuePaymentEmails(supabase, {
       paymentId,
