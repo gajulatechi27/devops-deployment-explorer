@@ -3,9 +3,19 @@
 ## Product decision
 - Product: DeployLab — all deployment experiences
 - Price: ₹499 one-time
-- Access: lifetime for the purchasing account
+- Launch offer: orders created from 28 December 2026 until 1 January 2027, 12:00 PM IST receive lifetime access
+- After cutoff: orders created at or after 1 January 2027, 12:00 PM IST receive a 12-month access pass, starting on successful payment activation and expiring automatically
+- Billing: one payment only; no recurring subscription, auto-renewal, payment mandate or second-year charge
+- Existing lifetime entitlements remain lifetime and are never downgraded
 - Payment provider: Razorpay
 - Existing application: React 18 + Vite + TypeScript
+
+## Access policy implementation
+- The server fixes the access type when it creates a Razorpay order. A checkout opened before the cutoff retains the lifetime offer displayed for that order even if payment completes after noon.
+- The 12-month term begins on successful payment verification/activation; the expiry timestamp is persisted so webhook and verification retries do not extend access.
+- Expired passes stop granting access automatically. The customer may make a new one-time purchase after expiry.
+- Existing Supabase projects must run `supabase/migrations/202612260001_time_limited_access.sql`; fresh projects should use the updated `supabase/schema.sql`.
+- Public Terms & Conditions, Refund Policy, checkout descriptions, account status and transactional receipts must all state that the 12-month pass does not renew and causes no future charge.
 
 ## Foundation added
 - API service scaffold in `server/`
@@ -48,7 +58,7 @@ Do not re-enable GitHub Pages until the frontend and API are configured and test
 ## Existing database privilege repair
 If the API logs report `permission denied for table entitlements`, run the new service-role GRANT statements at the end of `supabase/schema.sql` in Supabase SQL Editor. Do not grant SELECT to `anon`; the browser must not query commerce tables directly.
 
-The Terms and Conditions screen currently contains an initial product draft, not legal advice. Before live sales, add a reviewed privacy policy, support contact details and a clear refund/cancellation policy.
+The Terms and Conditions and Refund Policy screens describe the launch lifetime offer and the post-cutoff 12-month pass. They also state that there is no auto-renewal or future charge. These policies are product drafts, not legal advice. Before live sales, add a reviewed privacy policy, support contact details and a clear refund/cancellation policy.
 
 
 ## Regional pricing and social sign-in
