@@ -26,11 +26,13 @@ function LaunchRouter() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Staging QA hosts bypass the public launch gate; production remains unchanged.
+  // Temporary QA: the staging branch exposes the full app on its GitHub Pages
+  // and custom-domain hosts. Remove deploylab.live after the test window.
   const host = window.location.hostname;
   const isStagingHost =
     host === "staging.deploylab.live" ||
-    host === "gajulatechi27.github.io";
+    host === "gajulatechi27.github.io" ||
+    host === "deploylab.live";
   return launchDay || isStagingHost ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
 }
 
