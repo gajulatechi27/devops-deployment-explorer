@@ -6,6 +6,7 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 const api = ((import.meta.env.VITE_API_URL as string | undefined) || "").replace(/\/$/, "");
 const supabase = url && anon ? createClient(url, anon) : null;
+const LIFETIME_CUTOFF = Date.parse("2027-01-01T06:30:00.000Z"); // 1 Jan 2027, 12:00 PM IST
 
 declare global {
   interface Window {
@@ -15,6 +16,8 @@ declare global {
 
 type CommerceAccess = {
   hasFullAccess: boolean;
+  accessType: "lifetime" | "12_month" | null;
+  expiresAt: string | null;
   userEmail: string;
   displayName: string;
   updateProfile: (name: string) => Promise<void>;
@@ -25,7 +28,7 @@ type CommerceAccess = {
   accountMessage: string;
 };
 const CommerceAccessContext = createContext<CommerceAccess>({
-  hasFullAccess: false, userEmail: "", displayName: "", updateProfile: async () => {},
+  hasFullAccess: false, accessType: null, expiresAt: null, userEmail: "", displayName: "", updateProfile: async () => {},
   upgrade: async () => {}, setPassword: async () => {}, signOut: async () => {}, purchaseBusy: false, accountMessage: "",
 });
 export function useCommerceAccess() { return useContext(CommerceAccessContext); }
@@ -93,6 +96,9 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [hasFullAccess, setHasFullAccess] = useState(false);
+  const [accessType, setAccessType] = useState<"lifetime" | "12_month" | null>(null);
+  const [expiresAt, setExpiresAt] = useState<string | null>(null);
+  const [offerAccessType, setOfferAccessType] = useState<"lifetime" | "12_month">(Date.now() < LIFETIME_CUTOFF ? "lifetime" : "12_month");
   const [mode, setMode] = useState<"signup" | "login">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -140,20 +146,20 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
     const { data } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (event === "PASSWORD_RECOVERY") setResetMode("update");
       setSession(nextSession);
-      setHasFullAccess(false);
+      setHasFullAccess(false); setAccessType(null); setExpiresAt(null);
     });
     return () => data.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
     let active = true;
-    if (!session || !api) { setHasFullAccess(false); return; }
+    if (!session || !api) { setHasFullAccess(false); setAccessType(null); setExpiresAt(null); return; }
     fetch(api + "/api/me/access", { headers: { Authorization: "Bearer " + session.access_token } })
       .then(async response => {
         if (!response.ok) throw new Error("Membership status is temporarily unavailable. Your free demo remains available.");
         return response.json();
       })
-      .then(result => { if (active) setHasFullAccess(Boolean(result.hasAccess)); })
+      .then(result => { if (active) { setHasFullAccess(Boolean(result.hasAccess)); setAccessType(result.accessType || result.entitlement?.access_type || null); setExpiresAt(result.expiresAt || result.entitlement?.expires_at || null); } })
       .catch(error => { if (active) setMessage(error instanceof Error ? error.message : "Membership check unavailable."); });
     return () => { active = false; };
   }, [session]);
@@ -231,7 +237,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       if (!(await loadCheckout()) || !window.Razorpay) throw new Error("Could not load Razorpay Checkout.");
       const checkout = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: "DeployLab", description: "All deployment experiences — lifetime access",
+        name: "DeployLab", description: order.accessType === "lifetime" ? "All deployment experiences — lifetime access" : "All deployment experiences — 12-month access pass", 
         prefill: { email: session.user.email || "" },
         handler: async (payment: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           try {
@@ -241,7 +247,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
             });
             const result = await verification.json();
             if (!verification.ok || !result.hasAccess) throw new Error(result.error || "Payment verification is pending.");
-            setHasFullAccess(true); setMessage("Payment verified. Lifetime access is now active on your account.");
+            setHasFullAccess(true); setAccessType(result.accessType || order.accessType); setExpiresAt(result.expiresAt || null); setMessage(result.accessType === "lifetime" ? "Payment verified. Lifetime access is now active on your account." : "Payment verified. Your 12-month access pass is now active. It will expire automatically; there is no automatic renewal or future charge.");
           } catch (error) { setMessage(error instanceof Error ? error.message : "Payment verification failed. Contact support if money was deducted."); }
           finally { setPurchaseBusy(false); }
         },
@@ -253,7 +259,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   async function signOut() {
     if (supabase) await supabase.auth.signOut();
-    setHasFullAccess(false); setMessage("");
+    setHasFullAccess(false); setAccessType(null); setExpiresAt(null); setMessage("");
   }
 
   if (!ready) return <div className="commerce-screen"><p>Loading DeployLab…</p></div>;
@@ -286,7 +292,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   }
 
   if (!session && guestDemo) {
-    return <CommerceAccessContext.Provider value={{hasFullAccess:false,userEmail:"",displayName:"",updateProfile:async()=>{},setPassword:setAccountPassword,upgrade:async()=>{setMessage("Create a free account to purchase and keep paid access.");},signOut:async()=>{setGuestDemo(false);},purchaseBusy:false,accountMessage:""}}>{children}</CommerceAccessContext.Provider>;
+    return <CommerceAccessContext.Provider value={{hasFullAccess:false,accessType:null,expiresAt:null,userEmail:"",displayName:"",updateProfile:async()=>{},setPassword:setAccountPassword,upgrade:async()=>{setMessage("Create a free account to purchase and keep paid access.");},signOut:async()=>{setGuestDemo(false);},purchaseBusy:false,accountMessage:""}}>{children}</CommerceAccessContext.Provider>;
   }
 
   if (!session) {
@@ -304,10 +310,10 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
         <ul className="commerce-list">
           <li>One complete guided demo, free</li>
           <li>33 deployment workflows + 6 reference architectures</li>
-          <li>Lifetime access on your account</li>
+          <li>{offerAccessType === "lifetime" ? "Lifetime access for launch orders before 1 Jan 2027, 12:00 PM IST" : "12 months of access from activation; expires automatically"}</li>
           <li>Simulated labs — no cloud resources or credentials</li>
         </ul>
-        <div className="commerce-price">{price.label} <small>Lifetime access · all 33 workflows + 6 architectures</small></div>
+        <div className="commerce-price">{price.label} <small>{offerAccessType === "lifetime" ? "Launch offer: lifetime access · all 33 workflows + 6 architectures" : "One-time payment · 12-month access · no auto-renewal"}</small></div>
         <div className="commerce-trust"><b>Designed & built by Gajula Pavan Kumar</b><span>Support email: support@deploylab.live</span><span>Secure checkout · Refunds handled under our published policy and applicable consumer law.</span></div>
       </section>
       <div
@@ -492,6 +498,6 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
 
   const displayName = String(session.user.user_metadata?.full_name || session.user.user_metadata?.name || "");
   return <CommerceAccessContext.Provider value={{
-    hasFullAccess, userEmail: session.user.email || "", displayName, updateProfile, setPassword: setAccountPassword, upgrade, signOut, purchaseBusy, accountMessage: message,
+    hasFullAccess, accessType, expiresAt, userEmail: session.user.email || "", displayName, updateProfile, setPassword: setAccountPassword, upgrade, signOut, purchaseBusy, accountMessage: message,
   }}>{children}</CommerceAccessContext.Provider>;
 }
