@@ -98,7 +98,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
   const [hasFullAccess, setHasFullAccess] = useState(false);
   const [accessType, setAccessType] = useState<"lifetime" | "12_month" | null>(null);
   const [expiresAt, setExpiresAt] = useState<string | null>(null);
-  const offerAccessType: "lifetime" | "12_month" = Date.now() < LIFETIME_CUTOFF ? "lifetime" : "12_month";
+  const [offerAccessType, setOfferAccessType] = useState<"lifetime" | "12_month">(Date.now() < LIFETIME_CUTOFF ? "lifetime" : "12_month");
   const [mode, setMode] = useState<"signup" | "login">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -234,6 +234,7 @@ export default function CommerceGate({ children }: { children: ReactNode }) {
       });
       const order = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(order.error || "Could not create payment order.");
+      setOfferAccessType(order.accessType === "lifetime" ? "lifetime" : "12_month");
       if (!(await loadCheckout()) || !window.Razorpay) throw new Error("Could not load Razorpay Checkout.");
       const checkout = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
