@@ -26,12 +26,7 @@ function LaunchRouter() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // TEMPORARY: allow full production build on deploylab.live for founder QA.
-  // Remove this hostname override after testing to restore Coming Soon before launch.
-  const isTemporaryLiveTest = window.location.hostname === "deploylab.live";
-  return launchDay || isTemporaryLiveTest
-    ? <CommerceGate><App /></CommerceGate>
-    : <ComingSoon />;
+  return launchDay ? <CommerceGate><App /></CommerceGate> : <ComingSoon />;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
