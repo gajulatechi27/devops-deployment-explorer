@@ -14,7 +14,7 @@ const app = express();
 const port = Number(process.env.PORT || 4242);
 const inrAmount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
 const usdAmount = Number(process.env.PRODUCT_AMOUNT_USD_CENTS || 599);
-const lifetimeCutoff = Date.parse("2027-01-01T06:30:00.000Z"); // 12:00 PM IST
+const lifetimeCutoff = Date.parse(process.env.ACCESS_LIFETIME_CUTOFF || "2027-01-01T06:30:00.000Z"); // 12:00 PM IST; override only in staging for QA
 
 function addUtcMonthsClamped(value: Date, months: number) {
   const result = new Date(value);
