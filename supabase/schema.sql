@@ -1,4 +1,5 @@
--- DeployLab lifetime-access commerce schema
+-- DeployLab one-time paid-access commerce schema
+-- Launch offer: lifetime before 2027-01-01 12:00 PM IST; 12-month pass from that cutoff.
 -- Run in Supabase SQL Editor. Auth identities are managed by Supabase Auth.
 
 create table if not exists public.payment_orders (
@@ -9,6 +10,8 @@ create table if not exists public.payment_orders (
   product_key text not null check (product_key = 'deploylab_all'),
   amount_paise integer not null check (amount_paise = 49900),
   currency text not null default 'INR' check (currency = 'INR'),
+  access_type text not null default 'lifetime' check (access_type in ('lifetime','12_month')),
+  expires_at timestamptz,
   status text not null default 'created' check (status in ('created','paid','failed')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -29,10 +32,12 @@ create table if not exists public.entitlements (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   product_key text not null check (product_key = 'deploylab_all'),
-  access_type text not null default 'lifetime' check (access_type = 'lifetime'),
+  access_type text not null default 'lifetime' check (access_type in ('lifetime','12_month')),
   status text not null default 'active' check (status in ('active','revoked')),
   source_payment_id text,
   granted_at timestamptz not null default now(),
+  expires_at timestamptz,
+  constraint entitlement_expiry_matches_type check ((access_type = 'lifetime' and expires_at is null) or (access_type = '12_month' and expires_at is not null)),
   unique(user_id, product_key)
 );
 
