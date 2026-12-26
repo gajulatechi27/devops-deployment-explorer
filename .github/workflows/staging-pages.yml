@@ -29,11 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Vite application for the repository URL
-        run: npm run build -- --base=/devops-deployment-explorer/
+      - name: Build application for deploylab.live
+        run: npm run build -- --base=/
 
-      - name: Remove any custom-domain marker
-        run: rm -f dist/CNAME
+      - name: Set custom domain
+        run: echo "deploylab.live" > dist/CNAME
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
