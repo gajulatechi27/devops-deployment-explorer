@@ -90,7 +90,7 @@ const verifySchema = z.object({
   razorpay_signature: z.string().min(1)
 });
 
-async function grantLifetimeAccess(paymentId: string, orderId: string, userId: string) {
+async function grantPaidAccess(paymentId: string, orderId: string, userId: string) {
   const { data: order, error: orderError } = await supabase.from("payment_orders")
     .select("id,user_id,status,product_key,amount_paise,currency,access_type,created_at,expires_at")
     .eq("razorpay_order_id", orderId).maybeSingle();
@@ -165,7 +165,7 @@ app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
   const b = Buffer.from(signature);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(400).json({ error: "Payment signature verification failed" });
 
-  const granted = await grantLifetimeAccess(paymentId, orderId, req.user!.id);
+  const granted = await grantPaidAccess(paymentId, orderId, req.user!.id);
   res.json({ verified: true, hasAccess: true, accessType: granted.accessType, expiresAt: granted.expiresAt });
 }));
 
@@ -197,7 +197,7 @@ app.post("/api/webhooks/razorpay", asyncRoute(async (req, res) => {
     const { data: order, error } = await supabase.from("payment_orders").select("user_id")
       .eq("razorpay_order_id", entity.order_id).maybeSingle();
     if (error) throw error;
-    if (order?.user_id) await grantLifetimeAccess(entity.id, entity.order_id, order.user_id);
+    if (order?.user_id) await grantPaidAccess(entity.id, entity.order_id, order.user_id);
   }
 
   const { error: eventError } = await supabase.from("webhook_events").insert({ event_id: eventId, event_type: event.event || "unknown" });
