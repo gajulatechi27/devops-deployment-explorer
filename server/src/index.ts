@@ -14,6 +14,7 @@ const app = express();
 const port = Number(process.env.PORT || 4242);
 const inrAmount = Number(process.env.PRODUCT_AMOUNT_PAISE || 49900);
 const usdAmount = Number(process.env.PRODUCT_AMOUNT_USD_CENTS || 599);
+const lifetimeCutoff = Date.parse("2027-01-01T06:30:00.000Z"); // 12:00 PM IST
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
   auth: { autoRefreshToken: false, persistSession: false }
@@ -41,13 +42,14 @@ app.get("/health", (_req, res) => res.json({ status: "ok", service: "deploylab-a
 
 app.get("/api/me/access", requireUser, asyncRoute(async (req, res) => {
   const { data, error } = await supabase.from("entitlements")
-    .select("status, access_type, granted_at")
+    .select("status, access_type, granted_at, expires_at")
     .eq("user_id", req.user!.id)
     .eq("product_key", "deploylab_all")
     .eq("status", "active")
     .maybeSingle();
   if (error) throw error;
-  res.json({ hasAccess: Boolean(data), entitlement: data ?? null });
+  const hasAccess = Boolean(data && (data.access_type === "lifetime" || (data.expires_at && Date.parse(data.expires_at) > Date.now())));
+  res.json({ hasAccess, entitlement: data ?? null, accessType: data?.access_type ?? null, expiresAt: data?.expires_at ?? null });
 }));
 
 app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) => {
@@ -55,20 +57,21 @@ app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) 
   if (!input.success) return res.status(400).json({ error: "Invalid request" });
 
   const { data: existing, error: entitlementError } = await supabase.from("entitlements")
-    .select("id").eq("user_id", req.user!.id).eq("product_key", "deploylab_all").eq("status", "active").maybeSingle();
+    .select("id,access_type,expires_at").eq("user_id", req.user!.id).eq("product_key", "deploylab_all").eq("status", "active").maybeSingle();
   if (entitlementError) throw entitlementError;
-  if (existing) return res.status(409).json({ error: "Lifetime access is already active" });
+  if (existing && (existing.access_type === "lifetime" || (existing.expires_at && Date.parse(existing.expires_at) > Date.now()))) return res.status(409).json({ error: "Paid access is already active on this account" });
 
   const currency = input.data.currency;
   const amount = currency === "USD" ? usdAmount : inrAmount;
+  const accessType = Date.now() < lifetimeCutoff ? "lifetime" : "12_month";
   const receipt = `dl_${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;
   const order = await razorpay.orders.create({ amount, currency, receipt, notes: { user_id: req.user!.id, product_key: "deploylab_all" } });
   const { error } = await supabase.from("payment_orders").insert({
-    user_id: req.user!.id, razorpay_order_id: order.id, amount_paise: amount, currency,
+    user_id: req.user!.id, razorpay_order_id: order.id, amount_paise: amount, currency, access_type: accessType,
     status: "created", product_key: "deploylab_all"
   });
   if (error) throw error;
-  res.status(201).json({ orderId: order.id, amount: order.amount, currency: order.currency, keyId: process.env.RAZORPAY_KEY_ID });
+  res.status(201).json({ orderId: order.id, amount: order.amount, currency: order.currency, keyId: process.env.RAZORPAY_KEY_ID, accessType });
 }));
 
 const verifySchema = z.object({
@@ -79,7 +82,7 @@ const verifySchema = z.object({
 
 async function grantLifetimeAccess(paymentId: string, orderId: string, userId: string) {
   const { data: order, error: orderError } = await supabase.from("payment_orders")
-    .select("id,user_id,status,product_key,amount_paise,currency")
+    .select("id,user_id,status,product_key,amount_paise,currency,access_type,created_at")
     .eq("razorpay_order_id", orderId).maybeSingle();
   if (orderError) throw orderError;
   if (!order || order.user_id !== userId || order.product_key !== "deploylab_all" ||
@@ -90,17 +93,26 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
     throw new Error("Payment is not captured for the expected order and amount");
   }
 
+  const accessType = order.access_type === "12_month" ? "12_month" : "lifetime";
+  const expiresAt = accessType === "12_month" ? (() => { const expiry = new Date(order.created_at); expiry.setUTCMonth(expiry.getUTCMonth() + 12); return expiry.toISOString(); })() : null;
+
   const { error: paymentError } = await supabase.from("payment_records").upsert({
     razorpay_payment_id: paymentId, razorpay_order_id: orderId, user_id: userId,
     amount_paise: Number(order.amount_paise), currency: order.currency, status: "captured"
   }, { onConflict: "razorpay_payment_id" });
   if (paymentError) throw paymentError;
 
-  const { error: entitlementError } = await supabase.from("entitlements").upsert({
-    user_id: userId, product_key: "deploylab_all", access_type: "lifetime", status: "active",
-    source_payment_id: paymentId, granted_at: new Date().toISOString()
-  }, { onConflict: "user_id,product_key" });
-  if (entitlementError) throw entitlementError;
+  const { data: currentEntitlement, error: currentEntitlementError } = await supabase.from("entitlements")
+    .select("access_type,expires_at").eq("user_id", userId).eq("product_key", "deploylab_all").maybeSingle();
+  if (currentEntitlementError) throw currentEntitlementError;
+  // Never replace an existing lifetime grant with a time-limited purchase.
+  if (currentEntitlement?.access_type !== "lifetime") {
+    const { error: entitlementError } = await supabase.from("entitlements").upsert({
+      user_id: userId, product_key: "deploylab_all", access_type: accessType, status: "active",
+      expires_at: expiresAt, source_payment_id: paymentId, granted_at: order.created_at
+    }, { onConflict: "user_id,product_key" });
+    if (entitlementError) throw entitlementError;
+  }
 
   const { error: updateError } = await supabase.from("payment_orders")
     .update({ status: "paid", razorpay_payment_id: paymentId }).eq("razorpay_order_id", orderId);
@@ -114,7 +126,9 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
       orderId,
       userId,
       amountMinor: Number(order.amount_paise),
-      currency: order.currency
+      currency: order.currency,
+      accessType,
+      expiresAt
     });
     void processEmailOutbox(supabase).catch(error => {
       console.error("[email] Background outbox processing failed", error);
@@ -123,6 +137,7 @@ async function grantLifetimeAccess(paymentId: string, orderId: string, userId: s
     // A later payment verification/webhook retry can safely enqueue the same unique rows.
     console.error("[email] Could not enqueue payment notifications", { paymentId, error });
   }
+  return { accessType, expiresAt };
 }
 
 app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
@@ -135,8 +150,8 @@ app.post("/api/payments/verify", requireUser, asyncRoute(async (req, res) => {
   const b = Buffer.from(signature);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(400).json({ error: "Payment signature verification failed" });
 
-  await grantLifetimeAccess(paymentId, orderId, req.user!.id);
-  res.json({ verified: true, hasAccess: true, accessType: "lifetime" });
+  const granted = await grantLifetimeAccess(paymentId, orderId, req.user!.id);
+  res.json({ verified: true, hasAccess: true, accessType: granted.accessType, expiresAt: granted.expiresAt });
 }));
 
 app.post("/api/internal/email-outbox/process", asyncRoute(async (req, res) => {
