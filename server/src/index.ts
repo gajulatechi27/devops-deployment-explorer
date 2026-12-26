@@ -73,9 +73,9 @@ app.post("/api/payments/create-order", requireUser, asyncRoute(async (req, res) 
 
   const currency = input.data.currency;
   const amount = currency === "USD" ? usdAmount : inrAmount;
-  const accessType = Date.now() < lifetimeCutoff ? "lifetime" : "12_month";
   const receipt = `dl_${crypto.randomUUID().replaceAll("-", "").slice(0, 24)}`;
   const order = await razorpay.orders.create({ amount, currency, receipt, notes: { user_id: req.user!.id, product_key: "deploylab_all" } });
+  const accessType = Date.now() < lifetimeCutoff ? "lifetime" : "12_month";
   const { error } = await supabase.from("payment_orders").insert({
     user_id: req.user!.id, razorpay_order_id: order.id, amount_paise: amount, currency, access_type: accessType,
     status: "created", product_key: "deploylab_all"
